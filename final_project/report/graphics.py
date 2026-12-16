@@ -364,7 +364,7 @@ def tables():
     variants = [("raw","Raw"),("margin","Centered"),("train_z","Scaled"),("midrank","Midranks")]
     table = []
     for key,label in [("mean","Training mean"),("family_ridge","Family ridge"),("prefix3","Prefix"),
-                      ("KRR","Three-input KRR")]:
+                      ("KRR","Tuned three-input KRR")]:
         table.append([label]+[f"{comp.loc[key,m,s]:.3f}" for s in REPEATS for m,_ in variants])
     yield "scores",rows(table)
     cloud = pd.read_csv(RESULTS / "validation_distance_means.csv").set_index("model")

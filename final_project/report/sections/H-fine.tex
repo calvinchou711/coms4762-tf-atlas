@@ -3,10 +3,10 @@
 Human \tf{HOXC13} loss affects hair and nails \citep{lin}. The cell types associated with the other rescue hits also come from separate experiments. The profiles below describe finer expression groups within a broad state.
 
 \subsection*{Matching measured profiles}
-Of 75 shared development TFs, 64 had cluster 6 cells in both screens. For the 12 primary hits, similarity averaged 0.789 for the same gene and 0.361 across 10,000 shuffles of rescue identities. Eight hits belonged to two families. Within these families, two of 1,440 assignments of rescue profiles to genes matched or exceeded the observed similarity of 0.818 (mean over assignments 0.580). The two mismatches paired \tf{ASCL4} with \tf{ASCL3} and \tf{CDX2} with \tf{CDX1}. Subsampling eight cells per gene per screen gave nine unique first matches on average over 1,000 draws. The other 52 profiles averaged 0.451 versus 0.433 after shuffling.
+Of 75 shared development TFs, 64 had cluster 6 cells in both screens. For the 12 primary hits, similarity averaged 0.789 for the same gene and 0.361 across 10,000 shuffles of rescue identities. Eight hits belonged to two families. Within these families, two of 1,440 assignments of rescue profiles to genes matched or exceeded the observed similarity of 0.818 (mean over assignments 0.580). The two failed top-ranked matches paired \tf{ASCL4} with \tf{ASCL3} and \tf{CDX2} with \tf{CDX1}. Subsampling eight cells per gene per screen gave nine unique first matches on average over 1,000 draws. The other 52 profiles averaged 0.451 versus 0.433 after shuffling.
 
 \subsection*{Predicting an unmeasured response}
-Six rescue genes lacked cluster 6 cells, leaving 157 profiles. We truncated predicted square roots at zero, normalized each vector to unit length and squared its entries. Zero vectors gave uniform profiles. We applied the same steps to the mean training vector to obtain the common profile.
+Of 821 primary genes, 740 had cluster 6 cells (median six). We weighted each TF equally and required at least one such cell. Ordinary and family-held-out folds used 721--732 and 406--545 eligible primary training genes, respectively. Six rescue genes lacked cluster 6 cells, leaving 157 profiles. We truncated predicted square roots at zero, normalized each vector to unit length and squared its entries. Zero vectors gave uniform profiles. We applied the same steps to the mean training vector to obtain the common profile.
 
 \begin{tbl}{Mean similarity to the measured rescue profiles. The original KRR grid ended at 0.5. Both matched rows evaluate the same 137 genes with a single family.}{fine}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
@@ -19,12 +19,10 @@ Matched, families held out & 137 & 0.621 & 0.619 & 0.598\\
 \bottomrule\end{tabular*}
 \end{tbl}
 
-All three scored higher on the 39 genes with at least 20 rescue cells in cluster 6 (Table~\ref{tab:fine}).
-
 \subsection*{Sensitivity to regularization and richer features}
-All five folds selected the largest KRR penalty. Adding 1, 2, 5, 10, 50, 100 and 1,000 gave optima of 50 or 100 and raised mean similarity to 0.611. The difference from family ridge fell below 0.0001 (paired gene interval $-0.0016$ to 0.0016). Over three inner primary folds we also varied weights for ESM-C (six billion parameters), ESM3 and GenePT in steps of 0.25, with penalties of 0.2, 2, 20, 100 or 500. The mixture scored 0.608.
+The original five gene folds each selected the largest KRR penalty. Extending the grid through 1,000 selected 50 or 100 and raised mean similarity to 0.611 overall, 0.691 on the 39 higher-coverage rescue genes and 0.629 on the 12 strong primary responders. On the 137-gene matched subset of the gene splits, it scored 0.625. The wider-grid scores on these subsets remained close to the common profile. A kernel mixture with larger protein features scored 0.608 overall.
 
-An MLP with 32 training principal components per input, 64 Gaussian error linear units and 50\% dropout predicted deviations from the mean square roots. We averaged three seeds with AdamW, learning rate 0.002 and decay 0.1. All five folds selected zero epochs over 5, 15, 40 or 100. After five epochs, mean similarity was 0.607 on both the CPU and GPU, below 0.609 for the common profile. Kernel means agreed within $10^{-12}$ across devices.
+An MLP predicted deviations from the mean square-root profile from 32 components per input, with 64 Gaussian error linear units and 50\% dropout. We averaged three seeds with AdamW, learning rate 0.002 and decay 0.1. All five folds selected zero epochs over 5, 15, 40 or 100. After five epochs, mean similarity was 0.607 on both the CPU and GPU, below 0.609 for the common profile. Kernel means agreed within $10^{-12}$ across devices.
 
 \subsection*{Expression programs}
-For seven Gene Ontology programs \citep{go}, median $\rho$ between halves of the rescue cells ranged from $-0.078$ to 0.064 over 200 splits. Predicting scores via 32 Hallmark sets \citep{hallmark} gave little gain over predicting no change from controls. One of 35 comparisons favored this method over both direct predictors without correction for multiple comparisons.
+We averaged log expression for seven Gene Ontology programs \citep{go}: neural plate, mesendoderm, skeletal muscle, endothelial, trophectoderm, mesenchymal and endoderm. Ridge regression mapped predictions of 32 Hallmark scores \citep{hallmark} to program shifts. Only rescue mesendoderm on gene splits improved over direct family ridge and three-input KRR (unadjusted).

@@ -9,9 +9,9 @@ We call batches 0 and 1 of the processed atlas \emph{primary} and \emph{rescue}.
 Clusters 0--5 largely resembled undifferentiated stem cells \citep{joung}. Among the displayed groups, \tf{FBN2} and \tf{TAGLN} were most abundant in cluster 6. Cluster 7 had the highest expression of the epithelial keratins \tf{KRT8} and \tf{KRT18}. The neural-associated genes \tf{ZIC1} and \tf{SLC1A3} peaked in cluster 8 (Figure~\ref{fig:markers}). Joung et al.\ subdivided clusters 6--8 into 25 expression groups and used fetal reference profiles to propose more specific cell identities.
 
 \subsection{Training and evaluation sets}
-We kept all cells and isoforms of a gene together when assigning folds. The original random split used 1,071 genes with enough cells and both original embeddings. The core comparison uses primary development genes assigned to a single DBD family. Gene splits withhold individual genes and can leave relatives in training. Family splits withhold all members of each test family together. Table~\ref{tab:cohorts} shows which genes were eligible for each question. Later development comparisons excluded the 635 distinct genes used in earlier tests.
+We assigned all cells and isoforms of a gene to the same fold. The original split used 1,071 genes with enough cells and both embeddings. The matched comparison uses primary genes assigned to one DBD family and holds out either genes or entire families. We had seen the original test results when we designed the development analyses. We excluded all 635 earlier test genes (161 pooled, 59 low-coverage rescue and 415 external) from those analyses.
 
-\begin{tbl}{Analysis cohorts after matching to embeddings. The primary and rescue test sets overlap the original 161-gene test. The low-coverage and external sets are separate.}{cohorts}
+\begin{tbl}{Analysis cohorts after matching to embeddings. The 142 primary and 31 rescue test genes are subsets of the original 161-gene test. The low-coverage and external sets are separate.}{cohorts}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrr@{}}\toprule
 Outcome & Eligibility & Development & Earlier test\\\midrule
 Pooled fractions & $\geq 50$ cells total & 749 train + 161 validation & 161\\

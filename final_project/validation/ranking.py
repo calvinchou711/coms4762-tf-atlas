@@ -9,16 +9,17 @@ import pandas as pd
 from scipy.linalg import solve
 from scipy.stats import rankdata
 from sklearn.metrics import average_precision_score as ap
+from sklearn.model_selection import GroupKFold
 from threadpoolctl import threadpool_limits
 
 from final_project.gcp_nextgen.dev_benchmarks import topk_hits
 from final_project.rebuilt_paper.analysis.ap_metrics import ci, random_ap, weighted_ap, weights
 from final_project.rebuilt_paper.analysis.matched_refit import standardize, validate_split
-from .cohort import SAVED, checked, load, save, save_json
+from .cohort import RESULTS, SAVED, checked, load, save, save_json
 
 
-def fit_kernel(views, fit, query):
-    """Quadratic kernel used in the three-input baseline, before centering."""
+def cosine_similarity(views, fit, query):
+    """Mean cosine similarity to the fit genes, standardized within the fit."""
     if not views or any(len(view) != len(views[0]) for view in views):
         raise ValueError("Expected one or more features")
     validate_split(fit, query, len(views[0]))
@@ -28,7 +29,12 @@ def fit_kernel(views, fit, query):
         x = standardize(view, fit)[rows]
         x /= np.maximum(np.linalg.norm(x, axis=1, keepdims=True), 1e-12)
         similarity += x @ x[: len(fit)].T / len(views)
-    return ((1 + similarity) / 2) ** 2
+    return similarity
+
+
+def fit_kernel(views, fit, query):
+    """Quadratic kernel used in the three-input baseline, before centering."""
+    return ((1 + cosine_similarity(views, fit, query)) / 2) ** 2
 
 
 def weighted_fit(kernel, targets, w, penalty=0.2):
@@ -92,6 +98,57 @@ def score(y, pred):
     top = [topk_hits(h, s) for h, s in zip(hit.T, pred.T)]
     return dict(ap6=points[0], ap7=points[1], macro_ap=np.mean(points),
                 top20_6=top[0], top20_7=top[1])
+
+
+def family_tuning_sensitivity(data):
+    """Reselect the primary kernel in family-grouped inner folds on the same outer split."""
+    views = list(data.features.values())
+    y = data.primary[:, 6:8] / data.primary.sum(axis=1, keepdims=True)
+    outer = data.folds["family_disjoint", 0]
+    penalties = (0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10, 50, 100)
+    grid = [(degree, penalty) for degree in (1, 2) for penalty in penalties]
+    predictions = {name: np.full_like(y, np.nan) for name in ("grouped_narrow", "grouped_wide")}
+    choices = {name: [] for name in predictions}
+    for fold in np.unique(outer):
+        train, query = np.flatnonzero(outer != fold), np.flatnonzero(outer == fold)
+        if set(data.families[train]) & set(data.families[query]):
+            raise ValueError("Overlapping outer families")
+        inner = np.full((len(grid), len(train), 2), np.nan)
+        groups = data.families[train]
+        for fit_local, val_local in GroupKFold(n_splits=3).split(train, groups=groups):
+            fit, val = train[fit_local], train[val_local]
+            if set(groups[fit_local]) & set(groups[val_local]):
+                raise ValueError("Overlapping inner families")
+            similarity = cosine_similarity(views, fit, val)
+            kernels = {1: similarity, 2: ((1 + similarity) / 2) ** 2}
+            weights = np.ones(len(fit))
+            for j, (degree, penalty) in enumerate(grid):
+                inner[j, val_local], _ = weighted_fit(kernels[degree], y[fit], weights, penalty)
+        objective = [score(y[train], pred)["macro_ap"] for pred in inner]
+        similarity = cosine_similarity(views, train, query)
+        kernels = {1: similarity, 2: ((1 + similarity) / 2) ** 2}
+        for name, max_penalty in [("grouped_narrow", 0.5), ("grouped_wide", 100)]:
+            chosen = max((j for j, (_, penalty) in enumerate(grid) if penalty <= max_penalty),
+                         key=lambda j: (objective[j], grid[j][1], -grid[j][0]))
+            degree, penalty = grid[chosen]
+            choices[name].append([int(fold), degree, penalty])
+            predictions[name][query], _ = weighted_fit(
+                kernels[degree], y[train], np.ones(len(train)), penalty
+            )
+    return {name: {**score(y, pred), "choices": choices[name]} for name, pred in predictions.items()}
+
+
+def rescue_pooling_sensitivity():
+    """Rescore existing rescue family-fold predictions by within-fold midranks."""
+    path = checked(RESULTS / "transfer_scores.csv.gz",
+                   "ea88616de4245c433ed675be3e5b0b2e3390807002d425c827bff2af8a4c4597")
+    columns = ["primary_family", "primary_KRR", "primary_MKL", "rescue_nested"]
+    frame = pd.read_csv(path, float_precision="round_trip").query("panel=='b_rescue' and pooling=='raw'")
+    if len(frame) != 141 or frame.gene.nunique() != 141 or frame.hit.sum() != 16:
+        raise ValueError("Unexpected rescue family comparison")
+    midranks = frame.groupby("fold")[columns].transform(lambda s: (s.rank() - 0.5) / len(s))
+    return {name: {"raw": ap(frame.hit, frame[name]), "midrank": ap(frame.hit, midranks[name])}
+            for name in columns}
 
 
 def splits(data):
@@ -246,5 +303,12 @@ def uncertainty(scores, data, hit, out):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=Path("reproduced"), help="New results directory")
+    parser.add_argument("--review-sensitivity", action="store_true",
+                        help="Print grouped primary kernel tuning and rescored rescue AP")
+    args = parser.parse_args()
     with threadpool_limits(limits=1):
-        run(parser.parse_args().output)
+        if args.review_sensitivity:
+            print("Primary grouped tuning", family_tuning_sensitivity(load()))
+            print("Rescue fold pooling", rescue_pooling_sensitivity())
+        else:
+            run(args.output)

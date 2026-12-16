@@ -1,5 +1,5 @@
 \section{Matched comparisons for the nine fractions}\label{app:matched}
-The largest family comprised 205 genes and occupied one fold. The other folds had 113, 112, 112 and 112 genes. For each outer split, we randomly ordered the remaining genes or families, assigned each to the smallest of four groups and reserved the first group for validation. This left 336--475 genes for fitting. In random partitions (seeds 742, 1742, 2742), 638, 631 and 638 held-out genes had a relative in training.
+The largest family, C2H2 zinc fingers, comprised 205 genes and occupied one fold. The other folds had 113, 112, 112 and 112 genes. For each outer split, we randomly ordered the remaining genes or families, assigned each to the smallest of four groups and reserved the first group for validation. This left 336--475 genes for fitting. In random partitions (seeds 742, 1742, 2742), 638, 631 and 638 held-out genes had a relative in training.
 
 For these comparisons we selected weight decay by validation cross-entropy and averaged predictions over three seeds (42--44) without refitting. Two outcomes, seven models, two decays, three seeds and 20 splits gave 1,680 fits. For the shrunken family mean we assigned weight $r/(r+10)$ to the mean across $r$ training relatives and the balance to the overall training mean.
 
@@ -20,6 +20,6 @@ Predictor & MAE & MAE, 6--8 & KL & MAE & MAE, 6--8 & KL\\\midrule
 \bottomrule\end{tabular*}
 \end{tbl}
 
-On pooled clusters 6--8, the joint MLP reduced MAE relative to the linear family model by 0.047 points on gene splits (0.015 to 0.087) and 0.008 on family splits ($-0.003$ to 0.034). We resampled 43 families (seed 483), weighting genes equally with folds and fits fixed. Giving families equal weight reduced the difference in gains over the training mean from 0.040 to 0.017. Omitting one family at a time gave 0.033--0.046 with equal gene weights.
+For clusters 6, 7 and 8, the signed MAE changes (MLP minus training mean, in points) were $(-0.156,0.027,\approx 0)$ in pooled gene splits and $(-0.011,\approx 0,0.001)$ in pooled family splits. For primary fractions they were $(-0.151,0.020,\approx 0)$ and $(0.044,0.002,\approx 0)$, respectively. Giving families equal weight reduced the pooled rare-state split gap from 0.040 to 0.017. Omitting one family at scoring gave 0.033--0.046, including 0.039 without C2H2 zinc fingers.
 
-We drew 12 additional family partitions and matched each with a random gene partition of identical training, validation and evaluation sizes. On pooled clusters 6--8, the MLP reduced MAE relative to the training mean by 0.043 points on gene splits (range 0.009 to 0.063) and 0.005 on family splits ($-0.013$ to 0.023). All 12 comparisons favored gene splits. Overall MAE increased in both settings each time. The partitions reuse the same genes.
+Across 12 additional size-matched partitions, all comparisons favored gene splits for pooled clusters 6--8. The mean MAE gains were 0.043 on gene splits and 0.005 on family splits. Overall MAE increased in both settings for every comparison. The partitions reuse the same genes.

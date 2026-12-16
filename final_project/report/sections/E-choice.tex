@@ -2,14 +2,14 @@
 \subsection*{Selection of a model for testing}
 We allowed one additional ranking model to be tested and considered 27 candidates (five earlier and 22 later models). A model qualified if the lower bound of its paired 95\% bootstrap interval for the AP gain was positive against both family ridge and KRR. The original rule resampled individual genes.
 
-We considered three development sets in order of priority. No model qualified on the 821 primary genes. MKL qualified on the 163 rescue genes. A Plackett--Luce model qualified on 544 genes shared with the external study (AP 0.313, lower gains 0.00949 and 0.00131). Rescue took priority. No model qualified for the continuous outcomes. We reproduced this choice and all 164 rows of the decision table. Test results come from the original evaluations.
+We considered three development sets in order of priority. No model qualified on the 821 primary genes. MKL qualified on the 163 rescue genes. A Plackett--Luce model qualified on 544 genes shared with the external study (AP 0.313, lower gains 0.00949 and 0.00131). Rescue took priority. No model qualified for the continuous outcomes. We reproduced this choice and the 164 rows of the saved model selection table. Test results come from the original evaluations.
 
 \subsection*{Learning the kernel weights}
-We used predictions for held-out primary families to estimate the contribution of each feature source \citep{simplemkl}. We combined the scores with nonnegative weights summing to one. We divided each hit--nonhit score difference by 0.05 and minimized the mean logistic loss across clusters 6 and 7 plus 0.02 times the squared distance from equal weights.
+Within each outer fit, we used predictions for held-out families in its primary training set to estimate each feature source's contribution \citep{simplemkl}. We combined the scores with nonnegative weights summing to one. We divided each hit--nonhit score difference by 0.05 and minimized the mean logistic loss across clusters 6 and 7 plus 0.02 times the squared distance from equal weights.
 
 For the final fit we applied the learned weights to similarities before computing the quadratic kernel with $\lambda=0.2$. Squaring the weighted similarity introduces cross-products absent from the linear combination of scores used to learn the weights.
 
-The final weights were 60.0\% for ESM-C with six billion parameters, 37.4\% for GenePT and 2.58\% for ESM3 structural and functional features \citep{esm3}. Each of the other three weights (motif, protein interaction and amino acid attention) was below $10^{-16}$. These weights depend on the other features available and have no direct biological interpretation.
+The separate final refit gave weights of 60.0\% to ESM-C with six billion parameters, 37.4\% for GenePT and 2.58\% for ESM3 structural and functional features \citep{esm3}. Each of the other three weights (motif, protein interaction and amino acid attention) was below $10^{-16}$. The primary KRR comparison changes embeddings as well as weighting. With all seven inputs held fixed, AP with equal versus learned weights was 0.728 versus 0.722 on gene splits and 0.182 versus 0.196 on family splits.
 
 \begin{tbl}{Differences in AP for MKL on 163 rescue development genes. Brackets cover the central 95\% of 2,000 paired resamples with fixed scores. For families we used 47 blocks, treating unresolved or multiple labels as singletons. Four family draws lacked a positive or a negative.}{uncertainty}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}\toprule

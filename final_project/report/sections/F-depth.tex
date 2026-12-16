@@ -8,7 +8,7 @@ For $k$ of $n$ rescue cells in cluster 6, the corrected odds ratio was $(k+0.5)(
 
 At twice the control odds, the expected cluster 6 count rounded down first meets both criteria at 236 cells. Rounding to the nearest integer gives 224. For an odds ratio of 2.5 the counts are 120 and 104. These examples give no fixed minimum depth. Cells may be dependent and the cutoff depends on the other tests.
 
-\begin{tbl}{Effect of subsampling on rescue AP. We fixed the rankings of 72 genes with at least 100 rescue cells, sampled without replacement and applied only the twofold odds rule. Entries after the first row are medians over 2,000 draws. Intervals reflect cell subsampling alone.}{depth}
+\begin{tbl}{Effect of subsampling on rescue AP. We fixed the rankings of 72 genes with at least 100 rescue cells, sampled without replacement and applied only the twofold odds rule. Entries after the first row are medians over 2,000 draws. Intervals reflect cell subsampling alone. With the significance filter omitted from all rows, smaller samples added threshold crossings through sampling noise.}{depth}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}\toprule
 Cells per gene & Above cutoff & Family AP & KRR AP & MKL AP & MKL minus family\\\midrule
 All observed & 15 & 0.515 & 0.779 & 0.847 & 0.332\\
@@ -18,7 +18,7 @@ All observed & 15 & 0.515 & 0.779 & 0.847 & 0.332\\
 \bottomrule\end{tabular*}
 \end{tbl}
 
-We compared hits with nonhits in the same fold under the original hit definition. We gave ties half credit and averaged within each hit first. Cell count alone ordered 88.6\% correctly, although we only know the count after the experiment. Restricting cell counts to within a factor of two left 85 pairs and 15 hits. Accuracy was 52.0\% for cell count, 71.5\% for family ridge, 86.9\% for KRR and 93.1\% for MKL. Tightening the ratio to 1.25 left just 25 pairs from 13 hits. MKL ordered all 25 correctly.
+We compared hits with nonhits in the same fold under the original hit definition. We gave ties half credit and averaged within each hit first. Cell count alone ordered 88.6\% correctly, although we only know the count after the experiment. Restricting cell counts to within a factor of two left 85 pairs and 15 hits. Accuracy was 52.0\% for cell count, 71.5\% for family ridge, 87.0\% for KRR and 93.0\% for MKL. Tightening the ratio to 1.25 left just 25 pairs from 13 hits. MKL ordered all 25 correctly.
 
 \subsection*{Weighting by cell count or cluster frequency}
 We weighted primary squared errors by $N_g/(N_g+100)$ to downweight genes with few cells. On gene splits with all outer training genes, fixed three-input KRR achieved AP of 0.405 with equal weights, 0.392 with depth weights and 0.402 after rescaling to preserve the total weight. All three gave about 0.039 on family splits.
