@@ -4,7 +4,7 @@ We reserved 30\% of the 1,071 genes and divided these equally between validation
 
 We initialized the output weights at zero and the biases at the log of the training mean fractions. The joint MLP had 128 inputs, 32 rectified linear units and nine outputs. We trained with full-batch AdamW for up to 500 epochs, stopping after 60 epochs without improvement. Learning rates were 0.01 for linear models and 0.003 for MLPs. For each weight decay (0.01 and 0.1), we retained the epoch with lowest validation cross-entropy. We selected the decay with the higher mean validation Spearman correlation across clusters 6--8. The joint MLP used 0.01 and epoch eight.
 
-\begin{tbl}{Original test results. Left, MAE in percentage points, mean KL divergence $\sum_c p_{gc}\log(p_{gc}/\hat p_{gc})$ and mean Spearman $\rho$ for clusters 6--8. Right, correlations with rescue log odds and AP for cluster 6. A constant has undefined $\rho$. Clusters 7 and 8 had no rescue hits, so AP is undefined for both.}{original}
+\begin{tbl}{Original test results. Left, MAE in percentage points, mean Kullback--Leibler (KL) divergence $\sum_c p_{gc}\log(p_{gc}/\hat p_{gc})$ and mean Spearman $\rho$ for clusters 6--8. Right, correlations with rescue log odds and AP for cluster 6. A constant has undefined $\rho$. Clusters 7 and 8 had no rescue hits, so AP is undefined for both.}{original}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}\toprule
  &\multicolumn{4}{c}{Pooled fractions, 161 genes}&\multicolumn{4}{c}{Rescue enrichment, 31 genes}\\
 \cmidrule(lr){2-5}\cmidrule(l){6-9}

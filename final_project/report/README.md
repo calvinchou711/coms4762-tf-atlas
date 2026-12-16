@@ -23,4 +23,4 @@ The compiled PDF can differ in creation metadata across builds. Compare text, fi
 
 ## Availability
 
-[links.json](links.json) specifies the public code repository and the tagged processed-data release. Rebuild with `--strict` to require both links. For the download and replay, follow the [repository instructions](https://github.com/calvinchou711/coms4762-tf-atlas).
+[links.json](links.json) specifies the public code repository and the course Google Drive folder. Rebuild with `--strict` to require both links. Download the data with a Columbia LionMail account or from the public release without signing in. Follow the repository instructions to set up and replay the analysis. [Google Drive](https://drive.google.com/drive/folders/1UnawwANZa6mWLC0h3Hg3xG5p1V_rO9dE) · [Public release](https://github.com/calvinchou711/coms4762-tf-atlas/releases/tag/course-final) · [Repository](https://github.com/calvinchou711/coms4762-tf-atlas)

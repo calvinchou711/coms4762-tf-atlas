@@ -77,7 +77,9 @@ def overview():
         if h:
             g.rect(x, 78-h, 9, h, "green" if i >= 6 else "soft")
         g.text(x+4.5, 87, str(i), 10, "muted", "c")
-    g.text(168, 105, r"\emph{FERD3L}, day 7")
+    g.text(252, 98, "Cluster", 9.6, "muted", "c")
+    g.text(193, 27, r"Cells (\%)", 9.6, "muted")
+    g.text(168, 106, r"\emph{FERD3L}, day 7")
     g.text(168, 118, f"{counts[6]} of {counts.sum()} cells in cluster 6", color="green")
     for y, name, test in [(39, "Gene", set([1])), (68, "Family", {0,1,2})]:
         g.text(335, y, name)
@@ -111,7 +113,7 @@ def expression():
 
 
 def errors():
-    g = Drawing("errors", 150)
+    g = Drawing("errors", 160)
     raw = pd.read_csv(RESULTS / "distribution_paired.csv")
     df = raw[(raw.model == "combined_mlp") & (raw.reference == "training_mean")]
     for x, title in [(3, "Target and split"), (230, "All nine clusters"), (399, "Clusters 6 to 8")]:
@@ -135,6 +137,7 @@ def errors():
             for end in (v.lower,v.upper):
                 g.rect(x + end*875-.55, y-3, 1.1, 6, c)
             g.dot(x+v.delta*875, y, 3.6, c, row%2)
+    g.text(315, 153, "Change in MAE (percentage points)", 10.1, "muted", "c")
     return g.finish()
 
 
@@ -215,7 +218,7 @@ def fine():
 
 def relatives():
     df = pd.read_csv(RESULTS / "exchange_sensitivity.csv")
-    g = Drawing("relatives", 130)
+    g = Drawing("relatives", 142)
     for x,c,s,sq in [(126,"blue","Relatives in training",False),(281,"rust","Matched replacements",True)]:
         g.dot(x, 9, 3.8, c, sq)
         g.text(x + 10, 9, s, 10.9, c, bold=True)
@@ -223,6 +226,7 @@ def relatives():
         xp = 141+318*tick
         g.rect(xp, 23, .8, 89, "muted" if tick == .5 else "line")
         g.text(xp, 122, f"{tick*100:g}" + r"\%", 10.4, "muted", "c")
+    g.text(300, 136, "Pairs with hit ranked higher", 10.4, "muted", "c")
     g.rect(0, 67, 480, .6, "line")
     for i,(cluster,model) in enumerate([(6,"kernel"), (6,"prefix"), (7,"kernel"), (7,"prefix")]):
         v=df[(df.cluster==cluster)&(df.model==model)&(df.assignment=="minimum")].iloc[0]

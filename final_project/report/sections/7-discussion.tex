@@ -1,7 +1,7 @@
 \subsection{Distinct responses within cluster 6 recur across screens}
 To distinguish responses that look alike at the level of the nine states, we used Joung et al.'s 25 fine groups from clusters 6--8 \citep{joung}. Among cluster 6 cells, group 15 predominated for \tf{FERD3L}, while group 7-1 predominated for \tf{MSGN1}. Both patterns recurred in rescue (Figure~\ref{fig:fine}).
 
-\reportfig{fine}{Fine cell states within cluster 6. Each bar gives the proportions in the indicated groups among cells in cluster 6. The numbers to the left give the cell counts. We label groups that predominate for at least one TF.}{fine}
+\reportfig{fine}{Fine cell states within cluster 6. Each bar divides a TF's cluster 6 cells among finer expression groups. The numbers to the left give the cluster 6 cell counts. We label groups that predominate for at least one TF.}{fine}
 
 We tested whether this agreement extended to the other primary hits for cluster 6 with rescue measurements. Let $p_j$ be the fraction of a TF's primary cluster 6 cells in fine group $j$ and $q_j$ the corresponding fraction for a candidate rescue TF. The Bhattacharyya similarity $\sum_{j=1}^{25}\sqrt{p_jq_j}$ is zero for disjoint profiles and one for identical profiles. The measured profile found the correct rescue match for 10 of the 12 hits when candidates were limited to those hits. Matches became harder to recover when we included every measurable rescue profile.
 
@@ -9,10 +9,10 @@ We tested whether this agreement extended to the other primary hits for cluster 
 Could embeddings predict these profiles for an unmeasured TF? We fit models on the square roots of the primary fine-group fractions, excluding each query from both screens. The embeddings gave little improvement over predicting the same profile for every TF, even among the strong primary hits (Appendix~\ref{app:fine}). A common reference also gave the lowest mean distance when we modeled continuous expression instead of clusters (Appendix~\ref{app:clouds}).
 
 \section{Discussion}
-Protein and text embeddings helped prioritize TFs for a broad differentiation response when related genes had already been measured. A simple gene-symbol rule did nearly as well in that setting. Predictions were much weaker for unseen families. The embeddings gave little guidance about the resulting cell type. The cluster 6 fractions for \tf{FERD3L} and \tf{MSGN1} were close, even though their fine groups differed across both screens.
+We expected protein and text embeddings to improve ranking beyond family labels. They helped recover strong responses in clusters 6 and 7 when training included related genes, but a simple gene-symbol rule did nearly as well. Recovery was much lower for unseen families. Within cluster 6, similar fractions for \tf{FERD3L} and \tf{MSGN1} concealed distinct expression profiles that recurred in both batches. The embeddings captured little of that finer variation.
 
 The atlas measures a day-seven response from one starting cell line. Joung et al.\ also found that isoforms of a gene can shift pseudotime differently \citep{joung}. Pooling by gene hides those differences, and equal weights for the ESM-C product vectors can differ from the cell-count weights in the outcome (Appendix~\ref{app:sources}). The two batches let us compare responses within this atlas. In a separate assay, embeddings and family ridge performed similarly at predicting loss of the pluripotency marker TRA-1-60 \citep{ng} (Appendix~\ref{app:transfer}).
 
-A direct follow-up would prespecify a cell type, such as peripheral neuron-like cells, and the markers used to confirm it. We would compare confirmed hits among the first 20 TFs ranked by each method, with comparable cell coverage and separate results for represented and unseen families.
+A follow-up screen could specify marker panels for target cell types across several lineages before ranking the TFs. For each target, we would compare how many of each model's first 20 choices meet the marker criteria at comparable cell coverage. We would report recovery separately for families represented in training and for unseen families.
 
 @@availability@@
