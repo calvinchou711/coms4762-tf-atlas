@@ -17,7 +17,7 @@ Shared family or similarity $\geq 0.30$ & 0.449 & 0.040\\
 \bottomrule\end{tabular*}
 \end{tbl}
 
-\subsection*{What can a gene name or description reveal?}
+\subsection*{Information in gene symbols and descriptions}
 For an unseen prefix we predicted the overall training mean. On the full training sets, the prefix rule scored 0.375 AP on gene splits and 0.019 on family splits. Using within-fold ranks raised the latter to 0.052 (Table~\ref{tab:calibration}).
 
 Of 653 summaries matched by exact symbol, 24 of 33 for primary hits and 261 of 620 for nonhits included a developmental term. We removed the initial symbol, the gene's own name, family terms and developmental terms from a word frequency model. We included \tf{ARNTL2} under its verified alias. Before masking, ridge regression achieved AP of 0.140 on gene splits and 0.061 on family splits. After masking, AP was 0.148 and 0.059, respectively. We used sublinear term frequencies, inverse document frequencies, a training vocabulary with at least two documents per word and ridge penalty one. A word filter can miss synonyms and cannot remove information from a pretrained model. The release date alone cannot tell us when individual statements entered the literature.

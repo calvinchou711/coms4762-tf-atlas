@@ -37,6 +37,10 @@ class Drawing:
         else:
             self.lines.append(rf"\put({x:.2f},{self.h-y:.2f}){{\color{{{color}}}\circle*{{{2*radius}}}}}")
 
+    def panel(self, x, y, letter, title):
+        self.text(x, y, letter, 12, bold=True)
+        self.text(x+15, y, title, 10.9, bold=True)
+
     def finish(self):
         return (self.name, rf"\expandafter\newcommand\csname figure@{self.name}\endcsname{{%" + "\n" +
                 rf"\begingroup\setlength{{\unitlength}}{{1bp}}\begin{{picture}}(480,{self.h})%" +
@@ -44,201 +48,273 @@ class Drawing:
 
 
 def overview():
-    g = Drawing("overview", 127)
-    for x, name, c in [(0, "1   Represent each TF", "blue"), (168, "2   Predict nine fractions", "green"),
-                       (335, "3   Vary family coverage", "rust")]:
-        g.rect(x, 1, 145, 1.8, c)
-        g.text(x, 15, name, 11.9, c, bold=True)
-    for x in [155, 322]:
-        g.text(x, 58, r"$\longrightarrow$", 13, "muted", "c")
-    for y, name, row in [(38, "Protein", [2,5,3,6,1,4,3,6,2,5,4,2]),
-                         (65, "Gene text", [3,1,3,4,6,5,1,2,3,4,3,6])]:
-        g.text(0, y, name)
-        for i, strength in enumerate(row):
-            g.rect(56+7*i, y-6, 6, 12, f"blue!{strength*16}!white")
-    g.text(0, 90, "Protein and text embeddings")
-    g.text(0, 105, "Baselines include family")
-    g.text(0, 118, "labels and the training mean.")
-    # The bars show one measured response. Only the embeddings and splits
-    # are schematic. Include empty clusters when computing the nine fractions.
+    g = Drawing("overview", 131)
+    g.panel(0, 9, "A", "Model inputs and output")
+    g.panel(154, 9, "B", "Measured day-seven profiles")
+    g.panel(338, 9, "C", "Evaluation splits")
+
+    for x, name, encoder in [(0, "Protein", "ESM-2"), (72, "Gene text", "GenePT")]:
+        g.rect(x, 23, 63, 33, "pale")
+        g.text(x+31.5, 33, name, 10.4, align="c", bold=True)
+        g.text(x+31.5, 46, encoder, 10.1, "muted", "c")
+        g.rect(x+31.2, 56, .6, 8, "muted")
+    g.rect(31.5, 64, 72, .6, "muted")
+    g.text(67.5, 73, r"$\downarrow$", 12, "muted", "c")
+    g.rect(4, 83, 127, 27, "pale")
+    g.text(67.5, 91, "Response model", 10.3, "ink", "c", True)
+    g.text(67.5, 103, r"$\hat p_{g0},\ldots,\hat p_{g8}$", 11, "ink", "c")
+    g.text(67.5, 123, "Nine cell-state fractions", 10.1, "muted", "c")
+
     cells = pd.read_csv(F / "validation/inputs/approved_markers.csv.gz")
-    example = cells.loc[(cells.batch == 0) & (cells.gene == "FERD3L")]
-    counts = example.groupby("louvain").cells.sum().reindex(range(9), fill_value=0)
-    fractions = counts / counts.sum()
-    if not (0 < fractions.max() <= .40):
-        raise ValueError("Check the scale of the example response")
+    primary = cells[cells.batch.eq(0)]
+    symbols = ["FERD3L", "MSGN1"]
+    colors = ["ink", "green"]
+    for i, (symbol, color) in enumerate(zip(symbols, colors)):
+        x = 154 + i*82
+        g.rect(x, 23, 8, 6, color)
+        g.text(x+12, 26, rf"\emph{{{symbol}}}", 10.1)
+    g.text(172, 41, r"Cells (\%)", 10.1, "muted")
+    g.rect(270, 49, 47, 49, "pale")
     for pct in (0, 20, 40):
-        y = 78 - pct * 1.16
-        g.text(190, y, rf"{pct}\%", 9.6, "muted", "r")
-        g.rect(193, y, 119, .6, "line" if pct else "muted")
-    for i, fraction in enumerate(fractions):
-        h = 116 * fraction
-        x = 195+13.25*i
-        if h:
-            g.rect(x, 78-h, 9, h, "green" if i >= 6 else "soft")
-        g.text(x+4.5, 87, str(i), 10, "muted", "c")
-    g.text(252, 98, "Cluster", 9.6, "muted", "c")
-    g.text(193, 27, r"Cells (\%)", 9.6, "muted")
-    g.text(168, 106, r"\emph{FERD3L}, day 7")
-    g.text(168, 118, f"{counts[6]} of {counts.sum()} cells in cluster 6", color="green")
-    for y, name, test in [(39, "Gene", set([1])), (68, "Family", {0,1,2})]:
-        g.text(335, y, name)
+        y = 98 - pct * 1.18
+        g.text(171, y, str(pct), 10.1, "muted", "r")
+        g.rect(176, y, 141, .55, "line" if pct else "muted")
+    for i, (symbol, color) in enumerate(zip(symbols, colors)):
+        counts = (primary.loc[primary.gene.eq(symbol)].groupby("louvain").cells
+                  .sum().reindex(range(9), fill_value=0))
+        fractions = counts / counts.sum()
+        if not 0 < fractions.max() <= .4:
+            raise ValueError(f"Check the scale of the {symbol} example")
+        for cluster, fraction in enumerate(fractions):
+            if fraction:
+                height = 118 * fraction
+                g.rect(177+15.6*cluster+i*5.7, 98-height, 5.5, height, color)
+    for cluster in range(9):
+        g.text(182.5+15.6*cluster, 109, str(cluster), 10.1, "muted", "c")
+    g.text(246, 123, "Atlas cluster", 10.1, "muted", "c")
+
+    for y, name, test in [(49, "Gene", {1}), (76, "Family", {0, 1, 2})]:
+        g.text(338, y, name)
         for j, family in enumerate("AAABBB"):
-            x = 376+17*j
-            g.rect(x, y-8, 15, 16, "rust" if j in test else "pale")
-            g.text(x+7.5, y, family, 10.3, "white" if j in test else "ink", "c", True)
-    g.text(335, 92, "A and B denote families.")
-    g.text(335, 105, "Gray genes in training")
-    g.text(335, 118, "Orange genes held out", color="rust")
+            x = 380+16*j+3*(j >= 3)
+            g.rect(x, y-7, 13.5, 14, "rust" if j in test else "pale")
+            g.text(x+6.75, y, family, 10, "white" if j in test else "ink", "c", True)
+    for y, label, color in [(100, "Training gene", "pale"), (116, "Held-out gene", "rust")]:
+        g.rect(338, y-4, 8, 8, color)
+        g.text(350, y, label, 10.1)
     return g.finish()
 
 
 def expression():
     df = pd.read_csv(RESULTS / "marker_cpm.csv")
     genes = ["FBN2", "TAGLN", "KRT8", "KRT18", "ZIC1", "SLC1A3"]
-    g = Drawing("markers", 110)
-    g.text(1, 10, "Cluster", 11.2, "muted", bold=True)
-    g.text(113, 10, "Cells", 11.2, "muted", "r", True)
+    g = Drawing("markers", 131)
+    g.text(0, 11, "Cluster", 10.6, bold=True)
+    g.text(108, 11, "Cells", 10.6, align="r", bold=True)
     for i, symbol in enumerate(genes):
-        x = 125 + 59.2*i
-        g.text(x+28.5, 10, r"\emph{" + symbol + "}", 10.9, "muted", "c")
-        for j, v in enumerate(df[symbol]):
-            m = v == df[symbol].max()
-            g.rect(x, 21 + 22*j, 57, 20, "green" if m else "pale")
-            g.text(x+28.5, 31+22*j, f"{v:.3g}", 10.9, "white" if m else "ink", "c", m)
-    for j, z in df.iterrows():
-        g.text(1, 31+22*j, str(z.cluster).replace("-", "--"), 11)
-        g.text(113, 31+22*j, f"{z.cells:,}", 10.9, "ink", "r")
+        x = 124+59.2*i
+        g.text(x+28.5, 11, rf"\emph{{{symbol}}}", 10.8, align="c")
+        for row, value in enumerate(df[symbol]):
+            fraction = value / df[symbol].max()
+            g.rect(x, 20+21*row, 57, 19, f"green!{fraction*92:.1f}!white")
+            g.text(x+28.5, 29.5+21*row, f"{value:.3g}", 10.6,
+                   "white" if fraction > .76 else "ink", "c")
+    for row, entry in df.iterrows():
+        g.text(0, 29.5+21*row, str(entry.cluster).replace("-", "--"), 10.8)
+        g.text(108, 29.5+21*row, f"{entry.cells:,}", 10.6, align="r")
+
+    g.text(124, 117, "Expression relative to marker maximum", 10.1, "muted")
+    for i in range(24):
+        g.rect(345+4.6*i, 105, 4.6, 6.2, f"green!{92*i/23:.1f}!white")
+    g.rect(345, 111.2, 110.4, .5, "muted")
+    for x, label in [(345, "0"), (400.2, "50"), (455.4, r"100\%")]:
+        g.rect(x, 111.2, .5, 3.5, "muted")
+        g.text(x, 122, label, 9.6, "muted", "c")
     return g.finish()
+
+
+def split_legend(g, y, x=272):
+    g.dot(x, y, 3.25, "blue")
+    g.text(x+8, y, "Gene holdout", 10, "muted")
+    g.dot(x+91, y, 3.1, "rust", square=True)
+    g.text(x+99, y, "Family holdout", 10, "muted")
 
 
 def errors():
-    g = Drawing("errors", 160)
+    g = Drawing("errors", 157)
     raw = pd.read_csv(RESULTS / "distribution_paired.csv")
     df = raw[(raw.model == "combined_mlp") & (raw.reference == "training_mean")]
-    for x, title in [(3, "Target and split"), (230, "All nine clusters"), (399, "Clusters 6 to 8")]:
-        g.text(x, 10, title, 11.3, "ink", "l" if x == 3 else "c", True)
-    g.rect(0, 21, 480, .6, "line")
-    g.rect(0, 75, 480, .6, "line")
-    for x, metric in [(230, "mae_pp"), (399, "diff_mae_pp")]:
-        for tick in [-.08,-.04,0,.04,.08]:
-            xp = x + tick*875
-            g.rect(xp, 23, .8 if tick == 0 else .45, 103, "muted" if tick == 0 else "line")
-            g.text(xp, 139, "0" if tick == 0 else f"\u0024{tick:+.2f}\u0024", 10.1, "muted", "c")
-        for row, (screen, scheme) in enumerate((s,t) for s in ["pooled","primary"] for t in REPEATS):
+    g.panel(150, 10, "A", "All nine clusters")
+    g.panel(325, 10, "B", "Clusters 6 to 8")
+    g.rect(0, 72, 480, .55, "line")
+    for x, metric in [(224, "mae_pp"), (398, "diff_mae_pp")]:
+        for tick in [-.10, -.05, 0, .05, .10]:
+            xp = x + tick*680
+            g.rect(xp, 19, .8 if tick == 0 else .45, 100, "muted" if tick == 0 else "line")
+            g.text(xp, 129, "0" if tick == 0 else f"${tick:+.2f}$", 10.1, "muted", "c")
+        for row, (screen, scheme) in enumerate((s, t) for s in ["pooled", "primary"] for t in REPEATS):
             v = df[(df.metric == metric) & (df.screen == screen) & (df.protocol == scheme)].iloc[0]
-            label = ["Both screens", "Primary only"][row//2]
-            unit = ["genes", "families"][row%2]
-            y = 35+25*row+(5 if row>=2 else 0)
-            c = ["blue","rust"][row%2]
+            y = 33+22*row+7*(row>=2)
+            color = ["blue", "rust"][row % 2]
             if metric == "mae_pp":
-                g.text(3, y, f"{label}, {unit}", 10.8, c, bold=(row%2==1))
-            g.rect(x + v.lower*875, y-.9, (v.upper-v.lower)*875, 1.8, c)
-            for end in (v.lower,v.upper):
-                g.rect(x + end*875-.55, y-3, 1.1, 6, c)
-            g.dot(x+v.delta*875, y, 3.6, c, row%2)
-    g.text(315, 153, "Change in MAE (percentage points)", 10.1, "muted", "c")
+                label = ["Both batches", "Primary only"][row//2]
+                unit = ["genes", "families"][row%2]
+                g.text(0, y, f"{label}, {unit}", 10.6)
+            g.rect(x+v.lower*680, y-.75, (v.upper-v.lower)*680, 1.5, color)
+            for end in (v.lower, v.upper):
+                g.rect(x+end*680-.5, y-3, 1, 6, color)
+            g.dot(x+v.delta*680, y, 3.6, color, bool(row % 2))
+    g.text(311, 146, "MLP minus training-mean MAE (percentage points)", 10.2, "muted", "c")
     return g.finish()
 
 
-def comparison(name, rows, xlim, panels, headings, rowheight=19):
-    h = 37 + rowheight*len(rows)
-    g = Drawing(name, h)
-    g.text(0, 9, headings[0], 11.5, "ink", bold=True)
-    for i, (label, _) in enumerate(rows):
-        g.text(0, 38+i*rowheight, label, 10.9)
-    g.rect(0, 22, 480, .6, "line")
-    for col, (kind, x, color) in enumerate([(panels[0],146,"blue"),(panels[1],321,"rust")]):
-        g.text(x+65, 9, headings[1+col], 11.5, color, "c", True)
-        for tick in np.linspace(0, xlim, 5):
-            start = x+124*tick/xlim
-            g.rect(start, 23, .5, h-42, "line")
-            g.text(start, h-7, f"{tick:.1f}", 9.9, "muted", "c")
-        for i, (_, values) in enumerate(rows):
-            v=values[kind]
-            y=38+i*rowheight
-            if not 0 <= v <= xlim:
-                raise ValueError("A bar would exceed the scale")
-            g.rect(x, y-4, 124*v/xlim, 8, color)
-            g.text(x+158, y, f"{v:.3f}", 10.6, color, "r")
-    return g.finish()
+def ap_comparison(g, rows, panels, xlim, ticks, axis_label):
+    plot_start, plot_width = 150, 216
+    last = 38 + 15*(len(rows)-1)
+    for tick in ticks:
+        x = plot_start + tick/xlim*plot_width
+        g.rect(x, 27, .5, last-20, "line")
+        g.text(x, last+17, "0" if tick == 0 else f"{tick:.1f}", 10, "muted", "c")
+    g.text(plot_start+plot_width/2, last+31, axis_label, 10.2, "muted", "c")
+    for x, label, color in [(425, "Gene", "blue"), (479, "Family", "rust")]:
+        g.text(x, 23, label, 9.9, color, "r", True)
+    for i, (label, values) in enumerate(rows):
+        y = 38+15*i
+        gene, family = (values[protocol] for protocol in panels)
+        if not (0 <= gene <= xlim and 0 <= family <= xlim):
+            raise ValueError("AP value outside plot bounds")
+        gx = plot_start + gene/xlim*plot_width
+        fx = plot_start + family/xlim*plot_width
+        g.text(0, y, label, 10.5)
+        if gx != fx:
+            g.rect(min(gx,fx), y-.6, abs(gx-fx), 1.2, "soft")
+        g.dot(gx, y, 3.3, "blue")
+        g.dot(fx, y, 3, "rust", square=True)
+        g.text(425, y, f"{gene:.3f}", 10.1, "blue", "r")
+        g.text(479, y, f"{family:.3f}", 10.1, "rust", "r")
 
 
 def matched():
     df = pd.read_csv(RESULTS / "bridge.csv")
-    table = df[df.pooling.eq("raw")].groupby(["model","protocol"]).macro_ap.mean().unstack()
-    models = [("Family ridge","family_ridge"), ("Symbol prefix","prefix3"), ("Joint linear softmax","combined_linear"),
-              ("ESM-2 MLP","esm2_mlp"), ("GenePT MLP","genept_mlp"), ("Joint MLP","combined_mlp"), ("Two-input KRR","fixed_2"), ("Three-input KRR","fixed_3")]
-    return comparison("matched", [(label,table.loc[key]) for label,key in models], .4, REPEATS,
-                      ["Mean AP","Genes held out","Families held out"], rowheight=17)
+    table = df[df.pooling.eq("raw")].groupby(["model", "protocol"]).macro_ap.mean().unstack()
+    models = [("Family ridge", "family_ridge"), ("Symbol prefix", "prefix3"),
+              ("Joint linear softmax", "combined_linear"), ("ESM-2 MLP", "esm2_mlp"),
+              ("GenePT MLP", "genept_mlp"), ("Joint MLP", "combined_mlp"),
+              ("Two-input KRR", "fixed_2"), ("Three-input KRR", "fixed_3")]
+    g = Drawing("matched", 256)
+    g.panel(0, 10, "A", "Model comparison on matched training sets")
+    split_legend(g, 10, 295)
+    ap_comparison(g, [(label, table.loc[key]) for label, key in models], REPEATS,
+                  .4, [0, .1, .2, .3, .4], "Mean average precision")
+    g.panel(0, 192, "B", "Hits in the top 20 from tuned KRR")
+    g.text(425, 192, "Gene", 9.9, "blue", "r", True)
+    g.text(479, 192, "Family", 9.9, "rust", "r", True)
+    ranks = pd.read_csv(RESULTS / "primary_ranking.csv")
+    ranks = ranks[ranks.model.eq("KRR") & ranks.pooling.eq("raw")]
+    gene = ranks[ranks.protocol.eq(REPEATS[0])]
+    family = ranks[ranks.protocol.eq(REPEATS[1])]
+    for tick in (0, 4, 8, 12):
+        x = 150 + tick*18
+        g.rect(x, 200, .5, 33, "line")
+        g.text(x, 244, str(tick), 10, "muted", "c")
+    for cluster, y, count in [(6, 207, 25), (7, 225, 8)]:
+        scores = gene[f"top20_{cluster}"]
+        family_score = family[f"top20_{cluster}"].item()
+        g.text(0, y, f"Cluster {cluster} ({count} hits)", 10.5)
+        start = 150 + scores.min()*18
+        end = 150 + scores.max()*18
+        g.rect(start, y-.75, end-start, 1.5, "blue")
+        for score in scores.unique():
+            g.dot(150+score*18, y, 3.3, "blue")
+        g.dot(150+family_score*18, y, 3, "rust", square=True)
+        g.text(425, y, f"{scores.min():.0f}--{scores.max():.0f}", 10.1, "blue", "r")
+        g.text(479, y, f"{family_score:.0f}", 10.1, "rust", "r")
+    return g.finish()
 
 
 def transfer():
     df = pd.read_csv(RESULTS / "transfer_summary.csv")
-    table = df[(df.pooling == "raw") & (df.unit == "family")].pivot(index="model",columns="panel",values="AP")
-    keys = [("Primary family ridge","primary_family"),("Primary KRR","primary_KRR"),
-            ("Primary MKL","primary_MKL"),("Rescue only","rescue_nested")]
-    return comparison("transfer", [(label,table.loc[key]) for label,key in keys], .8, ["a_on_b","b_rescue"],
-                      ["Rescue AP","Genes held out","Families held out"])
+    table = df[(df.pooling == "raw") & (df.unit == "family")].pivot(index="model", columns="panel", values="AP")
+    keys = [("Primary family ridge", "primary_family"), ("Primary KRR", "primary_KRR"),
+            ("Primary MKL", "primary_MKL"), ("Rescue-trained KRR", "rescue_nested")]
+    g = Drawing("transfer", 126)
+    g.text(0, 10, "Cluster 6 enrichment", 11.1, bold=True)
+    split_legend(g, 10, 295)
+    ap_comparison(g, [(label, table.loc[key]) for label, key in keys], ["a_on_b", "b_rescue"],
+                  .8, [0, .2, .4, .6, .8], "Average precision")
+    return g.finish()
 
 
 def fine():
     z = pd.read_csv(F / "validation/inputs/approved_markers.csv.gz")
     q = z.loc[z.louvain == 6].pivot(index=["gene", "batch"], columns="difflouvain", values="cells").fillna(0)
-    g = Drawing("fine", 129)
-    colors = ["blue", "rust", "green", "pale"]
-    names = ["15", "7-1", "10"]
-    g.text(0, 9, "Fine group", 10.7, "muted", bold=True)
-    for x, color, label in zip([93, 176, 257, 337], colors, [*names, "All other groups"]):
-        g.rect(x, 4, 11, 10, color)
-        g.text(x+15, 9, label, 10.6)
-    g.rect(0, 21, 480, .6, "line")
-    g.text(0, 32, "TF", 11, "muted", bold=True)
-    for x, label in [(89, "Primary screen"), (308, "Rescue screen")]:
-        g.text(x-8, 32, "Cells", 10, "muted", "r")
-        g.text(x+85, 32, label, 11, "ink", "c", True)
+    g = Drawing("fine", 151)
+    colors = ["ink", "teal", "ochre", "pale"]
+    groups = ["15", "7-1", "10"]
+    g.panel(84, 10, "A", "Primary batch")
+    g.panel(307, 10, "B", "Rescue batch")
+    g.text(0, 31, "TF", 10.7, "muted", bold=True)
+    width = 170
+    for origin in (84, 307):
+        g.text(origin-7, 31, r"$n$", 10.5, "muted", "r")
+        for tick in (0, 50, 100):
+            x = origin+width*tick/100
+            g.rect(x, 34, .5, 88, "line")
+            label = r"100\%" if tick == 100 else str(tick)
+            g.text(x, 30, label, 9.6, "muted", "c")
     for i, symbol in enumerate(["FERD3L", "MSGN1", "CDX1", "CDX2"]):
-        y = 52 + i*22
-        g.text(0, y, rf"\emph{{{symbol}}}", 10.9)
-        for batch, x in enumerate((89, 308)):
-            v = q.loc[(symbol, batch), :]
-            n = int(v.sum())
-            g.text(x-8, y, str(n), 10.6, "muted", "r")
-            w = [v[k] for k in names]
-            for j, count in enumerate([*w, n-sum(w)]):
-                width = count/n*171
-                if width:
-                    g.rect(x, y-8.5, width, 17, colors[j])
-                if width >= 29:
-                    g.text(x+width/2, y, rf"{100*count/n:.0f}\%", 10.3,
-                           "white" if j < 3 else "muted", "c", j < 3)
-                x += width
+        y = 47+22*i
+        g.text(0, y, rf"\emph{{{symbol}}}", 10.8)
+        for batch, origin in enumerate((84, 307)):
+            values = q.loc[(symbol, batch), :]
+            total = int(values.sum())
+            g.text(origin-7, y, str(total), 10.5, "muted", "r")
+            counts = [values[name] for name in groups]
+            x = origin
+            for j, count in enumerate([*counts, total-sum(counts)]):
+                bar = count/total*width
+                if bar:
+                    g.rect(x, y-7, bar, 14, colors[j])
+                    if x > origin and bar > .8:
+                        g.rect(x, y-7, .55, 14, "white")
+                if count/total >= 29/171:
+                    g.text(x+bar/2, y, rf"{100*count/total:.0f}\%", 10.3,
+                           "white" if j < 2 else "ink", "c")
+                x += bar
+    g.text(0, 139, "Fine group", 10.6, "muted")
+    for x, color, label in zip([84, 149, 217, 286], colors, [*groups, "Other groups"]):
+        g.rect(x, 134.5, 9, 8, color)
+        g.text(x+13, 139, label, 10.1)
     return g.finish()
 
 
 def relatives():
     df = pd.read_csv(RESULTS / "exchange_sensitivity.csv")
-    g = Drawing("relatives", 142)
-    for x,c,s,sq in [(126,"blue","Relatives in training",False),(281,"rust","Matched replacements",True)]:
-        g.dot(x, 9, 3.8, c, sq)
-        g.text(x + 10, 9, s, 10.9, c, bold=True)
-    for tick in [0,.25,.5,.75,1]:
-        xp = 141+318*tick
-        g.rect(xp, 23, .8, 89, "muted" if tick == .5 else "line")
-        g.text(xp, 122, f"{tick*100:g}" + r"\%", 10.4, "muted", "c")
-    g.text(300, 136, "Pairs with hit ranked higher", 10.4, "muted", "c")
-    g.rect(0, 67, 480, .6, "line")
-    for i,(cluster,model) in enumerate([(6,"kernel"), (6,"prefix"), (7,"kernel"), (7,"prefix")]):
-        v=df[(df.cluster==cluster)&(df.model==model)&(df.assignment=="minimum")].iloc[0]
-        y=33+i*21+(5 if i>=2 else 0)
-        g.text(0, y, f"Cluster {cluster}, " + ("KRR" if model=="kernel" else "prefix"),10.7)
-        left=141+318*v.family_omit
-        right=141+318*v.family_retain
-        g.rect(left,y-.85,right-left,1.7,"soft")
-        g.dot(left,y,3.6,"rust",True)
-        g.dot(right,y,4,"blue")
-        g.text(left-7,y,rf"{100*v.family_omit:.1f}\%",10.2,"rust","r")
-        g.text(right+7,y,rf"{100*v.family_retain:.1f}\%",10.2,"blue")
+    g = Drawing("relatives", 135)
+    for x, color, label, square in [(149, "ink", "Relatives in training", False),
+                                    (289, "muted", "Matched replacements", True)]:
+        g.dot(x, 10, 3.6, color, square)
+        if square:
+            g.rect(x-2.2, 7.8, 4.4, 4.4, "white")
+        g.text(x+9, 10, label, 10.1)
+    for tick in (0, .25, .5, .75, 1):
+        x = 153 + 296*tick
+        g.rect(x, 23, .8 if tick == .5 else .45, 80, "muted" if tick == .5 else "line")
+        g.text(x, 112, rf"{tick*100:g}\%", 10.1, "muted", "c")
+    g.rect(0, 61, 480, .55, "line")
+    g.text(301, 127, "Pairs with hit ranked higher", 10.1, "muted", "c")
+    for i, (cluster, method) in enumerate([(6, "kernel"), (6, "prefix"), (7, "kernel"), (7, "prefix")]):
+        v = df[(df.cluster == cluster) & (df.model == method) & (df.assignment == "minimum")].iloc[0]
+        y = 32+18*i+6*(i>=2)
+        g.text(0, y, f"Cluster {cluster}, " + ("KRR" if method == "kernel" else "prefix"), 10.6)
+        left = 153 + 296*v.family_omit
+        right = 153 + 296*v.family_retain
+        g.rect(min(left,right), y-.7, abs(right-left), 1.4, "soft")
+        g.dot(left, y, 3.5, "muted", True)
+        g.rect(left-2.1, y-2.1, 4.2, 4.2, "white")
+        g.dot(right, y, 3.7, "ink")
+        g.text(left-7, y, rf"{100*v.family_omit:.1f}\%", 10.1, "muted", "r")
+        g.text(right+7, y, rf"{100*v.family_retain:.1f}\%", 10.1, "ink")
     return g.finish()
 
 

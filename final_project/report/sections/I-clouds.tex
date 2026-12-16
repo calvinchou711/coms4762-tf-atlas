@@ -18,6 +18,6 @@ Predictor & $W_2^2$ & Sliced $W_2^2$ & Energy & MMD$^2_V$ & MMD$^2_U$\\\midrule
 \bottomrule\end{tabular*}
 \end{tbl}
 
-The shared reference had the smallest mean on all five measures, although its advantage over family ridge was small. Mean $W_2^2$ was 31.0 for the reference, 31.2 for KRR, 32.8 for CellFlow and 58.7 for adapted State. The $U$ estimator removes the diagonal terms from the within-sample averages and can be negative for individual genes.
+The shared reference had the smallest mean on all five measures, although its advantage over family ridge was small. The $U$ estimator can be negative for individual genes.
 
 We predicted means and regularized log covariances separately for each screen. For $n$ training cells with centered matrix $X$, the covariance was $(X^\top X+32I)/(n+32)$. Multiplying the upper off-diagonal entries of its logarithm by $\sqrt{2}$ gives the Frobenius metric on symmetric matrices. We repeated kernel selection on training genes with this correction and reversed the scaling at reconstruction. Both screens still selected a quadratic kernel with penalty 0.5. Reconstructed coordinates changed by less than $4\times10^{-14}$. The choice of covariance shrinkage remains an assumption.

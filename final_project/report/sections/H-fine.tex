@@ -1,6 +1,6 @@
 \section{Cell identity within cluster 6}\label{app:fine}
-\subsection*{What distinguishes a broad response from a lineage?}
-Joung et al.\ linked one rescue hit, \tf{BHLHA9}, to smooth muscle-like cells \citep{joung}. Mouse \tf{Mesp1} promotes cardiovascular progenitor specification \citep{bondue}, and human \tf{HOXC13} loss affects hair and nails \citep{lin}. These latter observations cannot identify the responding cells in this screen.
+\subsection*{Biological interpretation of cluster 6 hits}
+Human \tf{HOXC13} loss affects hair and nails \citep{lin}. The cell types associated with the other rescue hits also come from separate experiments. The profiles below describe finer expression groups within a broad state.
 
 \subsection*{Matching measured profiles}
 Of 75 shared development TFs, 64 had cluster 6 cells in both screens. For the 12 primary hits, similarity averaged 0.789 for the same gene and 0.361 across 10,000 shuffles of rescue identities. Eight hits belonged to two families. Within these families, two of 1,440 assignments of rescue profiles to genes matched or exceeded the observed similarity of 0.818 (mean over assignments 0.580). The two mismatches paired \tf{ASCL4} with \tf{ASCL3} and \tf{CDX2} with \tf{CDX1}. Subsampling eight cells per gene per screen gave nine unique first matches on average over 1,000 draws. The other 52 profiles averaged 0.451 versus 0.433 after shuffling.
@@ -24,7 +24,7 @@ All three scored higher on the 39 genes with at least 20 rescue cells in cluster
 \subsection*{Sensitivity to regularization and richer features}
 All five folds selected the largest KRR penalty. Adding 1, 2, 5, 10, 50, 100 and 1,000 gave optima of 50 or 100 and raised mean similarity to 0.611. The difference from family ridge fell below 0.0001 (paired gene interval $-0.0016$ to 0.0016). Over three inner primary folds we also varied weights for ESM-C (six billion parameters), ESM3 and GenePT in steps of 0.25, with penalties of 0.2, 2, 20, 100 or 500. The mixture scored 0.608.
 
-An MLP with 32 training principal components per input, 64 Gaussian error linear units and 50\% dropout predicted deviations from the mean square roots. We averaged three seeds with AdamW, learning rate 0.002 and decay 0.1. All five folds selected zero epochs over 5, 15, 40 or 100. After five epochs, mean similarity was 0.607 on both devices, below 0.609 for the common profile. Kernel means agreed within $10^{-12}$ across devices.
+An MLP with 32 training principal components per input, 64 Gaussian error linear units and 50\% dropout predicted deviations from the mean square roots. We averaged three seeds with AdamW, learning rate 0.002 and decay 0.1. All five folds selected zero epochs over 5, 15, 40 or 100. After five epochs, mean similarity was 0.607 on both the CPU and GPU, below 0.609 for the common profile. Kernel means agreed within $10^{-12}$ across devices.
 
 \subsection*{Expression programs}
 For seven Gene Ontology programs \citep{go}, median $\rho$ between halves of the rescue cells ranged from $-0.078$ to 0.064 over 200 splits. Predicting scores via 32 Hallmark sets \citep{hallmark} gave little gain over predicting no change from controls. One of 35 comparisons favored this method over both direct predictors without correction for multiple comparisons.

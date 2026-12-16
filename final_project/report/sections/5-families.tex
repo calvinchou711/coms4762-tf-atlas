@@ -1,18 +1,16 @@
-\subsection{Why did withholding families change the ranking?}
-We first checked whether pooling predictions from different fits could explain the gap \citep{calibration}. The fold with the most cluster 6 hits had a low training mean, which could push its scores down. Putting the scores on a common scale using the mean and standard deviation of training responses left a large gap between splits (Appendix~\ref{app:kernel}).
+\subsection{Ranking with and without training relatives}
+The fold with the most cluster 6 hits had a low training mean, which could lower its scores when we pool predictions across folds \citep{calibration}. The gap between splits remained large after we put scores on a common scale using the training mean and standard deviation (Appendix~\ref{app:kernel}).
 
-A model could rank hits early simply by favoring families that contain many of them. We therefore compared hits with nonhits from the same family and the same held-out fold. For each eligible family in a gene-split fold, we fit the same three-input KRR twice. One fit kept training relatives. The other replaced them with genes from other families, preserving training set size and hit counts. We matched cell counts and response fractions as closely as possible, and some differences remained.
+A model could rank hits early by favoring families that contain many of them. To test for signal within a family, we compared hits and nonhits from the same family and fold. For each eligible family, we fit the three-input KRR keeping the training relatives or replacing them with genes from other families. We held the training set size and hit counts fixed and matched cell counts and response fractions as closely as possible.
 
-\reportfig{relatives}{Within-family ranking of primary responses. Each point gives the mean fraction of hit--nonhit pairs in which the hit ranked higher, counting ties as half. We averaged over repeated predictions of each pair, then over nonhits, hits and families in turn. Chance performance is 50\%.}{relatives}
+\reportfig{relatives}{Within-family ranking in clusters 6 and 7, based on seven and three families, respectively. Each point gives the fraction of hit--nonhit pairs with the hit ranked higher, counting ties as half. We averaged across predictions of the same pair, then over nonhits, hits and families in turn. The vertical line marks chance performance.}{relatives}
 
-For cluster 6, two of the seven families supplied most pairs, so we gave each family equal weight. KRR distinguished hits from other members of their own family more often with training relatives available (Figure~\ref{fig:relatives}). Only three families contributed pairs for cluster 7 (Appendix~\ref{app:related}).
-
-The prefix rule also distinguished members of the same family with training relatives (Figure~\ref{fig:relatives}). This suggests that some of the within-family signal can be recovered from gene names. The seven family comparisons used overlapping training sets.
+With relatives in training, KRR ranked hits above nonhits from the same family more often (Figure~\ref{fig:relatives}). The gene-symbol rule also distinguished hits within a family, suggesting that some of this signal is already encoded in gene names. The comparisons used overlapping training sets (Appendix~\ref{app:related}).
 
 \subsection{Family membership and protein similarity}
-Could the gap be explained by close sequence matches? We used all 821 primary development genes because sequence comparisons also cover genes with missing or multiple family assignments. Keeping only close protein matches together left mean AP near the gene-split value. Holding out related proteins at a lower similarity threshold reduced AP. Keeping entire DBD families together reduced it further (Table~\ref{tab:components}).
+We tested whether close protein matches accounted for the gap between splits. Sequence comparisons covered all 821 primary development genes, including genes with missing or multiple family assignments. Keeping close matches together left mean AP near the gene-split value. Grouping sequences at a lower similarity threshold reduced AP. Holding out entire DBD families reduced it further (Table~\ref{tab:components}).
 
 \subsection{Repeatability and calibration of primary responses}
-To gauge sampling noise, we split each gene's primary cells in half and used the fractions from one half to rank hits measured in the other. The strongest responses agreed across cell halves more often than the full ranking did. This suggests that ranking every gene precisely is harder than identifying the largest responses (Appendix~\ref{app:depth}).
+To gauge sampling noise, we used each gene's primary fractions from one random half of its cells to rank hits in the other half. Hit recovery was high, while rank correlations across all genes were low (Appendix~\ref{app:depth}).
 
-Upweighting rare states during training mainly shifted the predicted fractions. A reweighted constant reproduced almost all of the reduction in rare-state MAE, while the MLP's rank correlation declined (Appendix~\ref{app:depth}).
+A reweighted constant reproduced almost all of the rare-state MAE reduction from upweighting rare states during training. The reweighted MLP had a lower rank correlation (Appendix~\ref{app:depth}).
