@@ -1,0 +1,26 @@
+\section{Family coverage and information in the inputs}\label{app:related}
+\subsection*{Sequence similarity and exclusions}
+Among 821 primary development genes, 149 had no resolved family and 18 had several. Excluding these genes removed two of 35 cluster-specific hits, both with multiple family assignments. \tf{POU5F2} placed 14.7\% of primary cells in cluster 6. \tf{PAX2} placed 15.9\% in cluster 7, compared with 10.3\% for the retained \tf{PAX5}. Among the 654 retained genes, 150 had a nearest neighbor in a different family by cosine similarity of standardized ESM-C vectors, compared with 227 using the raw vectors. Only this descriptive calculation used all 654 genes for standardization. For prediction, we used training statistics.
+
+Following the principle of homology partitioning \citep{graphpart}, we grouped genes into connected components by DBD family, sequence similarity or both. Our global similarity was one minus edit distance divided by the longer length, maximized over pairs of products. This measure differs from local alignment identity. Unknown genes stayed separate unless linked by sequence. We assigned the largest components first to the smallest of five folds and matched their sizes with three shuffles.
+
+\begin{tbl}{Mean AP of fixed three-input KRR on all 821 genes. We held out whole components and compared them with random gene splits of the same fold sizes. The accompanying results include all cutoffs for sets of 654, 672 and 821 genes.}{components}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}\toprule
+Genes kept together & Matched random AP & Component AP\\\midrule
+Any shared DBD family & 0.430 & 0.039\\
+Sequence similarity $\geq 0.80$ & 0.436 & 0.447\\
+Sequence similarity $\geq 0.50$ & 0.442 & 0.282\\
+Sequence similarity $\geq 0.30$ & 0.439 & 0.211\\
+Shared family or similarity $\geq 0.80$ & 0.455 & 0.041\\
+Shared family or similarity $\geq 0.50$ & 0.455 & 0.040\\
+Shared family or similarity $\geq 0.30$ & 0.449 & 0.040\\
+\bottomrule\end{tabular*}
+\end{tbl}
+
+\subsection*{What can a gene name or description reveal?}
+For an unseen prefix we predicted the overall training mean. On the full training sets, the prefix rule scored 0.375 AP on gene splits and 0.019 on family splits. Using within-fold ranks raised the latter to 0.052 (Table~\ref{tab:calibration}).
+
+Of 653 summaries matched by exact symbol, 24 of 33 for primary hits and 261 of 620 for nonhits included a developmental term. We removed the initial symbol, the gene's own name, family terms and developmental terms from a word frequency model. We included \tf{ARNTL2} under its verified alias. Before masking, ridge regression achieved AP of 0.140 on gene splits and 0.061 on family splits. After masking, AP was 0.148 and 0.059, respectively. We used sublinear term frequencies, inverse document frequencies, a training vocabulary with at least two documents per word and ridge penalty one. A word filter can miss synonyms and cannot remove information from a pretrained model. The release date alone cannot tell us when individual statements entered the literature.
+
+\subsection*{Replacing training relatives}
+We matched relatives and replacements by minimizing squared distance in standardized log cell counts and square roots of cluster fractions. Six C2H2 zinc finger groups lacked matches with the same joint hit status. Giving each pair equal weight after averaging its repeats yields 91.6\% with relatives and 67.5\% without them. Adding independent uniform costs from 0 to 0.25 (seeds 4762 and 4763) changed 3,620 and 3,600 of 5,619 assignments. Mean family accuracy with relatives was 89.8\% for both alternatives. Of $2^7$ sign patterns for the seven family differences, eight yielded an absolute mean at least as large as observed. This count describes the deterministic exchanges.

@@ -1,0 +1,39 @@
+% Self-contained course report. The manuscript starts after the embedded drawings.
+% Set the two release links in links.json before generating the public copy.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[scaled=.96]{helvet}
+\usepackage{mathptmx,amsmath,amssymb,booktabs,graphicx,xcolor,microtype}
+\usepackage[letterpaper,left=0.9in,right=0.9in,top=0.79in,bottom=0.8in,footskip=29pt]{geometry}
+\usepackage[font=small,labelfont=bf,justification=raggedright,singlelinecheck=false]{caption}
+\usepackage[numbers,sort&compress]{natbib}
+\definecolor{ink}{HTML}{182E41}
+\definecolor{blue}{HTML}{23567A}
+\definecolor{green}{HTML}{007165}
+\definecolor{rust}{HTML}{A64224}
+\definecolor{muted}{HTML}{425765}
+\definecolor{line}{HTML}{D0DBE1}
+\definecolor{pale}{HTML}{EAF0F4}
+\definecolor{mint}{HTML}{D6EEE7}
+\definecolor{soft}{HTML}{B5C7D0}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Predicting stem cell responses to transcription factor overexpression from protein and text embeddings},pdfauthor={Calvin Chou and Noah Jaffe}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus .25pt minus .25pt}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\bibsep}{5pt}
+\captionsetup{skip=4pt,hypcap=false}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{0pt}{1.35ex}{.62ex}{\normalfont\Large\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{1.12ex}{.43ex}{\normalfont\large\bfseries\color{ink}}}
+\makeatother
+\newcommand{\rect}[5]{\put(#1,#2){\color{#5}\rule{#3\unitlength}{#4\unitlength}}}
+\newcommand{\txt}[6]{\put(#1,#2){\makebox(0,0)[#3]{\color{#5}\sffamily\fontsize{#4}{#4}\selectfont #6}}}
+\newcommand{\reportfig}[3]{\par\addvspace{7pt}\noindent\begin{minipage}{\linewidth}\centering
+  \resizebox{\linewidth}{!}{\csname figure@#1\endcsname}\par\captionof{figure}{#2}\label{fig:#3}\end{minipage}\par\addvspace{6pt}}
+\newenvironment{tbl}[2]{\par\addvspace{6pt}\noindent\begin{minipage}{\linewidth}\small
+  \captionof{table}{#1}\label{tab:#2}\centering\renewcommand{\arraystretch}{1.13}\setlength{\tabcolsep}{3pt}}%
+  {\end{minipage}\par\addvspace{5pt}}
+\newcommand{\tf}[1]{\emph{#1}}
+\newcommand{\method}[1]{\textbf{#1}\enspace}
+\raggedbottom

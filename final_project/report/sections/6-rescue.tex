@@ -1,0 +1,23 @@
+\subsection{Do primary responses predict enrichment over controls?}
+Could rankings learned from the primary screen identify TFs that enriched a state relative to fluorescent controls? For each gene, the odds of cluster membership divide the count inside the cluster by the count outside it. A rescue hit required at least twice the control odds and a one-sided Fisher exact test with an adjusted $p<0.05$. We added 0.5 to each count for the odds ratio and used the raw counts for the tests, adjusting by Benjamini--Hochberg \citep{bh}. Cluster 6 was the only endpoint with enough hits for the ranking analysis (Appendix~\ref{app:transfer}).
+
+We excluded each held-out gene from training in both screens. On the rescue development genes, multiple-kernel learning (MKL) gave the highest AP by learning how to weight several sources in the primary data. A model trained directly on rescue hits recovered more hits in its top 20. To compare family holdouts, we scored both splits on the rescue genes with a single family. Every method lost accuracy when the whole family was held out (Figure~\ref{fig:transfer}).
+
+\reportfig{transfer}{AP for the 141 rescue genes with one DBD family, including all 16 development hits. The first three models use primary fractions. For the model fit to rescue labels, inner cross-validation selected KRR in all ten folds. Family holdouts also reduced the training set (Appendix~\ref{app:transfer}).}{transfer}
+
+\subsection{Three hits determine the rescue test comparison}
+We selected MKL on the development genes. Its apparent gain was uncertain once we accounted for the number of models we tried or resampled whole families (Appendix~\ref{app:choice}).
+
+\begin{tbl}{Ranks in the original rescue test of 31 genes. Counts give cluster 6 cells over total rescue cells for each TF. Rank ranges denote ties. The table includes all three hits and the nonhit \tf{FIGLA}.}{shortlist}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrlrrr@{}}\toprule
+TF & Cells & Odds ratio & Hit & Family rank & KRR rank & MKL rank\\\midrule
+\tf{BHLHA9} & 41/173 & 4.12 & Yes & 1--3 & 3 & 1\\
+\tf{MESP1} & 45/248 & 2.94 & Yes & 1--3 & 1 & 2\\
+\tf{FIGLA} & 16/138 & 1.77 & No & 1--3 & 2 & 4\\
+\tf{HOXC13} & 27/186 & 2.27 & Yes & 4--7 & 7 & 8\\
+\bottomrule\end{tabular*}
+\end{tbl}
+
+By the third choice, all three methods recovered \tf{BHLHA9} and \tf{MESP1} (Table~\ref{tab:shortlist}). Joung et al.\ linked \tf{BHLHA9} to smooth muscle-like cells \citep{joung}, and mouse \tf{Mesp1} promotes cardiovascular progenitor specification \citep{bondue}. The two genes enriched the same broad state in rescue, leaving their precise cell fates unresolved. Family ridge also ranked \tf{FIGLA} near the top. Its cluster 6 fraction exceeded 10\%, but the odds were less than twice the control odds.
+
+The comparison depends on few hits and on how many cells were measured. The third hit, \tf{HOXC13}, was sensitive to which control we used (Appendix~\ref{app:transfer}). Hits generally had more cells than nonhits. When we subsampled cells to lower depths, the advantage of MKL over family ridge narrowed under the odds criterion (Appendix~\ref{app:depth}).

@@ -1,0 +1,25 @@
+\section{Matched comparisons for the nine fractions}\label{app:matched}
+The largest family comprised 205 genes and occupied one fold. The other folds had 113, 112, 112 and 112 genes. For each outer split, we randomly ordered the remaining genes or families, assigned each to the smallest of four groups and reserved the first group for validation. This left 336--475 genes for fitting. In random partitions (seeds 742, 1742, 2742), 638, 631 and 638 held-out genes had a relative in training.
+
+For these comparisons we selected weight decay by validation cross-entropy and averaged predictions over three seeds (42--44) without refitting. Two outcomes, seven models, two decays, three seeds and 20 splits gave 1,680 fits. For the shrunken family mean we assigned weight $r/(r+10)$ to the mean across $r$ training relatives and the balance to the overall training mean.
+
+\begin{tbl}{Pooled fractions on 654 development genes. MAE is in percentage points.}{pooled}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}\toprule
+&\multicolumn{3}{c}{Genes held out}&\multicolumn{3}{c}{Families held out}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Predictor & MAE & MAE, 6--8 & KL & MAE & MAE, 6--8 & KL\\\midrule
+@@dist_pooled@@
+\bottomrule\end{tabular*}
+\end{tbl}
+\begin{tbl}{Primary-only fractions on the same splits. Sampling depth still varies.}{only}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}\toprule
+&\multicolumn{3}{c}{Genes held out}&\multicolumn{3}{c}{Families held out}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Predictor & MAE & MAE, 6--8 & KL & MAE & MAE, 6--8 & KL\\\midrule
+@@dist_primary@@
+\bottomrule\end{tabular*}
+\end{tbl}
+
+On pooled clusters 6--8, the joint MLP reduced MAE relative to the linear family model by 0.047 points on gene splits (0.015 to 0.087) and 0.008 on family splits ($-0.003$ to 0.034). We resampled 43 families (seed 483), weighting genes equally with folds and fits fixed. Giving families equal weight reduced the difference in gains over the training mean from 0.040 to 0.017. Omitting one family at a time gave 0.033--0.046 with equal gene weights.
+
+We drew 12 additional family partitions and matched each with a random gene partition of identical training, validation and evaluation sizes. On pooled clusters 6--8, the MLP reduced MAE relative to the training mean by 0.043 points on gene splits (range 0.009 to 0.063) and 0.005 on family splits ($-0.013$ to 0.023). All 12 comparisons favored gene splits. Overall MAE increased in both settings each time. The partitions reuse the same genes.

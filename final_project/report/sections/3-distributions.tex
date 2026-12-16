@@ -1,0 +1,18 @@
+\subsection{Predicting cell state fractions}
+We used fixed embeddings of protein sequences from Evolutionary Scale Modeling 2 (ESM-2) \citep{esm2,uce,uce_data} and of gene descriptions from GenePT \citep{genept,genept_data}. GenePert also uses GenePT to predict perturbation responses \citep{genepert}. We fit principal components on training genes and whitened the first 64 components per embedding. The joint models used all 128 components.
+
+We compared a linear model with a multilayer perceptron (MLP) with 32 hidden units and 25\% dropout. Both use a softmax to produce nine fractions that sum to one. For gene $g$ and cluster $c$, $p_{gc}$ is the observed fraction and $\hat p_{gc}$ is the predicted fraction. We minimized the mean cross-entropy $\mathcal{L}$ over $G$ training genes. Averaging by gene gives a TF with few cells the same weight as one with many.
+\[
+\mathcal{L}=-\frac{1}{G}\sum_{g=1}^G\sum_{c=0}^8 p_{gc}\log\hat p_{gc}.
+\]
+We used validation cross-entropy for early stopping. We selected weight decay by rank correlation in the original analysis and by cross-entropy in the family comparisons (Appendices~\ref{app:original} and~\ref{app:matched}). As baselines we used the mean fractions across training genes and a linear softmax model with indicators for DNA-binding domain (DBD) families \citep{lambert}.
+
+\section{Results}
+\subsection{The network reduced error mainly for cluster 6}
+We first asked whether embeddings improved the estimated fractions. We used mean absolute error (MAE), averaging the absolute difference between predicted and observed fractions over genes and clusters. On the previously examined 161 test genes, the joint MLP performed about as well as the training mean across all nine states. It slightly reduced the error on clusters 6--8 (Table~\ref{tab:original}).
+
+To test whether the small gain depended on training relatives, we compared the two splits on the same 654 genes. We grouped 43 families into five folds and used three gene partitions of the same fold sizes. On the gene splits, almost every withheld gene had a relative in training (Appendix~\ref{app:matched}).
+
+\reportfig{errors}{Change in MAE relative to the training mean, in percentage points. Negative values favor the joint MLP. Bars give the central 95\% of 2,000 paired bootstrap samples of 43 families, holding predictions fixed. Gene splits average the three partitions.}{errors}
+
+With both screens pooled, cluster 6 accounted for the gain on the gene splits, and most of that gain disappeared with families held out. Across all nine clusters, the training mean had lower MAE under both splits. Restricting the outcome to primary cells left the same dependence on training relatives (Figure~\ref{fig:errors}). This raised a separate question. Could the models identify the strongest responses even when they estimated the fractions poorly?

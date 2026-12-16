@@ -1,0 +1,15 @@
+\subsection{Ranking accuracy fell when we held out TF families}
+For a shortlist, the order of the scores matters even if the predicted fractions are too small. A primary hit for cluster $c$ was a gene with at least 10\% of its primary cells in $c$. Among the 654 genes, clusters 6 and 7 had hits. Cluster 8 had none.
+
+We ranked all held-out predictions together for each cluster. For each hit, we found the fraction of hits among genes with an equal or higher score. Average precision (AP) averages these fractions, rewarding rankings that put hits early. We averaged AP over the two clusters and then over partitions (Appendix~\ref{app:kernel}).
+
+To ask what embeddings add beyond family membership, we compared the joint MLP with ridge regression on DBD family indicators (family ridge). On the same training genes, we fit kernel ridge regression (KRR) using cosine similarities of standardized embeddings. The three-input kernel added a second protein embedding, ESM Cambrian (ESM-C, 600 million parameters) \citep{esmc}. A simpler rule uses the average response of training genes that share the first three characters of the query's gene symbol. We examined four prefix lengths (Appendix~\ref{app:related}).
+
+\reportfig{matched}{Mean AP for primary hits on the same 654 TFs. We fit the models on the same 336--475 genes per fold. The joint MLP and two-input KRR use ESM-2 and GenePT. Three-input KRR adds ESM-C. Both KRR models use a fixed quadratic kernel.}{matched}
+
+The joint MLP improved on family ridge when relatives could appear in training. With families held out, the estimated gain was close to zero (Figure~\ref{fig:matched}). Two-input KRR performed about as well as the joint MLP. On gene splits, the simpler gene-symbol rule scored higher than either model.
+
+\subsection{How many hits would a screen of 20 TFs recover?}
+We next asked how many hits the rankings would recover with room to screen 20 genes per cluster. The earlier comparison set aside validation genes for the neural network. Here we tuned the kernel within the training portion of each split and then refit it using all 449--542 training genes. Using these additional genes also improved the fixed-kernel model on gene splits (Appendix~\ref{app:kernel}).
+
+For cluster 6, the tuned model's top 20 contained 8--11 of the 25 hits on gene splits and one hit when it had seen no other member of the test families. For cluster 7, the count fell from five or six to zero. The drop persisted across alternative family partitions. On gene splits, the difference between KRR and the prefix rule was small relative to its uncertainty (Appendix~\ref{app:kernel}).

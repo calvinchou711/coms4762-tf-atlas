@@ -1,0 +1,24 @@
+\section{Methods}
+\subsection{Cell states following TF overexpression}
+Our prediction target was the fraction of each TF's cells in each atlas state. Joung et al.\ defined the states from single-cell RNA sequencing of H1 human embryonic stem cells seven days after TF overexpression \citep{joung}. Their filtered subsample (\href{https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE217460}{GSE217460}) contains 671,453 cells from 3,264 constructs and two fluorescent controls. We pooled cells across isoforms of each gene $g$. We write $n_{gc}$ for the count in cluster $c$ and $N_g$ for the total count for that gene in the screen being analyzed. The observed fraction is $p_{gc}=n_{gc}/N_g$.
+
+We call batches 0 and 1 the \emph{primary} and \emph{rescue} screens. Only rescue included fluorescent controls (1,000 cells each for green fluorescent protein and mCherry). Our original analysis pooled both screens. Cluster 6 was more frequent in rescue, and the share of cells from rescue varied with protein length. To reduce the influence of screen composition, we repeated prediction with primary cells alone. We used rescue to test enrichment over controls.
+
+\reportfig{markers}{Marker expression in 506,944 primary cells from 821 development genes. Entries give counts per million transcripts after pooling cells within each row. Green indicates the maximum for each marker. We combined clusters 0--5 for display.}{markers}
+
+Clusters 0--5 largely resembled undifferentiated stem cells \citep{joung}. Cluster 6 included both mesoderm-like and neuron-like responses, as the opening examples illustrate. Expression of \tf{FBN2} and \tf{TAGLN} peaked there. Cluster 7 had the highest expression of the epithelial keratins \tf{KRT8} and \tf{KRT18}. The neural-associated genes \tf{ZIC1} and \tf{SLC1A3} peaked in cluster 8 (Figure~\ref{fig:markers}). These patterns describe day-seven expression. Joung et al.\ assigned more specific cell identities only after subdividing clusters 6--8 and comparing with reference cells.
+
+\subsection{Training and evaluation sets}
+We kept all cells and isoforms of a gene together when assigning folds. The original random split used 1,071 genes with enough cells and both original embeddings. The core family comparison uses the subset of primary development genes with one DNA-binding domain (DBD) family. Gene splits withhold individual genes and can leave relatives in training. Family splits withhold all members of each test family together. Table~\ref{tab:cohorts} shows which genes were eligible for each question. Later development comparisons excluded the 635 distinct genes used in earlier tests.
+
+\begin{tbl}{Analysis cohorts after matching to embeddings. The primary and rescue test sets overlap the original 161-gene test. The low-coverage and external sets are separate.}{cohorts}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrr@{}}\toprule
+Outcome & Eligibility & Development & Earlier test\\\midrule
+Pooled fractions & $\geq 50$ cells total & 749 train + 161 validation & 161\\
+Primary fractions & $\geq 50$ primary cells & 821 & 142\\
+Matched gene and family splits & Single DBD family among primary genes & 654 & ---\\
+Rescue enrichment & $\geq 20$ rescue, $\geq 50$ total & 163 & 31\\
+Rescue at low coverage & $\geq 20$ rescue, 20--49 total & --- & 59\\
+Pluripotency marker loss & Separate assay \citep{ng} & 544 shared & 415 separate\\
+\bottomrule\end{tabular*}
+\end{tbl}

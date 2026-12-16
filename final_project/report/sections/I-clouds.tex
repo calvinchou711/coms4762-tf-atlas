@@ -1,0 +1,23 @@
+\section{Predicting distributions of single-cell expression}\label{app:clouds}
+\subsection*{Matching individual cells}
+For two equally sized sets $X$ and $Y$ of $n$ cells represented as vectors, we used the minimum mean squared matching cost
+\[
+W_2^2(X,Y)=\min_{\pi}\frac{1}{n}\sum_{i=1}^{n}\|X_i-Y_{\pi(i)}\|_2^2 ,
+\]
+where $\pi$ runs over all permutations. We solved the assignment exactly. A separate sliced measure averaged costs after projection onto 128 random unit directions. We also computed energy distance and squared maximum mean discrepancy (MMD) with a Gaussian kernel. The squared bandwidth was the median squared distance among 2,048 sampled training cells.
+
+Inspired by the Wasserstein Wormhole decoder \citep{haviv}, we trained a small transformer to generate cell vectors in an eight-component expression space. It used one layer, four heads, 32 hidden coordinates and 48 Gaussian tokens around a common template. We trained by direct matching. On the original distribution test, mean $W_2^2$ was 3.30 with ESM-2 and 3.27 with no TF input. The leading components tracked the share of cells from rescue. Removing screen means weakened the improvement from predicting shifts. These distances have a different scale from the following analysis.
+
+\subsection*{A representation that accounts for the screen}
+We used single-cell variational inference (scVI) \citep{scvi} with a screen covariate, a negative binomial count model, 4,000 training-selected genes and 32 latent dimensions. We trained for ten epochs on 749 training genes and controls. For each validation gene we set predicted cell counts to match the observed counts by screen after subsampling to at most 500 cells. We then pooled the screens within each gene, so the assignment could pair cells across screens. CellFlow \citep{cellflow} learned conditional changes to reference cells. For State \citep{state} we adapted a K562 checkpoint to H1 for 4,000 updates and mapped outputs into the scVI representation by ridge regression on training cells.
+
+\begin{tbl}{Means across 161 validation genes. Smaller values indicate closer distributions. We verified all 805 model--gene comparisons against the original four distances and added a second estimator of squared MMD. $V$ includes self-pairs and $U$ excludes them from within-sample averages.}{distances}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}\toprule
+Predictor & $W_2^2$ & Sliced $W_2^2$ & Energy & MMD$^2_V$ & MMD$^2_U$\\\midrule
+@@distances@@
+\bottomrule\end{tabular*}
+\end{tbl}
+
+The shared reference had the smallest mean on all five measures, although its advantage over family ridge was small. Mean $W_2^2$ was 31.0 for the reference, 31.2 for KRR, 32.8 for CellFlow and 58.7 for adapted State. The $U$ estimator removes the diagonal terms from the within-sample averages and can be negative for individual genes.
+
+We predicted means and regularized log covariances separately for each screen. For $n$ training cells with centered matrix $X$, the covariance was $(X^\top X+32I)/(n+32)$. Multiplying the upper off-diagonal entries of its logarithm by $\sqrt{2}$ gives the Frobenius metric on symmetric matrices. We repeated kernel selection on training genes with this correction and reversed the scaling at reconstruction. Both screens still selected a quadratic kernel with penalty 0.5. Reconstructed coordinates changed by less than $4\times10^{-14}$. The choice of covariance shrinkage remains an assumption.

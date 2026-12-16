@@ -1,0 +1,28 @@
+\section{Sampling depth, repeatability and weighting}\label{app:depth}
+\subsection*{How many cells support a hit?}
+Among 821 primary development genes, cell counts ranged from 50 to 7,185. For independent cells with the same underlying probability, the variance of the estimated fraction would vary 144-fold. At a probability of 0.06, the chance of observing at least five of 50 cells in a cluster and reaching the 10\% hit threshold is 0.179.
+
+We randomly split the cells for each TF in half 500 times. We used fractions from one half to rank TFs and the other half to define hits. Median AP was 0.905 for cluster 6 and 0.878 for cluster 7, despite median rank correlations of only 0.194 and 0.081 across the full lists.
+
+For $k$ of $n$ rescue cells in cluster 6, the corrected odds ratio was $(k+0.5)(1859+0.5)/[(n-k+0.5)(141+0.5)]$. We fixed the controls and the raw $p$-value cutoff at $0.05(22/774)$, the step for 22 discoveries. For independent cells with twice the control odds, the probability of cluster 6 is $2(141)/(1859+2(141))$. The chance of meeting both hit criteria was 1.1\% at $n=20$, 9.1\% at $n=79$ and 51.0\% at $n=492$.
+
+At twice the control odds, the expected cluster 6 count rounded down first meets both criteria at 236 cells. Rounding to the nearest integer gives 224. For an odds ratio of 2.5 the counts are 120 and 104. These examples give no fixed minimum depth. Cells may be dependent and the cutoff depends on the other tests.
+
+\begin{tbl}{Effect of subsampling on rescue AP. We fixed the rankings of 72 genes with at least 100 rescue cells, sampled without replacement and applied only the twofold odds rule. Entries after the first row are medians over 2,000 draws. Intervals reflect cell subsampling alone.}{depth}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}\toprule
+Cells per gene & Above cutoff & Family AP & KRR AP & MKL AP & MKL minus family\\\midrule
+All observed & 15 & 0.515 & 0.779 & 0.847 & 0.332\\
+100 & 18 & 0.487 & 0.678 & 0.721 & $0.224\ [0.061,0.341]$\\
+50 & 19 & 0.465 & 0.571 & 0.612 & $0.143\ [-0.023,0.286]$\\
+20 & 24 & 0.482 & 0.533 & 0.557 & $0.075\ [-0.073,0.207]$\\
+\bottomrule\end{tabular*}
+\end{tbl}
+
+We compared hits with nonhits in the same fold under the original hit definition. We gave ties half credit and averaged within each hit first. Cell count alone ordered 88.6\% correctly, although we only know the count after the experiment. Restricting cell counts to within a factor of two left 85 pairs and 15 hits. Accuracy was 52.0\% for cell count, 71.5\% for family ridge, 86.9\% for KRR and 93.1\% for MKL. Tightening the ratio to 1.25 left just 25 pairs from 13 hits. MKL ordered all 25 correctly.
+
+\subsection*{Weighting by cell count or cluster frequency}
+We weighted primary squared errors by $N_g/(N_g+100)$ to downweight genes with few cells. On gene splits with all outer training genes, fixed three-input KRR achieved AP of 0.405 with equal weights, 0.392 with depth weights and 0.402 after rescaling to preserve the total weight. All three gave about 0.039 on family splits.
+
+We multiplied the fractions for clusters 6--8 by $w=2$ or 4, renormalized, and divided the predictions by the same weights before normalizing again. Let $D$ be the original total fraction in those clusters for a gene, $Z=1+(w-1)D$ its normalization factor, and $E$ the average over training genes. For a constant predictor this procedure yields $E[D/Z]/E[1/Z]$. As $1/Z$ falls with $D$, this is at most $E[D]$.
+
+Across five seeds, reweighting a constant predictor explained 91.5\% of the MLP's reduction in rare-state MAE at twice the weight and 97.3\% at four times, the validation choice. At the higher weight the mean predicted fraction in clusters 6--8 fell 0.552 points below the observed value and mean $\rho$ fell from 0.145 to 0.099.

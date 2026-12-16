@@ -1,0 +1,80 @@
+{
+  "analysis/train_models.py": {
+    "full_source_sha256": "0a1812e9ffb685cf69b09426177ce9f34b9063607770ee35854a1d75219811ce",
+    "included": [
+      "whiten_features",
+      "bh_adjust",
+      "enrichment",
+      "correlation",
+      "fit_model"
+    ]
+  },
+  "final_project/gcp_nextgen/dev_benchmarks.py": {
+    "full_source_sha256": "b4a3415da93446f1aa92753cb186ffdf5d6c586bdc2230b57876d1ce7351556c",
+    "included": [
+      "resamples",
+      "topk_hits"
+    ]
+  },
+  "final_project/gcp_nextgen/regime_b_baselines.py": {
+    "full_source_sha256": "655ebd3368520edfd14364dfd6db1b6f4582a9bbe69318573dd7d54a224f5608",
+    "included": [
+      "GRID",
+      "krr_grid"
+    ]
+  },
+  "final_project/gcp_nextgen/freeze.py": {
+    "full_source_sha256": "d442096bb793f029b8433abe781f91ccff3adac33b03a1d3648ac695a54abff6",
+    "included": [
+      "BASELINES",
+      "PANELS",
+      "complete_paired_draws",
+      "qualifying"
+    ]
+  },
+  "final_project/gcp_nextgen/hgnc_identity.py": {
+    "full_source_sha256": "0f45f8e8d9785f49832e0fb3ee4b807c953e2ef069ee514a556e07a76cea38a7",
+    "included": [
+      "RELEASE",
+      "RELEASE_SHA256",
+      "MODULE",
+      "MAP",
+      "audit_gene_identities"
+    ]
+  },
+  "final_project/rebuilt_paper/analysis/matched_refit.py": {
+    "full_source_sha256": "dba117008f01b524b96cb3625f47040e5fcabfd4d72893bfd3af205ee2ca17d3",
+    "included": [
+      "HERE",
+      "INPUT",
+      "Data",
+      "standardize",
+      "match",
+      "validate_split",
+      "predict"
+    ]
+  },
+  "final_project/rebuilt_paper/analysis/replay.py": {
+    "full_source_sha256": "c38e176db853600a425546274f8135e0b134144045feef16f4bf12801fbd54e5",
+    "included": [
+      "linear",
+      "plans",
+      "choose",
+      "reconstruct"
+    ]
+  },
+  "final_project/rebuilt_paper/analysis/score_exchange.py": {
+    "full_source_sha256": "7bd80904064aecc83994fe824fa75c7f191f88a26c54a39834697792919d8bec",
+    "included": [
+      "hierarchical"
+    ]
+  },
+  "final_project/rebuilt_paper/analysis/allocations.py": {
+    "full_source_sha256": "106107f017d0cee22cc5aea271057aed93c46a9ad4225e4a4ba73ea898ddc74d",
+    "included": [
+      "signature",
+      "query_seed",
+      "generate"
+    ]
+  }
+}

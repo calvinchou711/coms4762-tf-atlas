@@ -1,0 +1,26 @@
+\section{Ranking scores and fold effects}\label{app:kernel}
+\subsection*{Kernels and training sets}
+We centered and scaled each embedding coordinate using training genes and normalized each vector to unit length. Let $S(g,h)$ be the mean of the resulting dot products across sources. For each cluster, let $K$ denote the centered training kernel and $k_g$ the centered kernel values between gene $g$ and the training genes. The ranking score is
+\[
+ f(g)=\bar y+k_g^\top(K+\lambda I)^{-1}(y-\bar y\mathbf 1).
+\]
+Here $y$ contains the training fractions and $\bar y$ is their mean. The penalty is $\lambda$, $I$ is the identity matrix and $\mathbf 1$ is a vector of ones. We centered using training averages. Family ridge used one indicator per family, an unpenalized intercept and penalty 10.
+
+For Figure~\ref{fig:matched} we used $[(1+S)/2]^2$ with $\lambda=0.2$. KRR uses all embedding coordinates. The softmax models use principal components and reserve validation genes for early stopping and weight decay. On the same fitting genes, the joint MLP gained 0.201 AP over family ridge on gene splits (95\% interval 0.027 to 0.307) and 0.0045 on family splits ($-0.006$ to 0.058). Its drop in mean AP across splits was 0.243 (0.029 to 0.350).
+
+On gene splits the joint MLP gained 0.071 AP over GenePT alone (0.003 to 0.100) and 0.123 over ESM-2 alone (0.030 to 0.194). On family splits both intervals included zero. We examined these comparisons after seeing scores, with no multiple-comparison adjustment.
+
+For the top-20 analysis we refit on all 449--542 training genes per fold. We used mean AP in three inner gene folds to choose $S$ or $[(1+S)/2]^2$ and $\lambda\in\{0.05,0.1,0.2,0.5\}$. The fixed kernel gained AP from 0.324 to 0.405 with the larger training sets on gene splits. The tuned kernel gave 0.390. Across 12 alternative family partitions, AP ranged from 0.038 to 0.051. Each top 20 contained one or two cluster 6 hits and no cluster 7 hits.
+
+\subsection*{Pooling scores across folds}
+The five family folds contained 1, 8, 12, 2 and 2 cluster 6 hits and 4, 0, 0, 0 and 4 cluster 7 hits. Fold-specific training means and intercepts can depress AP below that of one common score. For raw KRR, the gene minus family difference was 0.351 (95\% interval 0.126 to 0.464). The difference from the prefix rule on gene splits was 0.015 ($-0.147$ to 0.201). Both intervals use the 1,910 of 2,000 paired family resamples with hits in both clusters, holding scores fixed.
+
+\begin{tbl}{Mean AP with the full outer training sets. We calculated differences before rounding. Centered scores subtract each model's training intercept. Scaled scores also divide by the training outcome standard deviation. Midranks are (average rank $-0.5$) divided by fold size. They require seeing other query scores.}{calibration}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}\toprule
+&\multicolumn{4}{c}{Genes held out}&\multicolumn{4}{c}{Families held out}\\
+\cmidrule(lr){2-5}\cmidrule(l){6-9}
+Predictor & Raw & Centered & Scaled & Midranks & Raw & Centered & Scaled & Midranks\\\midrule
+@@scores@@
+\bottomrule\end{tabular*}
+\end{tbl}
+For $m>0$ hits among $n>1$ genes, expected AP for a uniform ordering is $n^{-1}\sum_{r=1}^n[1+(r-1)(m-1)/(n-1)]/r$, where $r$ is rank. A single tie gives $m/n$. Averaged over clusters 6 and 7, these references are 0.034 and 0.025.
