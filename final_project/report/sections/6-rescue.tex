@@ -1,14 +1,16 @@
-\subsection{Transfer from primary fractions to rescue enrichment}
-We tested rankings learned from primary fractions against enrichment over fluorescent controls in rescue. For each gene, we computed cluster odds as the number of cells inside the cluster divided by the number outside it. A rescue hit required at least twice the control odds and a one-sided Fisher exact test with an adjusted $p<0.05$. We added 0.5 to each count for the odds ratio and used the raw counts for the tests, adjusting by Benjamini--Hochberg \citep{bh}. Cluster 6 was the only endpoint with enough hits for the ranking analysis (Appendix~\ref{app:transfer}).
+\subsection{Predicting enrichment over rescue controls}
+In rescue, 141 of 2,000 control cells (7.05\%) fell in cluster 6. We required at least twice the control odds (adding 0.5 per count) and one-sided Fisher $p<0.05$ on raw counts after Benjamini--Hochberg (BH) correction across 258 genes and three clusters \citep{bh}. We matched 253 genes to embeddings, including 20 of 21 cluster 6 hits. Only cluster 6 had enough hits to rank.
 
-We excluded each held-out gene from both training batches. We refit MKL's feature weights in each outer fold using held-out families within its primary training set. On gene splits of 163 rescue genes, primary MKL had higher AP than rescue-trained KRR (0.765 versus 0.729). It recovered 11 hits in the top 20, compared with 14 for rescue-trained KRR. Holding out families reduced both training sizes and AP (Figure~\ref{fig:transfer}).
+On 163 development genes, cell count alone gave 88.6\% concordance for same-fold hit--nonhit pairs, weighting hits equally. For counts within a factor of two (85 pairs, 15 hits), concordance was 52.0\% for count, 71.5\% for family ridge, 87.0\% for KRR and 93.0\% for multiple-kernel learning (MKL) on primary fractions (Appendix~\ref{app:depth}).
 
-\reportfig{transfer}{AP for cluster 6 enrichment in the 141 rescue genes with one DBD family, including all 16 development hits. The first three models used primary fractions. Both KRR models used ESM-2, ESM-C (600M) and GenePT. MKL used a different feature set (Appendices~\ref{app:choice} and~\ref{app:transfer}).}{transfer}
+On gene splits, primary MKL had higher AP than rescue-trained KRR (0.765 versus 0.729) but fewer hits in the top 20 (11 versus 14). Primary KRR with ESM-C (6B) alone scored 0.726. On 141 genes held out by family it scored 0.356 versus 0.278 for MKL (Figure~\ref{fig:transfer}). Within-fold midranks reversed the order of MKL and rescue KRR (0.253 versus 0.242, Appendix~\ref{app:transfer}).
 
-\subsection{Three hits determine the rescue test comparison}
-We chose MKL on the development genes. After accounting for model selection, the interval for its gain over KRR included zero. Resampling families also left the gain over family ridge uncertain (Appendix~\ref{app:choice}).
+\reportfig{transfer}{Rescue AP on 141 genes in 25 families (16 hits). Gene splits use a subset of the 163 scores. Primary fits drew from 821 genes on gene splits and 654 on family splits. Both KRR rows use ESM-2, ESM-C (600M) and GenePT. MKL changed weights and inputs, including ESM-C (6B) for products with retained cells (Appendix~\ref{app:choice}).}{transfer}
 
-\begin{tbl}{Ranks in the original rescue test of 31 genes. Counts give cluster 6 cells over total rescue cells for each TF. Rank ranges denote ties. The table includes all three hits and the nonhit \tf{FIGLA}.}{shortlist}
+\subsection{Three hits determined the rescue test comparison}
+We chose six-input MKL from 27 rankers on 163 genes. Its AP gain over primary KRR was uncertain after selection (simultaneous gene bootstrap, $-0.066$ to 0.274) and on family splits ($-0.019$ to 0.335). Family resampling also left the gain over family ridge uncertain (Table~\ref{tab:uncertainty}). Omitting two families with 12 of 16 hits at scoring gave 0.184 for MKL and 0.181 for family ridge. With seven inputs, equal and learned weights gave 0.728 and 0.722 on gene splits.
+
+\begin{tbl}{Ranks among 31 rescue test genes. Counts give cluster 6 cells over all rescue cells. Ranges denote ties. Family ridge AP was 0.587 scoring ties together and 0.727 averaged over 12 hit placements.}{shortlist}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrlrrr@{}}\toprule
 TF & Cells & Odds ratio & Hit & Family rank & KRR rank & MKL rank\\\midrule
 \tf{BHLHA9} & 41/173 & 4.12 & Yes & 1--3 & 3 & 1\\
@@ -18,6 +20,6 @@ TF & Cells & Odds ratio & Hit & Family rank & KRR rank & MKL rank\\\midrule
 \bottomrule\end{tabular*}
 \end{tbl}
 
-By the third choice, all three methods recovered \tf{BHLHA9} and \tf{MESP1} (Table~\ref{tab:shortlist}). Joung et al.\ linked \tf{BHLHA9} to smooth muscle-like cells \citep{joung}, and mouse \tf{Mesp1} promotes cardiovascular progenitor specification \citep{bondue}. The two genes enriched the same broad state in rescue, leaving their precise cell fates unresolved. Family ridge also ranked \tf{FIGLA} near the top. Its cluster 6 fraction exceeded 10\%, but the odds were less than twice the control odds.
+All three models found the same two hits by rank three (Table~\ref{tab:shortlist}). The links of \tf{BHLHA9} to smooth muscle-like cells \citep{joung} and mouse \tf{Mesp1} to cardiovascular progenitors \citep{bondue} leave cell fate here unresolved. \tf{FIGLA} exceeded 10\% but missed the odds cutoff. In separate tests, \tf{HOXC13} passed only against green fluorescent protein.
 
-The original 31-gene comparison depends on three hits. The third, \tf{HOXC13}, was sensitive to the choice of control. In the separate 59-gene set, both kernel models ranked the sole hit poorly (Appendix~\ref{app:transfer}). Fewer sampled cells made odds-based hit calls noisier. Among development pairs of comparable depth, MKL still ordered more pairs correctly than family ridge (Appendix~\ref{app:depth}).
+MKL scored 0.792 and KRR 0.698. Both intervals for MKL's AP gains included zero. In the 59-gene panel, only \tf{TP53BP2} passed pooled BH (0.0144). Within-panel BH gave 0.0628 and no cluster 6 hits (Appendix~\ref{app:transfer}).

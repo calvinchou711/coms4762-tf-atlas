@@ -1,23 +1,30 @@
 \section{Predicting distributions of single-cell expression}\label{app:clouds}
 \subsection*{Matching individual cells}
-For two equally sized sets $X$ and $Y$ of $n$ cells represented as vectors, we used the minimum mean squared matching cost
+For sets $X$ and $Y$ of $n$ cell vectors each, we used the minimum mean squared matching cost
 \[
 W_2^2(X,Y)=\min_{\pi}\frac{1}{n}\sum_{i=1}^{n}\|X_i-Y_{\pi(i)}\|_2^2 ,
 \]
-where $\pi$ runs over all permutations. We solved the assignment exactly. A separate sliced measure averaged costs after projection onto 128 random unit directions. We also computed energy distance and squared maximum mean discrepancy (MMD) with a Gaussian kernel. The squared bandwidth was the median squared distance among 2,048 sampled training cells.
+where $\pi$ ranges over permutations. We solved the assignment exactly. Sliced distance averaged costs along 128 random unit directions. We also used energy distance and squared maximum mean discrepancy (MMD) with a Gaussian kernel. Squared bandwidth was the median squared distance among 2,048 training cells.
 
-Inspired by the Wasserstein Wormhole decoder \citep{haviv}, we trained a small transformer to generate cell vectors in an eight-component expression space. It used one layer, four heads, 32 hidden coordinates and 48 Gaussian tokens around a common template. We trained by direct matching. On the original distribution test, mean $W_2^2$ was 3.30 with ESM-2 and 3.27 with no TF input. The leading components tracked the share of cells from rescue. Removing screen means weakened the improvement from predicting shifts. These distances have a different scale from the following analysis.
+In the original analysis we reused the 161 test genes and sampled 48 cells per gene. On training cells we selected 512 genes by variance in log-normalized counts and fit eight principal components. Following Wasserstein Wormhole \citep{haviv}, we fit a transformer by exact matching (one layer, four heads, width 32, 48 Gaussian tokens around a common template). Mean $W_2^2$ was 3.30 with ESM-2 and 3.27 without TF input. Shifting the mean by ridge regression on 64 ESM-2 coordinates (penalty 1,000) gave 3.21 versus 3.28 for the template. Leading components tracked the share of rescue cells. Centering by screen reduced the gain for sliced distance. We lack exact costs after centering. Table~\ref{tab:distances} uses a different scale.
 
-\subsection*{A representation that accounts for the screen}
-We used single-cell variational inference (scVI) \citep{scvi} with a screen covariate, a negative binomial count model, 4,000 training-selected genes and 32 latent dimensions. We trained for ten epochs on 749 training genes and controls. For each validation gene we set predicted cell counts to match the observed counts by screen after subsampling to at most 500 cells. We pooled screens within each gene for matching. CellFlow \citep{cellflow} and State \citep{state} used protein, cis-motif and effector features with 2,000 reference cells per screen. We used 10,000 updates for CellFlow and adapted State's K562 checkpoint for 4,000. We mapped State's output to scVI by ridge regression on training cells, which can alter covariance.
+\subsection*{Accounting for differences between screens}
+We fit on 749 training genes and rescue controls, excluding 161 validation and 635 historical test genes. Single-cell variational inference (scVI) \citep{scvi} used a screen covariate, negative binomial counts, 4,000 training-selected genes, 32 dimensions and ten epochs. We sampled up to 500 cells per validation gene and pooled screens for matching. Predictions used the observed counts by screen, available only after the experiment.
 
-\begin{tbl}{Means across 161 validation genes. Smaller values indicate closer distributions. We verified all 805 model--gene comparisons against the original four distances and added a second estimator of squared MMD. $V$ includes self-pairs and $U$ excludes them from within-sample averages.}{distances}
+CellFlow \citep{cellflow} and State \citep{state} used protein, motif and effector features (Appendix~\ref{app:sources}). We used the 2,000 rescue controls as reference cells. For the primary reference we kept the half of eligible training constructs ($\geq25$ cells) nearest the median log counts-per-million profile and took 2,000 treated cells by hash order. We trained CellFlow for 10,000 updates and adapted State's K562 checkpoint for 4,000. Ridge regression (penalty one, up to 64 cells per training gene) mapped State to scVI space.
+
+\begin{tbl}{Mean distances on 161 validation genes at observed screen proportions. Smaller is better. State's projection can change covariance. Only one of 147 genes with at least 50 primary cells reached 10\% in clusters 6, 7 or 8. We checked all 805 model--gene pairs on four distances and added MMD$^2_U$. Within samples, $V$ includes self-pairs and $U$ excludes them.}{distances}
+% Keep the generated rows. Show the third significant digit of 0.0419703257.
+\newcommand{\distanceRows}{@@distances@@}
+\ExplSyntaxOn
+\tl_replace_once:Nnn \distanceRows { &~0.042~& } { &~0.0420~& }
+\ExplSyntaxOff
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}\toprule
 Predictor & $W_2^2$ & Sliced $W_2^2$ & Energy & MMD$^2_V$ & MMD$^2_U$\\\midrule
-@@distances@@
+\distanceRows
 \bottomrule\end{tabular*}
 \end{tbl}
 
-The shared reference had the smallest mean on all five measures. Only one of 147 validation genes with eligible primary counts met the 10\% threshold in clusters 6--8, so these means give little evidence about strong responders. The $U$ estimator can be negative per gene.
+The shared reference had the lowest means across all five distances. These are point estimates, and $U$ can be negative for individual genes. Models differed in their inputs and generation methods.
 
-We predicted means and regularized log covariances per screen. The shared reference used their training-gene averages. All three controls used the same draws from a bank of whitened empirical training residuals, recolored by each predicted covariance and shifted by its mean. For $n$ training cells with centered matrix $X$, the covariance was $(X^\top X+32I)/(n+32)$. Multiplying the upper off-diagonal entries of its logarithm by $\sqrt{2}$ gives the Frobenius metric on symmetric matrices. We repeated kernel selection on training genes with this correction and reversed the scaling at reconstruction. Both screens still selected a quadratic kernel with penalty 0.5. Reconstructed coordinates changed by less than $4\times10^{-14}$.
+The three controls estimated means and log covariances by screen. The shared reference averaged training genes. All three shifted and recolored the same whitened training residuals. For $n$ centered cells $X$, covariance was $(X^\top X+32I)/(n+32)$. Scaling upper off-diagonal log entries by $\sqrt{2}$ gives the Frobenius metric. After scaling and inverting at reconstruction, KRR on ESM-2, ESM-C (600M) and GenePT retained the quadratic kernel and penalty 0.5 in both screens. Coordinates changed by less than $4\times10^{-14}$.

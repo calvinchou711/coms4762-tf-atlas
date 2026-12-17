@@ -1,9 +1,9 @@
 \section{Matched comparisons for the nine fractions}\label{app:matched}
-The largest family, C2H2 zinc fingers, comprised 205 genes and occupied one fold. The other folds had 113, 112, 112 and 112 genes. For each outer split, we randomly ordered the remaining genes or families, assigned each to the smallest of four groups and reserved the first group for validation. This left 336--475 genes for fitting. In random partitions (seeds 742, 1742, 2742), 638, 631 and 638 held-out genes had a relative in training.
+The 205 C2H2 zinc finger genes (31.3\%) filled one family fold. The other folds contained 113, 112, 112 and 112 genes. Within each outer training set we randomly ordered genes or families, assigned each to the smallest of four groups and reserved the first group for validation. This left 336--475 genes for fitting. When we held out other families, the validation sets (67--138 genes) were too small for C2H2. All 205 stayed in training (404--475 genes). In the three gene partitions (seeds 742, 1742 and 2742), 638, 631 and 638 held-out genes had a relative in training.
 
-For these comparisons we selected weight decay by validation cross-entropy and averaged predictions over three seeds (42--44) without refitting. Two outcomes, seven models, two decays, three seeds and 20 splits gave 1,680 fits. For the shrunken family mean we assigned weight $r/(r+10)$ to the mean across $r$ training relatives and the balance to the overall training mean.
+We chose weight decay by validation cross-entropy and averaged predictions over seeds 42--44 without refitting. The 1,680 fits covered two outcomes, seven models, two decays, three seeds and 20 splits. For a family with $r$ training genes, the shrunken mean weights its own mean by $r/(r+10)$ and the overall mean by the remainder.
 
-\begin{tbl}{Pooled fractions on 654 development genes. MAE is in percentage points.}{pooled}
+\begin{tbl}{Pooled fractions on 654 genes assigned to a single DBD family each. MAE is in percentage points.}{pooled}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}\toprule
 &\multicolumn{3}{c}{Genes held out}&\multicolumn{3}{c}{Families held out}\\
 \cmidrule(lr){2-4}\cmidrule(l){5-7}
@@ -20,6 +20,6 @@ Predictor & MAE & MAE, 6--8 & KL & MAE & MAE, 6--8 & KL\\\midrule
 \bottomrule\end{tabular*}
 \end{tbl}
 
-For clusters 6, 7 and 8, the signed MAE changes (MLP minus training mean, in points) were $(-0.156,0.027,\approx 0)$ in pooled gene splits and $(-0.011,\approx 0,0.001)$ in pooled family splits. For primary fractions they were $(-0.151,0.020,\approx 0)$ and $(0.044,0.002,\approx 0)$, respectively. Giving families equal weight reduced the pooled rare-state split gap from 0.040 to 0.017. Omitting one family at scoring gave 0.033--0.046, including 0.039 without C2H2 zinc fingers.
+For clusters 6, 7 and 8, pooled MAE differences in points (MLP minus training mean) were $(-0.156,0.027,\approx 0)$ on gene splits and $(-0.011,\approx 0,0.001)$ on family splits (Table~\ref{tab:pooled}). For primary fractions they were $(-0.151,0.020,\approx 0)$ and $(0.044,0.002,\approx 0)$ (Table~\ref{tab:only}). Equal family weights reduced the pooled rare-state gap between splits from 0.040 to 0.017. Omitting one family at scoring gave gaps of 0.033--0.046, including 0.039 without C2H2.
 
-Across 12 additional size-matched partitions, all comparisons favored gene splits for pooled clusters 6--8. The mean MAE gains were 0.043 on gene splits and 0.005 on family splits. Overall MAE increased in both settings for every comparison. The partitions reuse the same genes.
+Across 12 more size-matched partitions of the same genes, the MLP always reduced pooled MAE for clusters 6--8 more on gene splits than on family splits (mean gains of 0.043 and 0.005 points). Across all nine states it raised MAE in both settings every time.

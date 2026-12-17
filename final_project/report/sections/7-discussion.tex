@@ -1,18 +1,20 @@
-\subsection{Distinct responses within cluster 6 recur across batches}
-We used Joung et al.'s 25 groups from the differentiation-associated clusters to examine finer responses \citep{joung}. Among cluster 6 cells, group 15 predominated for \tf{FERD3L} and group 7-1 predominated for \tf{MSGN1} in both batches (Figure~\ref{fig:fine}).
+\subsection{Distinct responses within cluster 6 persisted across screens}
+Joung et al.\ defined 25 finer expression groups \citep{joung}. In both screens, group 15 was the largest for \tf{FERD3L}, group 7-1 for \tf{MSGN1} and group 10 for both \tf{CDX1} and \tf{CDX2} (Figure~\ref{fig:fine}).
 
-\reportfig{fine}{Fine expression profiles among cluster 6 cells in the primary (A) and rescue (B) batches. The sample size $n$ is the number of cluster 6 cells for that TF and batch. Individual colors identify groups that predominate in at least one profile.}{fine}
+\reportfig{fine}{Composition of the $n$ cluster 6 cells per gene in primary (A) and rescue (B). The largest group accounted for 78--89\% of primary cells and 46--63\% of rescue cells in these examples. Pale bars combine 22 other groups. Each label denotes an expression group. We could not verify a cell type for every group.}{fine}
 
-We tested whether the observed fine profiles could identify the same TF across batches. Let $p_j$ be the fraction of a TF's primary cluster 6 cells in group $j$ and $q_j$ the corresponding rescue fraction for a candidate TF. The Bhattacharyya similarity $\sum_{j=1}^{25}\sqrt{p_jq_j}$ ranges from zero for disjoint profiles to one for identical profiles. Of the 12 primary hits with profiles in both batches, the measured profiles identified 10 when only those hits were candidates and five among all 157 rescue genes with cluster 6 cells.
+We matched each TF's primary profile to the most similar rescue profile. For fractions $p_j$ and $q_j$ in the 25 groups within cluster 6, Bhattacharyya similarity $\sum_{j=1}^{25}\sqrt{p_jq_j}$ ranges from zero for disjoint profiles to one for identical profiles. Among 12 primary hits, ten matched their own rescue profile most closely. Expanding the search to all 157 rescue profiles reduced that number to five.
 
-\subsection{Embeddings capture little variation in fine cell states}
-We fit models to the square roots of the primary fine-group fractions and excluded the held-out TF from both batches during training. The embeddings gave little improvement over predicting the same profile for every TF, even among strong primary hits (Appendix~\ref{app:fine}). A common reference had the lowest mean distance over the full continuous-expression validation set, which contained only one confirmed strong primary responder (Appendix~\ref{app:clouds}).
+\subsection{Predicting the mix of finer states}
+We fit models to square roots of primary group fractions, excluding each query gene from both screens. Genes had equal weight despite a median of six cluster 6 cells. Across 157 rescue profiles, mean similarity was 0.609 for a common profile, 0.590 for KRR and 0.611 for KRR with stronger regularization (Appendix~\ref{app:fine}).
+
+For continuous expression, a shared reference gave the smallest mean distances on 161 validation genes. Predictions used observed cell counts by screen. Only one of 147 eligible genes was a primary hit. Models used different inputs, and projecting State's output by ridge regression can alter its covariance (Appendix~\ref{app:clouds}).
 
 \section{Discussion}
-Related TFs often regulate similar programs, so we expected family coverage to matter. The embeddings helped rank strong day-seven responses when training included relatives, and a simple gene-symbol rule was competitive. A shortlist based on a broad state has limited value for choosing a specific cell type. The finer profiles for \tf{FERD3L} and \tf{MSGN1} persisted across batches, yet the embeddings captured little of that variation.
+With relatives in training, the kernel model and a rule based on gene symbols both ranked strong responses well. On unseen families both scored close to chance. Even among related TFs, similar fractions in cluster 6 could conceal different mixtures of cells. Those differences persisted across screens but proved hard to predict from protein sequences and gene descriptions.
 
-The atlas measures a day-seven response from one starting cell line. Joung et al.\ found that isoforms of the same gene can shift pseudotime differently \citep{joung}. Pooling by gene hides those differences. We would need isoform-specific inputs or weights specified before screening to test whether matching input pools improves prediction. In a separate assay, embeddings and family ridge performed similarly at predicting loss of the pluripotency marker TRA-1-60 \citep{ng} (Appendix~\ref{app:transfer}).
+The day-seven fractions describe retained H1 cells. We cannot separate differentiation from differential survival, and pooling masks isoform differences in pseudotime \citep{joung}. The primary screen lacked controls, and rescue enrichment depended on cell recovery. GenePT, ESM-C, ESM3, JASPAR 2024 and GSE267154 postdate the atlas. For MKL we averaged ESM-C (6B) and ESM3 only over products with retained cells.
 
-In a follow-up screen, we would specify marker panels for cell types across several lineages and compare how many of each model's first 20 choices meet each set of criteria at comparable cell coverage. We would report recovery separately for families represented in training and for unseen families.
+In a separate assay of TRA-1-60 loss \citep{ng}, three-input KRR and family ridge scored 0.215 and 0.217 AP on 415 genes, near the random expectation of 0.218 (Appendix~\ref{app:transfer}). A prospective test would fix the inputs before screening and evaluate new genes and new families separately.
 
 @@availability@@

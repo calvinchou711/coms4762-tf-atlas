@@ -1,25 +1,27 @@
 \section{Model selection for rescue enrichment}\label{app:choice}
-\subsection*{Selection of a model for testing}
-We allowed one additional ranking model to be tested and considered 27 candidates (five earlier and 22 later models). A model qualified if the lower bound of its paired 95\% bootstrap interval for the AP gain was positive against both family ridge and KRR. The original rule resampled individual genes.
+\subsection*{Selection criteria}
+We compared 27 rankers on six panels. We held out genes in the primary and rescue screens and in the shared Ng et al.\ cohort. We held out families in rescue and used two family splits in primary (five folds or one family at a time). Two distribution models brought the total to $27\times6+2=164$ comparisons. Five earlier rankers used effector, Hallmark or mechanistic features. Of the other 22, 15 were kernel variants using all seven inputs, each alone or each omitted. The remaining methods were equal weights, attention, binomial regression, RankNet, SmoothAP, Plackett--Luce and LambdaMART.
 
-We considered three development sets in order of priority. No model qualified on the 821 primary genes. MKL qualified on the 163 rescue genes. A Plackett--Luce model qualified on 544 genes shared with the external study (AP 0.313, lower gains 0.00949 and 0.00131). Rescue took priority. No model qualified for the continuous outcomes. We reproduced this choice and the 164 rows of the saved model selection table. Test results come from the original evaluations.
+We allowed one new ranker. Both paired 95\% intervals for AP gains over family ridge and KRR on gene splits had to lie above zero under gene resampling. No ranker qualified on 821 primary genes. Our priority rule favored MKL on 163 rescue genes over Plackett--Luce on 544 shared genes. No distribution model qualified. We reproduced all 164 comparisons and the selection. The development scores reflect that choice.
+
+Plackett--Luce ranked primary fractions in clusters 6 and 7 separately by depth-weighted likelihood using cross-fitted neighbor summaries, effector and interaction features. We summed scores per gene in three five-fold partitions. On shared genes, mean AP was 0.313 versus 0.256 for family ridge and 0.265 for KRR (lower bounds on gains 0.00949 and 0.00131).
 
 \subsection*{Learning the kernel weights}
-Within each outer fit, we used predictions for held-out families in its primary training set to estimate each feature source's contribution \citep{simplemkl}. We combined the scores with nonnegative weights summing to one. We divided each hit--nonhit score difference by 0.05 and minimized the mean logistic loss across clusters 6 and 7 plus 0.02 times the squared distance from equal weights.
+Within each outer fit we estimated nonnegative weights summing to one from predictions on held-out training families \citep{simplemkl}. The objective combined mean logistic loss on hit--nonhit differences divided by 0.05 in clusters 6 and 7 with 0.02 times squared distance from equal weights. Applying the quadratic kernel ($\lambda=0.2$) to weighted similarities introduces cross-products absent during weight fitting.
 
-For the final fit we applied the learned weights to similarities before computing the quadratic kernel with $\lambda=0.2$. Squaring the weighted similarity introduces cross-products absent from the linear combination of scores used to learn the weights.
+Figure~\ref{fig:transfer} and Table~\ref{tab:shortlist} omit the effector features (Appendix~\ref{app:sources}). We refit six weights per fold. Attention weights stayed below $3\times10^{-16}$ in all ten rescue folds. A separate final fit gave 60.0\% to ESM-C (6B), 37.4\% to GenePT and 2.58\% to ESM3 structure and function \citep{esm3}. Motif, physical interaction and attention each received less than $10^{-16}$.
 
-The separate final refit gave weights of 60.0\% to ESM-C with six billion parameters, 37.4\% for GenePT and 2.58\% for ESM3 structural and functional features \citep{esm3}. Each of the other three weights (motif, protein interaction and amino acid attention) was below $10^{-16}$. The primary KRR comparison changes embeddings as well as weighting. With all seven inputs held fixed, AP with equal versus learned weights was 0.728 versus 0.722 on gene splits and 0.182 versus 0.196 on family splits.
+With seven inputs, equal and learned weights gave 0.182 and 0.196 AP on family splits (141 genes). On these same genes six-input MKL scored 0.776 on gene splits and 0.278 on family splits. We did not compare equal and learned weights for the six inputs.
 
-\begin{tbl}{Differences in AP for MKL on 163 rescue development genes. Brackets cover the central 95\% of 2,000 paired resamples with fixed scores. For families we used 47 blocks, treating unresolved or multiple labels as singletons. Four family draws lacked a positive or a negative.}{uncertainty}
+\begin{tbl}{AP differences on gene splits of 163 rescue genes. Primary MKL (0.765) and primary KRR (0.661) differ in inputs and weights. We resampled fixed scores by gene or in 47 blocks (25 families, including 67 C2H2 genes, and 22 singletons with unresolved or multiple labels). Central 95\% intervals use all 2,000 gene draws and 1,996 block draws with both classes. Family holdouts use different fits (Appendix~\ref{app:transfer}).}{uncertainty}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}\toprule
 Resampling unit & MKL minus family ridge & MKL minus KRR\\\midrule
 Genes & $0.379\ [0.151,0.520]$ & $0.104\ [0.013,0.218]$\\
-Families & $0.379\ [-0.105,0.561]$ & $0.104\ [0.024,0.167]$\\
+Family blocks & $0.379\ [-0.105,0.561]$ & $0.104\ [0.024,0.167]$\\
 \bottomrule\end{tabular*}
 \end{tbl}
 
 \subsection*{Sensitivity to model selection and family composition}
-To assess how comparing many models affects the interval, let $d_j$ be a candidate's AP gain against one fixed baseline, $d^*_{jb}$ its gain in gene draw $b$ and $s_j$ its bootstrap standard deviation. We took the 95th percentile of $\max_j |d^*_{jb}-d_j|/s_j$ over shared draws (seed 483). Against KRR the multiplier was 3.09 across 22 models. The resulting simultaneous interval for the MKL gain was $[-0.061,0.269]$, widening to $[-0.066,0.274]$ across all 27. The intervals condition on the fitted scores and on the specified set of candidates. Other exploratory comparisons may have influenced model choice.
+Let $d_j$ denote AP gain over KRR, $d^*_{jb}$ the gain in gene draw $b$ and $s_j$ its bootstrap standard deviation. We took the 95th percentile of $\max_j|d^*_{jb}-d_j|/s_j$ across shared draws (seed 483). The MKL interval was $[-0.061,0.269]$ across 22 models (multiplier 3.09) and $[-0.066,0.274]$ across 27 (3.19). These bounds hold scores fixed and omit earlier exploration.
 
-Basic helix--loop--helix and homeodomain genes supplied 12 of the 16 hits. Excluding both families at scoring time left AP of 0.184 for MKL and 0.181 for family ridge. Across all 163 genes, correlation with measured log odds was 0.281 for MKL and 0.327 for family ridge. MKL ranked hits higher despite its weaker correlation across the full list.
+Basic helix--loop--helix and homeodomain genes accounted for 12 of 16 hits. Across all 163 genes, correlation with measured log odds was 0.281 for MKL and 0.327 for family ridge.
