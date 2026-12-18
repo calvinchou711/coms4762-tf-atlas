@@ -19,14 +19,14 @@ We optimized model parameters using AdamW and used validation cross-entropy for 
 
 \subsection{Ranking transcription factors by predicted response}
 
-To prioritize TFs for each cell state, we ranked them separately for clusters~6 and~7, the two clusters in which individual TFs reached at least 10\% of batch~0 cells. For each cluster, we used KRR to estimate the fraction of cells in that cluster from pairwise similarities between TFs. This allowed us to use the full embeddings without fitting a separate coefficient for each feature.
+We ranked TFs separately for clusters~6 and~7, the only two clusters in which at least one TF had 10\% or more of its batch~0 cells. For each cluster, we used KRR to estimate the fraction of cells in that cluster from pairwise similarities between TFs. This allowed us to use the full embeddings without fitting a separate coefficient for each feature.
 
 For each pair of genes $g$ and $h$, we defined $S(g,h)$ as the mean cosine similarity across the embeddings used by the model. The two-input model used the full standardized ESM-2 and GenePT embeddings. To test whether additional protein sequence information improved prediction, we added a third input from ESM Cambrian (ESM-C, 600 million parameters) \citep{esmc}. We considered a linear kernel $S(g,h)$ and a quadratic kernel
 \[
 K(g,h) = \left(\frac{1+S(g,h)}{2}\right)^2.
 \]
 
-We first compared the neural network and KRR on the same training genes, using a fixed quadratic kernel for KRR. In a separate analysis, we split each training set into three groups and used each group in turn for validation. We chose the kernel and regularization strength with the highest mean average precision (AP). We then retrained KRR on all three groups and evaluated it on the test genes for that round (Appendix~\ref{app:kernel}).
+We first compared the neural network and KRR on the same training genes, using a fixed quadratic kernel for KRR. In a separate analysis, we split each training set into three groups and used each group in turn for validation. We calculated average precision (AP) for each cluster and chose the kernel and regularization strength with the highest mean AP across clusters~6 and~7. We then retrained KRR on all three groups and evaluated it on the test genes for that round (Appendix~\ref{app:kernel}).
 
 To determine how much TF relatedness alone could explain our results, we included two additional baselines. The first used ridge regression on DBD family indicators. The second assigned each gene the mean response of training genes sharing the first three characters of its gene symbol. Genes without a matching prefix received the overall training mean.
 
