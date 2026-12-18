@@ -1,4 +1,4 @@
-% Self-contained course report. The manuscript starts after the embedded drawings.
+    % Self-contained course report. The manuscript starts after the embedded drawings.
 % Set the two release links in links.json before generating the public copy.
 \documentclass[11pt,letterpaper]{article}
 \usepackage[T1]{fontenc}
@@ -31,8 +31,19 @@
 \makeatother
 \newcommand{\rect}[5]{\put(#1,#2){\color{#5}\rule{#3\unitlength}{#4\unitlength}}}
 \newcommand{\txt}[6]{\put(#1,#2){\makebox(0,0)[#3]{\color{#5}\sffamily\fontsize{#4}{#4}\selectfont #6}}}
+\newcommand{\reportwidth}{.88}
 \newcommand{\reportfig}[3]{\par\addvspace{7pt}\noindent\begin{minipage}{\linewidth}\centering
-  \resizebox{\linewidth}{!}{\csname figure@#1\endcsname}\par\captionof{figure}{#2}\label{fig:#3}\end{minipage}\par\addvspace{6pt}}
+  \resizebox{\reportwidth\linewidth}{!}{\csname figure@#1\endcsname}\par\captionof{figure}{#2}\label{fig:#3}\end{minipage}\par\addvspace{6pt}}
+\newenvironment{reportbody}{%
+  \newgeometry{left=.725in,right=.725in,top=.63in,bottom=.64in,footskip=25pt}
+  \linespread{.91}\selectfont
+  \renewcommand{\arraystretch}{.95}
+  \setlength{\parskip}{3pt plus .25pt minus .25pt}
+  \setlength{\abovedisplayskip}{4pt}
+  \setlength{\belowdisplayskip}{4pt}
+  \setlength{\abovedisplayshortskip}{2pt}
+  \setlength{\belowdisplayshortskip}{2pt}
+}{\par\clearpage}
 \newenvironment{tbl}[2]{\par\addvspace{6pt}\noindent\begin{minipage}{\linewidth}\small
   \captionof{table}{#1}\label{tab:#2}\centering\renewcommand{\arraystretch}{1.13}\setlength{\tabcolsep}{3pt}}%
   {\end{minipage}\par\addvspace{5pt}}

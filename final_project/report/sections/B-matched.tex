@@ -3,7 +3,7 @@ The 205 C2H2 zinc finger genes (31.3\%) filled one family fold. The other folds 
 
 We chose weight decay by validation cross-entropy and averaged predictions over seeds 42--44 without refitting. The 1,680 fits covered two outcomes, seven models, two decays, three seeds and 20 splits. For a family with $r$ training genes, the shrunken mean weights its own mean by $r/(r+10)$ and the overall mean by the remainder.
 
-\begin{tbl}{Pooled fractions on 654 genes assigned to a single DBD family each. MAE is in percentage points.}{pooled}
+\begin{tbl}{Pooled fractions for 654 genes, each assigned to one DBD family. MAE is in percentage points.}{pooled}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}\toprule
 &\multicolumn{3}{c}{Genes held out}&\multicolumn{3}{c}{Families held out}\\
 \cmidrule(lr){2-4}\cmidrule(l){5-7}
@@ -11,7 +11,7 @@ Predictor & MAE & MAE, 6--8 & KL & MAE & MAE, 6--8 & KL\\\midrule
 @@dist_pooled@@
 \bottomrule\end{tabular*}
 \end{tbl}
-\begin{tbl}{Primary-only fractions on the same splits. Sampling depth still varies.}{only}
+\begin{tbl}{Fractions from batch~0 alone on the same splits. Sampling depth still varies.}{only}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}\toprule
 &\multicolumn{3}{c}{Genes held out}&\multicolumn{3}{c}{Families held out}\\
 \cmidrule(lr){2-4}\cmidrule(l){5-7}
@@ -20,6 +20,6 @@ Predictor & MAE & MAE, 6--8 & KL & MAE & MAE, 6--8 & KL\\\midrule
 \bottomrule\end{tabular*}
 \end{tbl}
 
-For clusters 6, 7 and 8, pooled MAE differences in points (MLP minus training mean) were $(-0.156,0.027,\approx 0)$ on gene splits and $(-0.011,\approx 0,0.001)$ on family splits (Table~\ref{tab:pooled}). For primary fractions they were $(-0.151,0.020,\approx 0)$ and $(0.044,0.002,\approx 0)$ (Table~\ref{tab:only}). Equal family weights reduced the pooled rare-state gap between splits from 0.040 to 0.017. Omitting one family at scoring gave gaps of 0.033--0.046, including 0.039 without C2H2.
+For clusters 6, 7 and 8, pooled MAE differences in points (MLP minus training mean) were $(-0.156,0.027,\approx 0)$ on gene splits and $(-0.011,\approx 0,0.001)$ on family splits (Table~\ref{tab:pooled}). For fractions from batch~0 they were $(-0.151,0.020,\approx 0)$ and $(0.044,0.002,\approx 0)$ (Table~\ref{tab:only}). Equal family weights reduced the pooled rare-state gap between splits from 0.040 to 0.017. Omitting one family at scoring gave gaps of 0.033--0.046, including 0.039 without C2H2.
 
 Across 12 more size-matched partitions of the same genes, the MLP always reduced pooled MAE for clusters 6--8 more on gene splits than on family splits (mean gains of 0.043 and 0.005 points). Across all nine states it raised MAE in both settings every time.

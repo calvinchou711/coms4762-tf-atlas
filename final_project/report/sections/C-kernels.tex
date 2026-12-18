@@ -1,12 +1,12 @@
 \section{Ranking scores and fold effects}\label{app:kernel}
 \subsection*{Kernels and training sets}
-We standardized each embedding on training genes and normalized vectors to unit length. Let $S(g,h)$ be the mean dot product across inputs. Centering on training genes gives a kernel matrix $K$ and a vector $k_g$ between gene $g$ and training genes. The score for each cluster is
+We standardized each embedding on training genes and normalized vectors to unit length. Let $S(g,h)$ be the mean dot product across inputs. We centered the kernel matrix $K$ on the training genes. The vector $k_g$ contains the centered kernel similarities between test gene $g$ and the training genes. The score for each cluster is
 \[
  f(g)=\bar y+k_g^\top(K+\lambda I)^{-1}(y-\bar y\mathbf 1).
 \]
 Here $y$ contains training fractions with mean $\bar y$, $\lambda$ is the penalty, $I$ the identity and $\mathbf 1$ a vector of ones. Family ridge used one indicator per family, an unpenalized intercept and penalty 10.
 
-For the joint MLP and KRR we estimated AP intervals from the same family resamples (seed 709). We kept 1,910 of 2,000 draws with hits in both clusters, holding preprocessing, tuning and scores fixed.
+For the joint MLP and KRR we estimated AP intervals from the same family resamples (seed 709). We kept 1,910 of 2,000 draws with hits in both clusters, holding preprocessing, tuning and scores fixed. For tuned KRR, mean AP fell by 0.351 from gene to family holdouts (95\% interval 0.126 to 0.464, calculated before rounding).
 
 Figure~\ref{fig:matched}A uses $[(1+S)/2]^2$ and $\lambda=0.2$. Only softmax fits used validation for stopping and weight decay. The joint MLP gained 0.201 AP over family ridge on gene splits (95\% interval 0.027 to 0.307) and 0.0045 on family splits ($-0.006$ to 0.058). Its AP fell by 0.243 (0.029 to 0.350) across splits.
 
@@ -17,7 +17,7 @@ For Figure~\ref{fig:matched}B, we chose $S$ or $[(1+S)/2]^2$ and $\lambda\in\{0.
 We also grouped families in three inner folds, keeping the outer folds fixed. Adding penalties 1, 2, 5, 10, 50 and 100 left the choices unchanged. Holding out one family at a time during tuning (\texttt{family\_inner}) gave 0.037 AP with one hit in cluster 6 and none in cluster 7.
 
 \subsection*{Pooling scores across folds}
-The five family folds contained 1, 8, 12, 2 and 2 hits in cluster 6 and 4, 0, 0, 0 and 4 in cluster 7. Even a constant score within each fold can rank genes across folds if intercepts differ. Centering or scaling kept the top-20 counts in Figure~\ref{fig:matched}B at one and zero. Midranks reversed them.
+The five family folds contained 1, 8, 12, 2 and 2 hits in cluster 6 and 4, 0, 0, 0 and 4 in cluster 7. Even a constant score within each fold can rank genes across folds if intercepts differ \citep{calibration}. Centering or scaling kept the top-20 counts in Figure~\ref{fig:matched}B at one and zero. Midranks reversed them.
 
 We calculated differences before rounding the scores in Table~\ref{tab:calibration}. For ties at rank 20 we averaged recovery over random orders.
 
@@ -29,4 +29,4 @@ Predictor & Raw & Centered & Scaled & Midranks & Raw & Centered & Scaled & Midra
 @@scores@@
 \bottomrule\end{tabular*}
 \end{tbl}
-With $m>0$ hits among $n>1$ genes, the expected AP under a random ordering is $n^{-1}\sum_{r=1}^n[1+(r-1)(m-1)/(n-1)]/r$. A single tie gives $m/n$. These average to 0.034 and 0.025 over clusters 6 and 7.
+With $m>0$ hits among $n>1$ genes, the expected AP under a random ordering is $n^{-1}\sum_{r=1}^n[1+(r-1)(m-1)/(n-1)]/r$. If all genes receive the same predicted score, AP equals $m/n$. These average to 0.034 and 0.025 over clusters 6 and 7.

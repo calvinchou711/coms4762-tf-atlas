@@ -1,4 +1,4 @@
-% Self-contained course report. The manuscript starts after the embedded drawings.
+    % Self-contained course report. The manuscript starts after the embedded drawings.
 % Set the two release links in links.json before generating the public copy.
 \documentclass[11pt,letterpaper]{article}
 \usepackage[T1]{fontenc}
@@ -31,8 +31,19 @@
 \makeatother
 \newcommand{\rect}[5]{\put(#1,#2){\color{#5}\rule{#3\unitlength}{#4\unitlength}}}
 \newcommand{\txt}[6]{\put(#1,#2){\makebox(0,0)[#3]{\color{#5}\sffamily\fontsize{#4}{#4}\selectfont #6}}}
+\newcommand{\reportwidth}{.88}
 \newcommand{\reportfig}[3]{\par\addvspace{7pt}\noindent\begin{minipage}{\linewidth}\centering
-  \resizebox{\linewidth}{!}{\csname figure@#1\endcsname}\par\captionof{figure}{#2}\label{fig:#3}\end{minipage}\par\addvspace{6pt}}
+  \resizebox{\reportwidth\linewidth}{!}{\csname figure@#1\endcsname}\par\captionof{figure}{#2}\label{fig:#3}\end{minipage}\par\addvspace{6pt}}
+\newenvironment{reportbody}{%
+  \newgeometry{left=.725in,right=.725in,top=.63in,bottom=.64in,footskip=25pt}
+  \linespread{.91}\selectfont
+  \renewcommand{\arraystretch}{.95}
+  \setlength{\parskip}{3pt plus .25pt minus .25pt}
+  \setlength{\abovedisplayskip}{4pt}
+  \setlength{\belowdisplayskip}{4pt}
+  \setlength{\abovedisplayshortskip}{2pt}
+  \setlength{\belowdisplayshortskip}{2pt}
+}{\par\clearpage}
 \newenvironment{tbl}[2]{\par\addvspace{6pt}\noindent\begin{minipage}{\linewidth}\small
   \captionof{table}{#1}\label{tab:#2}\centering\renewcommand{\arraystretch}{1.13}\setlength{\tabcolsep}{3pt}}%
   {\end{minipage}\par\addvspace{5pt}}
@@ -100,31 +111,31 @@
 \txt{307.30}{22.00}{c}{10.1}{muted}{8}%
 \txt{246.00}{8.00}{c}{10.1}{muted}{Atlas cluster}%
 \txt{338.00}{82.00}{l}{10.5}{ink}{Gene}%
-\rect{380.00}{75.00}{13.50}{14.00}{pale}%
-\txt{386.75}{82.00}{c}{10}{ink}{\textbf{A}}%
-\rect{396.00}{75.00}{13.50}{14.00}{rust}%
-\txt{402.75}{82.00}{c}{10}{white}{\textbf{A}}%
-\rect{412.00}{75.00}{13.50}{14.00}{pale}%
-\txt{418.75}{82.00}{c}{10}{ink}{\textbf{A}}%
-\rect{431.00}{75.00}{13.50}{14.00}{pale}%
-\txt{437.75}{82.00}{c}{10}{ink}{\textbf{B}}%
-\rect{447.00}{75.00}{13.50}{14.00}{pale}%
-\txt{453.75}{82.00}{c}{10}{ink}{\textbf{B}}%
-\rect{463.00}{75.00}{13.50}{14.00}{pale}%
-\txt{469.75}{82.00}{c}{10}{ink}{\textbf{B}}%
+\rect{378.00}{75.00}{13.50}{14.00}{rust}%
+\txt{384.75}{82.00}{c}{9.5}{white}{\textbf{A1}}%
+\rect{394.00}{75.00}{13.50}{14.00}{pale}%
+\txt{400.75}{82.00}{c}{9.5}{ink}{\textbf{A2}}%
+\rect{413.00}{75.00}{13.50}{14.00}{rust}%
+\txt{419.75}{82.00}{c}{9.5}{white}{\textbf{B1}}%
+\rect{429.00}{75.00}{13.50}{14.00}{pale}%
+\txt{435.75}{82.00}{c}{9.5}{ink}{\textbf{B2}}%
+\rect{448.00}{75.00}{13.50}{14.00}{pale}%
+\txt{454.75}{82.00}{c}{9.5}{ink}{\textbf{C1}}%
+\rect{464.00}{75.00}{13.50}{14.00}{pale}%
+\txt{470.75}{82.00}{c}{9.5}{ink}{\textbf{C2}}%
 \txt{338.00}{55.00}{l}{10.5}{ink}{Family}%
-\rect{380.00}{48.00}{13.50}{14.00}{rust}%
-\txt{386.75}{55.00}{c}{10}{white}{\textbf{A}}%
-\rect{396.00}{48.00}{13.50}{14.00}{rust}%
-\txt{402.75}{55.00}{c}{10}{white}{\textbf{A}}%
-\rect{412.00}{48.00}{13.50}{14.00}{rust}%
-\txt{418.75}{55.00}{c}{10}{white}{\textbf{A}}%
-\rect{431.00}{48.00}{13.50}{14.00}{pale}%
-\txt{437.75}{55.00}{c}{10}{ink}{\textbf{B}}%
-\rect{447.00}{48.00}{13.50}{14.00}{pale}%
-\txt{453.75}{55.00}{c}{10}{ink}{\textbf{B}}%
-\rect{463.00}{48.00}{13.50}{14.00}{pale}%
-\txt{469.75}{55.00}{c}{10}{ink}{\textbf{B}}%
+\rect{378.00}{48.00}{13.50}{14.00}{rust}%
+\txt{384.75}{55.00}{c}{9.5}{white}{\textbf{A1}}%
+\rect{394.00}{48.00}{13.50}{14.00}{rust}%
+\txt{400.75}{55.00}{c}{9.5}{white}{\textbf{A2}}%
+\rect{413.00}{48.00}{13.50}{14.00}{pale}%
+\txt{419.75}{55.00}{c}{9.5}{ink}{\textbf{B1}}%
+\rect{429.00}{48.00}{13.50}{14.00}{pale}%
+\txt{435.75}{55.00}{c}{9.5}{ink}{\textbf{B2}}%
+\rect{448.00}{48.00}{13.50}{14.00}{pale}%
+\txt{454.75}{55.00}{c}{9.5}{ink}{\textbf{C1}}%
+\rect{464.00}{48.00}{13.50}{14.00}{pale}%
+\txt{470.75}{55.00}{c}{9.5}{ink}{\textbf{C2}}%
 \rect{338.00}{27.00}{8.00}{8.00}{pale}%
 \txt{350.00}{31.00}{l}{10.1}{ink}{Training gene}%
 \rect{338.00}{11.00}{8.00}{8.00}{rust}%
@@ -258,12 +269,12 @@
 \rect{221.69}{99.00}{1.00}{6.00}{rust}%
 \rect{251.22}{99.00}{1.00}{6.00}{rust}%
 \rect{228.49}{98.40}{7.20}{7.20}{rust}%
-\txt{0.00}{73.00}{l}{10.6}{ink}{Primary only, genes}%
+\txt{0.00}{73.00}{l}{10.6}{ink}{Batch~0 only, genes}%
 \rect{241.62}{72.25}{37.70}{1.50}{blue}%
 \rect{241.12}{70.00}{1.00}{6.00}{blue}%
 \rect{278.82}{70.00}{1.00}{6.00}{blue}%
 \put(255.72,73.00){\color{blue}\circle*{7.2}}%
-\txt{0.00}{51.00}{l}{10.6}{ink}{Primary only, families}%
+\txt{0.00}{51.00}{l}{10.6}{ink}{Batch~0 only, families}%
 \rect{223.54}{50.25}{33.90}{1.50}{rust}%
 \rect{223.04}{48.00}{1.00}{6.00}{rust}%
 \rect{256.93}{48.00}{1.00}{6.00}{rust}%
@@ -298,107 +309,149 @@
 \end{picture}\endgroup}
 
 \expandafter\newcommand\csname figure@matched\endcsname{%
-\begingroup\setlength{\unitlength}{1bp}\begin{picture}(480,256)%
-\txt{0.00}{246.00}{l}{12}{ink}{\textbf{A}}%
-\txt{15.00}{246.00}{l}{10.9}{ink}{\textbf{Model comparison on matched training sets}}%
-\put(295.00,246.00){\color{blue}\circle*{6.5}}%
-\txt{303.00}{246.00}{l}{10}{muted}{Gene holdout}%
-\rect{382.90}{242.90}{6.20}{6.20}{rust}%
-\txt{394.00}{246.00}{l}{10}{muted}{Family holdout}%
-\rect{150.00}{106.00}{0.50}{123.00}{line}%
-\txt{150.00}{96.00}{c}{10}{muted}{0}%
-\rect{204.00}{106.00}{0.50}{123.00}{line}%
-\txt{204.00}{96.00}{c}{10}{muted}{0.1}%
-\rect{258.00}{106.00}{0.50}{123.00}{line}%
-\txt{258.00}{96.00}{c}{10}{muted}{0.2}%
-\rect{312.00}{106.00}{0.50}{123.00}{line}%
-\txt{312.00}{96.00}{c}{10}{muted}{0.3}%
-\rect{366.00}{106.00}{0.50}{123.00}{line}%
-\txt{366.00}{96.00}{c}{10}{muted}{0.4}%
-\txt{258.00}{82.00}{c}{10.2}{muted}{Mean average precision}%
-\txt{425.00}{233.00}{r}{9.9}{blue}{\textbf{Gene}}%
-\txt{479.00}{233.00}{r}{9.9}{rust}{\textbf{Family}}%
-\txt{0.00}{218.00}{l}{10.5}{ink}{Family ridge}%
-\rect{160.41}{217.40}{25.07}{1.20}{soft}%
-\put(185.48,218.00){\color{blue}\circle*{6.6}}%
-\rect{157.41}{215.00}{6.00}{6.00}{rust}%
-\txt{425.00}{218.00}{r}{10.1}{blue}{0.066}%
-\txt{479.00}{218.00}{r}{10.1}{rust}{0.019}%
-\txt{0.00}{203.00}{l}{10.5}{ink}{Symbol prefix}%
-\rect{161.06}{202.40}{150.35}{1.20}{soft}%
-\put(311.41,203.00){\color{blue}\circle*{6.6}}%
-\rect{158.06}{200.00}{6.00}{6.00}{rust}%
-\txt{425.00}{203.00}{r}{10.1}{blue}{0.299}%
-\txt{479.00}{203.00}{r}{10.1}{rust}{0.020}%
-\txt{0.00}{188.00}{l}{10.5}{ink}{Joint linear softmax}%
-\rect{162.04}{187.40}{110.16}{1.20}{soft}%
-\put(272.21,188.00){\color{blue}\circle*{6.6}}%
-\rect{159.04}{185.00}{6.00}{6.00}{rust}%
-\txt{425.00}{188.00}{r}{10.1}{blue}{0.226}%
-\txt{479.00}{188.00}{r}{10.1}{rust}{0.022}%
-\txt{0.00}{173.00}{l}{10.5}{ink}{ESM-2 MLP}%
-\rect{160.01}{172.40}{67.53}{1.20}{soft}%
-\put(227.53,173.00){\color{blue}\circle*{6.6}}%
-\rect{157.01}{170.00}{6.00}{6.00}{rust}%
-\txt{425.00}{173.00}{r}{10.1}{blue}{0.144}%
-\txt{479.00}{173.00}{r}{10.1}{rust}{0.019}%
-\txt{0.00}{158.00}{l}{10.5}{ink}{GenePT MLP}%
-\rect{170.88}{157.40}{84.81}{1.20}{soft}%
-\put(255.69,158.00){\color{blue}\circle*{6.6}}%
-\rect{167.88}{155.00}{6.00}{6.00}{rust}%
-\txt{425.00}{158.00}{r}{10.1}{blue}{0.196}%
-\txt{479.00}{158.00}{r}{10.1}{rust}{0.039}%
-\txt{0.00}{143.00}{l}{10.5}{ink}{Joint MLP}%
-\rect{162.84}{142.40}{131.17}{1.20}{soft}%
-\put(294.01,143.00){\color{blue}\circle*{6.6}}%
-\rect{159.84}{140.00}{6.00}{6.00}{rust}%
-\txt{425.00}{143.00}{r}{10.1}{blue}{0.267}%
-\txt{479.00}{143.00}{r}{10.1}{rust}{0.024}%
-\txt{0.00}{128.00}{l}{10.5}{ink}{Two-input KRR}%
-\rect{171.25}{127.40}{123.04}{1.20}{soft}%
-\put(294.29,128.00){\color{blue}\circle*{6.6}}%
-\rect{168.25}{125.00}{6.00}{6.00}{rust}%
-\txt{425.00}{128.00}{r}{10.1}{blue}{0.267}%
-\txt{479.00}{128.00}{r}{10.1}{rust}{0.039}%
-\txt{0.00}{113.00}{l}{10.5}{ink}{Three-input KRR}%
-\rect{170.04}{112.40}{154.67}{1.20}{soft}%
-\put(324.71,113.00){\color{blue}\circle*{6.6}}%
-\rect{167.04}{110.00}{6.00}{6.00}{rust}%
-\txt{425.00}{113.00}{r}{10.1}{blue}{0.324}%
-\txt{479.00}{113.00}{r}{10.1}{rust}{0.037}%
-\txt{0.00}{64.00}{l}{12}{ink}{\textbf{B}}%
-\txt{15.00}{64.00}{l}{10.9}{ink}{\textbf{Hits in the top 20 from tuned KRR}}%
-\txt{425.00}{64.00}{r}{9.9}{blue}{\textbf{Gene}}%
-\txt{479.00}{64.00}{r}{9.9}{rust}{\textbf{Family}}%
-\rect{150.00}{23.00}{0.50}{33.00}{line}%
-\txt{150.00}{12.00}{c}{10}{muted}{0}%
-\rect{222.00}{23.00}{0.50}{33.00}{line}%
-\txt{222.00}{12.00}{c}{10}{muted}{4}%
-\rect{294.00}{23.00}{0.50}{33.00}{line}%
-\txt{294.00}{12.00}{c}{10}{muted}{8}%
-\rect{366.00}{23.00}{0.50}{33.00}{line}%
-\txt{366.00}{12.00}{c}{10}{muted}{12}%
-\txt{0.00}{49.00}{l}{10.5}{ink}{Cluster 6 (25 hits)}%
-\rect{294.00}{48.25}{54.00}{1.50}{blue}%
-\put(330.00,49.00){\color{blue}\circle*{6.6}}%
-\put(294.00,49.00){\color{blue}\circle*{6.6}}%
-\put(348.00,49.00){\color{blue}\circle*{6.6}}%
-\rect{165.00}{46.00}{6.00}{6.00}{rust}%
-\txt{425.00}{49.00}{r}{10.1}{blue}{8--11}%
-\txt{479.00}{49.00}{r}{10.1}{rust}{1}%
-\txt{0.00}{31.00}{l}{10.5}{ink}{Cluster 7 (8 hits)}%
-\rect{240.00}{30.25}{18.00}{1.50}{blue}%
-\put(240.00,31.00){\color{blue}\circle*{6.6}}%
-\put(258.00,31.00){\color{blue}\circle*{6.6}}%
-\rect{147.00}{28.00}{6.00}{6.00}{rust}%
-\txt{425.00}{31.00}{r}{10.1}{blue}{5--6}%
-\txt{479.00}{31.00}{r}{10.1}{rust}{0}%
+\begingroup\setlength{\unitlength}{1bp}\begin{picture}(480,278)%
+\txt{0.00}{269.00}{l}{12}{ink}{\textbf{A}}%
+\txt{15.00}{269.00}{l}{10.9}{ink}{\textbf{Matched training sets (336--475 genes per fold)}}%
+\put(305.00,269.00){\color{blue}\circle*{6.5}}%
+\txt{313.00}{269.00}{l}{10}{muted}{Gene holdout}%
+\rect{392.90}{265.90}{6.20}{6.20}{rust}%
+\txt{404.00}{269.00}{l}{10}{muted}{Family holdout}%
+\txt{0.00}{255.00}{l}{10.2}{muted}{\textbf{Mean AP}}%
+\txt{425.00}{255.00}{r}{10}{blue}{\textbf{Gene}}%
+\txt{479.00}{255.00}{r}{10}{rust}{\textbf{Family}}%
+\txt{258.00}{255.00}{c}{10.1}{muted}{Random ranking = 0.034}%
+\rect{150.00}{137.00}{0.50}{112.00}{line}%
+\txt{150.00}{127.00}{c}{10}{muted}{0}%
+\rect{204.00}{137.00}{0.50}{112.00}{line}%
+\txt{204.00}{127.00}{c}{10}{muted}{0.1}%
+\rect{258.00}{137.00}{0.50}{112.00}{line}%
+\txt{258.00}{127.00}{c}{10}{muted}{0.2}%
+\rect{312.00}{137.00}{0.50}{112.00}{line}%
+\txt{312.00}{127.00}{c}{10}{muted}{0.3}%
+\rect{366.00}{137.00}{0.50}{112.00}{line}%
+\txt{366.00}{127.00}{c}{10}{muted}{0.4}%
+\rect{168.51}{246.50}{0.95}{2.50}{muted}%
+\rect{168.51}{241.50}{0.95}{2.50}{muted}%
+\rect{168.51}{236.50}{0.95}{2.50}{muted}%
+\rect{168.51}{231.50}{0.95}{2.50}{muted}%
+\rect{168.51}{226.50}{0.95}{2.50}{muted}%
+\rect{168.51}{221.50}{0.95}{2.50}{muted}%
+\rect{168.51}{216.50}{0.95}{2.50}{muted}%
+\rect{168.51}{211.50}{0.95}{2.50}{muted}%
+\rect{168.51}{206.50}{0.95}{2.50}{muted}%
+\rect{168.51}{201.50}{0.95}{2.50}{muted}%
+\rect{168.51}{196.50}{0.95}{2.50}{muted}%
+\rect{168.51}{191.50}{0.95}{2.50}{muted}%
+\rect{168.51}{186.50}{0.95}{2.50}{muted}%
+\rect{168.51}{181.50}{0.95}{2.50}{muted}%
+\rect{168.51}{176.50}{0.95}{2.50}{muted}%
+\rect{168.51}{171.50}{0.95}{2.50}{muted}%
+\rect{168.51}{166.50}{0.95}{2.50}{muted}%
+\rect{168.51}{161.50}{0.95}{2.50}{muted}%
+\rect{168.51}{156.50}{0.95}{2.50}{muted}%
+\rect{168.51}{151.50}{0.95}{2.50}{muted}%
+\rect{168.51}{146.50}{0.95}{2.50}{muted}%
+\rect{168.51}{141.50}{0.95}{2.50}{muted}%
+\rect{168.51}{136.50}{0.95}{2.50}{muted}%
+\txt{0.00}{242.00}{l}{10.5}{ink}{Family ridge}%
+\rect{160.41}{241.45}{25.07}{1.05}{soft}%
+\put(185.48,242.00){\color{blue}\circle*{6.2}}%
+\rect{157.56}{239.15}{5.70}{5.70}{rust}%
+\txt{425.00}{242.00}{r}{10.2}{blue}{0.066}%
+\txt{479.00}{242.00}{r}{10.2}{rust}{0.019}%
+\txt{0.00}{228.00}{l}{10.5}{ink}{Symbol prefix}%
+\rect{161.06}{227.45}{150.35}{1.05}{soft}%
+\put(311.41,228.00){\color{blue}\circle*{6.2}}%
+\rect{158.21}{225.15}{5.70}{5.70}{rust}%
+\txt{425.00}{228.00}{r}{10.2}{blue}{0.299}%
+\txt{479.00}{228.00}{r}{10.2}{rust}{0.020}%
+\txt{0.00}{214.00}{l}{10.5}{ink}{Joint linear softmax}%
+\rect{162.04}{213.45}{110.16}{1.05}{soft}%
+\put(272.21,214.00){\color{blue}\circle*{6.2}}%
+\rect{159.19}{211.15}{5.70}{5.70}{rust}%
+\txt{425.00}{214.00}{r}{10.2}{blue}{0.226}%
+\txt{479.00}{214.00}{r}{10.2}{rust}{0.022}%
+\txt{0.00}{200.00}{l}{10.5}{ink}{ESM-2 MLP}%
+\rect{160.01}{199.45}{67.53}{1.05}{soft}%
+\put(227.53,200.00){\color{blue}\circle*{6.2}}%
+\rect{157.16}{197.15}{5.70}{5.70}{rust}%
+\txt{425.00}{200.00}{r}{10.2}{blue}{0.144}%
+\txt{479.00}{200.00}{r}{10.2}{rust}{0.019}%
+\txt{0.00}{186.00}{l}{10.5}{ink}{GenePT MLP}%
+\rect{170.88}{185.45}{84.81}{1.05}{soft}%
+\put(255.69,186.00){\color{blue}\circle*{6.2}}%
+\rect{168.03}{183.15}{5.70}{5.70}{rust}%
+\txt{425.00}{186.00}{r}{10.2}{blue}{0.196}%
+\txt{479.00}{186.00}{r}{10.2}{rust}{0.039}%
+\txt{0.00}{172.00}{l}{10.5}{ink}{Joint MLP}%
+\rect{162.84}{171.45}{131.17}{1.05}{soft}%
+\put(294.01,172.00){\color{blue}\circle*{6.2}}%
+\rect{159.99}{169.15}{5.70}{5.70}{rust}%
+\txt{425.00}{172.00}{r}{10.2}{blue}{0.267}%
+\txt{479.00}{172.00}{r}{10.2}{rust}{0.024}%
+\txt{0.00}{158.00}{l}{10.5}{ink}{Fixed two-input KRR}%
+\rect{171.25}{157.45}{123.04}{1.05}{soft}%
+\put(294.29,158.00){\color{blue}\circle*{6.2}}%
+\rect{168.40}{155.15}{5.70}{5.70}{rust}%
+\txt{425.00}{158.00}{r}{10.2}{blue}{0.267}%
+\txt{479.00}{158.00}{r}{10.2}{rust}{0.039}%
+\txt{0.00}{144.00}{l}{10.5}{ink}{Fixed three-input KRR}%
+\rect{170.04}{143.45}{154.67}{1.05}{soft}%
+\put(324.71,144.00){\color{blue}\circle*{6.2}}%
+\rect{167.19}{141.15}{5.70}{5.70}{rust}%
+\txt{425.00}{144.00}{r}{10.2}{blue}{0.324}%
+\txt{479.00}{144.00}{r}{10.2}{rust}{0.037}%
+\txt{0.00}{109.00}{l}{12}{ink}{\textbf{B}}%
+\txt{15.00}{109.00}{l}{10.9}{ink}{\textbf{All training genes in each split (449--542 per fold)}}%
+\txt{0.00}{95.00}{l}{10.2}{muted}{\textbf{Mean AP}}%
+\txt{425.00}{95.00}{r}{10}{blue}{\textbf{Gene}}%
+\txt{479.00}{95.00}{r}{10}{rust}{\textbf{Family}}%
+\rect{150.00}{60.00}{0.50}{28.00}{line}%
+\txt{150.00}{50.00}{c}{10}{muted}{0}%
+\rect{204.00}{60.00}{0.50}{28.00}{line}%
+\txt{204.00}{50.00}{c}{10}{muted}{0.1}%
+\rect{258.00}{60.00}{0.50}{28.00}{line}%
+\txt{258.00}{50.00}{c}{10}{muted}{0.2}%
+\rect{312.00}{60.00}{0.50}{28.00}{line}%
+\txt{312.00}{50.00}{c}{10}{muted}{0.3}%
+\rect{366.00}{60.00}{0.50}{28.00}{line}%
+\txt{366.00}{50.00}{c}{10}{muted}{0.4}%
+\rect{168.51}{85.50}{0.95}{2.50}{muted}%
+\rect{168.51}{80.50}{0.95}{2.50}{muted}%
+\rect{168.51}{75.50}{0.95}{2.50}{muted}%
+\rect{168.51}{70.50}{0.95}{2.50}{muted}%
+\rect{168.51}{65.50}{0.95}{2.50}{muted}%
+\rect{168.51}{60.50}{0.95}{2.50}{muted}%
+\txt{0.00}{81.00}{l}{10.5}{ink}{Symbol prefix}%
+\rect{160.24}{80.45}{192.03}{1.05}{soft}%
+\put(352.27,81.00){\color{blue}\circle*{6.2}}%
+\rect{157.39}{78.15}{5.70}{5.70}{rust}%
+\txt{425.00}{81.00}{r}{10.2}{blue}{0.375}%
+\txt{479.00}{81.00}{r}{10.2}{rust}{0.019}%
+\txt{0.00}{67.00}{l}{10.5}{ink}{\textbf{Tuned three-input KRR}}%
+\rect{170.59}{66.45}{189.78}{1.05}{soft}%
+\put(360.37,67.00){\color{blue}\circle*{6.2}}%
+\rect{167.74}{64.15}{5.70}{5.70}{rust}%
+\txt{425.00}{67.00}{r}{10.2}{blue}{\textbf{0.390}}%
+\txt{479.00}{67.00}{r}{10.2}{rust}{\textbf{0.038}}%
+\rect{0.00}{41.40}{480.00}{0.60}{line}%
+\txt{0.00}{32.00}{l}{10.5}{ink}{\textbf{Tuned KRR hits in the top 20}}%
+\txt{274.00}{32.00}{c}{10.4}{ink}{\textbf{Cluster 6 (25 hits)}}%
+\txt{274.00}{19.00}{c}{10.5}{blue}{\textbf{8--11}}%
+\txt{274.00}{6.00}{c}{10.5}{rust}{\textbf{1}}%
+\txt{409.00}{32.00}{c}{10.4}{ink}{\textbf{Cluster 7 (8 hits)}}%
+\txt{409.00}{19.00}{c}{10.5}{blue}{\textbf{5--6}}%
+\txt{409.00}{6.00}{c}{10.5}{rust}{\textbf{0}}%
+\put(4.00,19.00){\color{blue}\circle*{6}}%
+\txt{15.00}{19.00}{l}{10.4}{blue}{Gene holdout}%
+\rect{1.00}{3.00}{6.00}{6.00}{rust}%
+\txt{15.00}{6.00}{l}{10.4}{rust}{Family holdout}%
 \end{picture}\endgroup}
 
 \expandafter\newcommand\csname figure@relatives\endcsname{%
 \begingroup\setlength{\unitlength}{1bp}\begin{picture}(480,135)%
 \put(149.00,125.00){\color{ink}\circle*{7.2}}%
-\txt{158.00}{125.00}{l}{10.1}{ink}{Relatives in training}%
+\txt{158.00}{125.00}{l}{10.1}{ink}{Related TFs in training}%
 \rect{285.40}{121.40}{7.20}{7.20}{muted}%
 \rect{286.80}{122.80}{4.40}{4.40}{white}%
 \txt{298.00}{125.00}{l}{10.1}{ink}{Matched replacements}%
@@ -445,44 +498,50 @@
 \end{picture}\endgroup}
 
 \expandafter\newcommand\csname figure@transfer\endcsname{%
-\begingroup\setlength{\unitlength}{1bp}\begin{picture}(480,126)%
-\txt{0.00}{116.00}{l}{11.1}{ink}{\textbf{Cluster 6 enrichment}}%
-\put(295.00,116.00){\color{blue}\circle*{6.5}}%
-\txt{303.00}{116.00}{l}{10}{muted}{Gene holdout}%
-\rect{382.90}{112.90}{6.20}{6.20}{rust}%
-\txt{394.00}{116.00}{l}{10}{muted}{Family holdout}%
-\rect{150.00}{36.00}{0.50}{63.00}{line}%
+\begingroup\setlength{\unitlength}{1bp}\begin{picture}(480,141)%
+\txt{0.00}{131.00}{l}{11.1}{ink}{\textbf{Cluster 6 enrichment in batch~1}}%
+\put(295.00,131.00){\color{blue}\circle*{6.5}}%
+\txt{303.00}{131.00}{l}{10}{muted}{Gene holdout}%
+\rect{382.90}{127.90}{6.20}{6.20}{rust}%
+\txt{394.00}{131.00}{l}{10}{muted}{Family holdout}%
+\rect{150.00}{36.00}{0.50}{78.00}{line}%
 \txt{150.00}{26.00}{c}{10}{muted}{0}%
-\rect{204.00}{36.00}{0.50}{63.00}{line}%
+\rect{204.00}{36.00}{0.50}{78.00}{line}%
 \txt{204.00}{26.00}{c}{10}{muted}{0.2}%
-\rect{258.00}{36.00}{0.50}{63.00}{line}%
+\rect{258.00}{36.00}{0.50}{78.00}{line}%
 \txt{258.00}{26.00}{c}{10}{muted}{0.4}%
-\rect{312.00}{36.00}{0.50}{63.00}{line}%
+\rect{312.00}{36.00}{0.50}{78.00}{line}%
 \txt{312.00}{26.00}{c}{10}{muted}{0.6}%
-\rect{366.00}{36.00}{0.50}{63.00}{line}%
+\rect{366.00}{36.00}{0.50}{78.00}{line}%
 \txt{366.00}{26.00}{c}{10}{muted}{0.8}%
 \txt{258.00}{12.00}{c}{10.2}{muted}{Average precision}%
-\txt{425.00}{103.00}{r}{9.9}{blue}{\textbf{Gene}}%
-\txt{479.00}{103.00}{r}{9.9}{rust}{\textbf{Family}}%
-\txt{0.00}{88.00}{l}{10.5}{ink}{Primary family ridge}%
-\rect{172.64}{87.40}{82.04}{1.20}{soft}%
-\put(254.69,88.00){\color{blue}\circle*{6.6}}%
-\rect{169.64}{85.00}{6.00}{6.00}{rust}%
-\txt{425.00}{88.00}{r}{10.1}{blue}{0.388}%
-\txt{479.00}{88.00}{r}{10.1}{rust}{0.084}%
-\txt{0.00}{73.00}{l}{10.5}{ink}{Primary KRR}%
-\rect{195.89}{72.40}{137.83}{1.20}{soft}%
-\put(333.71,73.00){\color{blue}\circle*{6.6}}%
-\rect{192.89}{70.00}{6.00}{6.00}{rust}%
-\txt{425.00}{73.00}{r}{10.1}{blue}{0.680}%
-\txt{479.00}{73.00}{r}{10.1}{rust}{0.170}%
-\txt{0.00}{58.00}{l}{10.5}{ink}{Primary MKL}%
+\txt{425.00}{118.00}{r}{9.9}{blue}{\textbf{Gene}}%
+\txt{479.00}{118.00}{r}{9.9}{rust}{\textbf{Family}}%
+\txt{0.00}{103.00}{l}{10.5}{ink}{Batch~0 family ridge}%
+\rect{172.64}{102.40}{82.04}{1.20}{soft}%
+\put(254.69,103.00){\color{blue}\circle*{6.6}}%
+\rect{169.64}{100.00}{6.00}{6.00}{rust}%
+\txt{425.00}{103.00}{r}{10.1}{blue}{0.388}%
+\txt{479.00}{103.00}{r}{10.1}{rust}{0.084}%
+\txt{0.00}{88.00}{l}{10.5}{ink}{Batch~0 KRR (3 inputs)}%
+\rect{195.89}{87.40}{137.83}{1.20}{soft}%
+\put(333.71,88.00){\color{blue}\circle*{6.6}}%
+\rect{192.89}{85.00}{6.00}{6.00}{rust}%
+\txt{425.00}{88.00}{r}{10.1}{blue}{0.680}%
+\txt{479.00}{88.00}{r}{10.1}{rust}{0.170}%
+\txt{0.00}{73.00}{l}{10.5}{ink}{Batch~0 KRR (ESM-C 6B)}%
+\rect{246.19}{72.40}{100.51}{1.20}{soft}%
+\put(346.71,73.00){\color{blue}\circle*{6.6}}%
+\rect{243.19}{70.00}{6.00}{6.00}{rust}%
+\txt{425.00}{73.00}{r}{10.1}{blue}{0.729}%
+\txt{479.00}{73.00}{r}{10.1}{rust}{0.356}%
+\txt{0.00}{58.00}{l}{10.5}{ink}{Batch~0 MKL}%
 \rect{225.19}{57.40}{134.22}{1.20}{soft}%
 \put(359.42,58.00){\color{blue}\circle*{6.6}}%
 \rect{222.19}{55.00}{6.00}{6.00}{rust}%
 \txt{425.00}{58.00}{r}{10.1}{blue}{0.776}%
 \txt{479.00}{58.00}{r}{10.1}{rust}{0.278}%
-\txt{0.00}{43.00}{l}{10.5}{ink}{Rescue-trained KRR}%
+\txt{0.00}{43.00}{l}{10.5}{ink}{Batch~1 KRR (3 inputs)}%
 \rect{229.91}{42.40}{117.12}{1.20}{soft}%
 \put(347.03,43.00){\color{blue}\circle*{6.6}}%
 \rect{226.91}{40.00}{6.00}{6.00}{rust}%
@@ -493,9 +552,9 @@
 \expandafter\newcommand\csname figure@fine\endcsname{%
 \begingroup\setlength{\unitlength}{1bp}\begin{picture}(480,151)%
 \txt{84.00}{141.00}{l}{12}{ink}{\textbf{A}}%
-\txt{99.00}{141.00}{l}{10.9}{ink}{\textbf{Primary batch}}%
+\txt{99.00}{141.00}{l}{10.9}{ink}{\textbf{Batch~0}}%
 \txt{307.00}{141.00}{l}{12}{ink}{\textbf{B}}%
-\txt{322.00}{141.00}{l}{10.9}{ink}{\textbf{Rescue batch}}%
+\txt{322.00}{141.00}{l}{10.9}{ink}{\textbf{Batch~1}}%
 \txt{0.00}{120.00}{l}{10.7}{muted}{\textbf{TF}}%
 \txt{77.00}{120.00}{r}{10.5}{muted}{$n$}%
 \rect{84.00}{29.00}{0.50}{88.00}{line}%
@@ -515,7 +574,7 @@
 \txt{77.00}{104.00}{r}{10.5}{muted}{25}%
 \rect{84.00}{97.00}{136.00}{14.00}{ink}%
 \txt{152.00}{104.00}{c}{10.3}{white}{80\%}%
-\rect{220.00}{97.00}{34.00}{14.00}{pale}%
+\rect{220.00}{97.00}{34.00}{14.00}{soft}%
 \rect{220.00}{97.00}{0.55}{14.00}{white}%
 \txt{237.00}{104.00}{c}{10.3}{ink}{20\%}%
 \txt{300.00}{104.00}{r}{10.5}{muted}{194}%
@@ -525,15 +584,20 @@
 \rect{384.99}{97.00}{0.55}{14.00}{white}%
 \rect{389.37}{97.00}{8.76}{14.00}{ochre}%
 \rect{389.37}{97.00}{0.55}{14.00}{white}%
-\rect{398.13}{97.00}{78.87}{14.00}{pale}%
+\rect{398.13}{97.00}{31.55}{14.00}{soft}%
 \rect{398.13}{97.00}{0.55}{14.00}{white}%
-\txt{437.57}{104.00}{c}{10.3}{ink}{46\%}%
+\txt{413.91}{104.00}{c}{10.3}{ink}{19\%}%
+\rect{429.68}{97.00}{47.32}{14.00}{pale}%
+\rect{429.68}{97.00}{0.55}{14.00}{white}%
+\txt{453.34}{104.00}{c}{10.3}{ink}{28\%}%
 \txt{0.00}{82.00}{l}{10.8}{ink}{\emph{MSGN1}}%
 \txt{77.00}{82.00}{r}{10.5}{muted}{40}%
 \rect{84.00}{75.00}{148.75}{14.00}{teal}%
 \txt{158.38}{82.00}{c}{10.3}{white}{88\%}%
-\rect{232.75}{75.00}{21.25}{14.00}{pale}%
+\rect{232.75}{75.00}{4.25}{14.00}{soft}%
 \rect{232.75}{75.00}{0.55}{14.00}{white}%
+\rect{237.00}{75.00}{17.00}{14.00}{pale}%
+\rect{237.00}{75.00}{0.55}{14.00}{white}%
 \txt{300.00}{82.00}{r}{10.5}{muted}{201}%
 \rect{307.00}{75.00}{1.69}{14.00}{ink}%
 \rect{308.69}{75.00}{93.88}{14.00}{teal}%
@@ -541,15 +605,19 @@
 \txt{355.63}{82.00}{c}{10.3}{white}{55\%}%
 \rect{402.57}{75.00}{8.46}{14.00}{ochre}%
 \rect{402.57}{75.00}{0.55}{14.00}{white}%
-\rect{411.03}{75.00}{65.97}{14.00}{pale}%
+\rect{411.03}{75.00}{11.00}{14.00}{soft}%
 \rect{411.03}{75.00}{0.55}{14.00}{white}%
-\txt{444.01}{82.00}{c}{10.3}{ink}{39\%}%
+\rect{422.02}{75.00}{54.98}{14.00}{pale}%
+\rect{422.02}{75.00}{0.55}{14.00}{white}%
+\txt{449.51}{82.00}{c}{10.3}{ink}{32\%}%
 \txt{0.00}{60.00}{l}{10.8}{ink}{\emph{CDX1}}%
 \txt{77.00}{60.00}{r}{10.5}{muted}{47}%
 \rect{84.00}{53.00}{151.91}{14.00}{ochre}%
 \txt{159.96}{60.00}{c}{10.3}{ink}{89\%}%
-\rect{235.91}{53.00}{18.09}{14.00}{pale}%
+\rect{235.91}{53.00}{3.62}{14.00}{soft}%
 \rect{235.91}{53.00}{0.55}{14.00}{white}%
+\rect{239.53}{53.00}{14.47}{14.00}{pale}%
+\rect{239.53}{53.00}{0.55}{14.00}{white}%
 \txt{300.00}{60.00}{r}{10.5}{muted}{152}%
 \rect{307.00}{53.00}{3.36}{14.00}{ink}%
 \rect{310.36}{53.00}{2.24}{14.00}{teal}%
@@ -557,16 +625,20 @@
 \rect{312.59}{53.00}{107.37}{14.00}{ochre}%
 \rect{312.59}{53.00}{0.55}{14.00}{white}%
 \txt{366.28}{60.00}{c}{10.3}{ink}{63\%}%
-\rect{419.96}{53.00}{57.04}{14.00}{pale}%
+\rect{419.96}{53.00}{8.95}{14.00}{soft}%
 \rect{419.96}{53.00}{0.55}{14.00}{white}%
-\txt{448.48}{60.00}{c}{10.3}{ink}{34\%}%
+\rect{428.91}{53.00}{48.09}{14.00}{pale}%
+\rect{428.91}{53.00}{0.55}{14.00}{white}%
+\txt{452.95}{60.00}{c}{10.3}{ink}{28\%}%
 \txt{0.00}{38.00}{l}{10.8}{ink}{\emph{CDX2}}%
 \txt{77.00}{38.00}{r}{10.5}{muted}{23}%
 \rect{84.00}{31.00}{133.04}{14.00}{ochre}%
 \txt{150.52}{38.00}{c}{10.3}{ink}{78\%}%
-\rect{217.04}{31.00}{36.96}{14.00}{pale}%
+\rect{217.04}{31.00}{7.39}{14.00}{soft}%
 \rect{217.04}{31.00}{0.55}{14.00}{white}%
-\txt{235.52}{38.00}{c}{10.3}{ink}{22\%}%
+\rect{224.43}{31.00}{29.57}{14.00}{pale}%
+\rect{224.43}{31.00}{0.55}{14.00}{white}%
+\txt{239.22}{38.00}{c}{10.3}{ink}{17\%}%
 \txt{300.00}{38.00}{r}{10.5}{muted}{153}%
 \rect{307.00}{31.00}{2.22}{14.00}{ink}%
 \rect{309.22}{31.00}{1.11}{14.00}{teal}%
@@ -574,133 +646,193 @@
 \rect{310.33}{31.00}{92.22}{14.00}{ochre}%
 \rect{310.33}{31.00}{0.55}{14.00}{white}%
 \txt{356.44}{38.00}{c}{10.3}{ink}{54\%}%
-\rect{402.56}{31.00}{74.44}{14.00}{pale}%
+\rect{402.56}{31.00}{17.78}{14.00}{soft}%
 \rect{402.56}{31.00}{0.55}{14.00}{white}%
-\txt{439.78}{38.00}{c}{10.3}{ink}{44\%}%
-\txt{0.00}{12.00}{l}{10.6}{muted}{Fine group}%
+\rect{420.33}{31.00}{56.67}{14.00}{pale}%
+\rect{420.33}{31.00}{0.55}{14.00}{white}%
+\txt{448.67}{38.00}{c}{10.3}{ink}{33\%}%
+\txt{0.00}{12.00}{l}{10.6}{muted}{Subcluster}%
 \rect{84.00}{8.50}{9.00}{8.00}{ink}%
 \txt{97.00}{12.00}{l}{10.1}{ink}{15}%
-\rect{149.00}{8.50}{9.00}{8.00}{teal}%
-\txt{162.00}{12.00}{l}{10.1}{ink}{7-1}%
-\rect{217.00}{8.50}{9.00}{8.00}{ochre}%
-\txt{230.00}{12.00}{l}{10.1}{ink}{10}%
-\rect{286.00}{8.50}{9.00}{8.00}{pale}%
-\txt{299.00}{12.00}{l}{10.1}{ink}{Other groups}%
+\rect{148.00}{8.50}{9.00}{8.00}{teal}%
+\txt{161.00}{12.00}{l}{10.1}{ink}{7-1}%
+\rect{215.00}{8.50}{9.00}{8.00}{ochre}%
+\txt{228.00}{12.00}{l}{10.1}{ink}{10}%
+\rect{280.00}{8.50}{9.00}{8.00}{soft}%
+\txt{293.00}{12.00}{l}{10.1}{ink}{1}%
+\rect{354.00}{8.50}{9.00}{8.00}{pale}%
+\txt{367.00}{12.00}{l}{10.1}{ink}{Other 21 subclusters}%
 \end{picture}\endgroup}
 
 % Manuscript text
 
 \begin{document}
 
+\begin{reportbody}
 {\raggedright\fontsize{21.2}{23.6}\selectfont\bfseries\color{ink}
 Predicting stem cell responses to transcription factor\\
 overexpression from protein and text embeddings\par}
 {\large Calvin Chou and Noah Jaffe}\hfill{\sffamily COMS 4762 \quad Columbia University}
 
+\begingroup\linespread{.88}\selectfont
 \section*{Abstract}
-Seven days after transcription factor (TF) overexpression, only 4.29\% of cells in our sample from the human TF Atlas occupied one of three states associated with differentiation. We used protein and gene description embeddings to predict the fractions of cells in nine states. On 161 test genes, a neural network's mean absolute error was 1.83 percentage points, compared with 1.82 for the training mean. We ranked 654 other genes from 43 DNA-binding domain families by the predicted fraction in each rare state. A gene counted as a hit if at least 10\% of its cells occupied that state in the primary screen. With individual genes held out, kernel ridge regression reached a mean average precision of 0.390 across the two states with hits. Using only the first three characters of each gene symbol gave 0.375. Holding out whole families reduced the kernel model's score to 0.038, near the 0.034 expected by chance. For the state with the most hits, a single profile shared by all genes predicted the mix of finer states about as well as the embeddings.
+We investigated whether protein sequences and gene descriptions could help identify transcription factors (TFs) that direct human embryonic stem cells toward specific cell states. In the human TF Atlas, only 4.29\% of cells belonged to clusters associated with differentiation seven days after TF overexpression. A model could therefore achieve low average error even if it predicted little differentiation for every TF. Across 161 test genes, a neural network and the training mean predicted cell fractions with nearly identical mean absolute errors. We then used kernel ridge regression (KRR) to determine whether similarities between TFs could help identify those most likely to promote differentiation. We ranked a separate set of 654 genes. A gene counted as a hit if at least 10\% of its cells in the first batch fell in the target cluster. When we held out individual genes, KRR ranked hits about as well as a simple rule based on the first three characters of each gene symbol. When we held out entire TF families, KRR ranked hits little better than chance. We next asked whether the embeddings could predict how cells within a broad state were distributed across subclusters. TFs that produced similar fractions of cells in the same broad state could still produce different mixtures of subclusters, but the embeddings did little to predict these differences.
 
 \section{Introduction}
-In the primary TF Atlas screen, about a third of the stem cells overexpressing \tf{FERD3L} fell in cluster 6. Almost the same fraction did so for \tf{MSGN1} (Figure~\ref{fig:overview}) \citep{joung}. These TFs belong to the same DNA-binding domain (DBD) family \citep{lambert}. In separate assays, however, Joung et al.\ linked \tf{FERD3L} to peripheral neuron-like cells and found markers consistent with paraxial mesoderm for \tf{MSGN1} \citep{joung}.
+Differentiation screens aim to identify TFs that direct stem cells toward a desired cell type. In the TF Atlas, Joung et al.\ grouped human embryonic stem cells into nine expression clusters seven days after TF overexpression \citep{joung}. Joung et al.\ associated clusters~6--8 with differentiation based on the expression of differentiation and pluripotency markers \citep{joung}. In our analysis, cluster~6 showed the highest expression of \tf{FBN2} and the smooth muscle marker \tf{TAGLN}. Epithelial markers were most highly expressed in cluster~7 and neural markers in cluster~8 (Figure~\ref{fig:markers}). In batch~0, about a third of cells overexpressing \tf{FERD3L} and a similar fraction of those overexpressing \tf{MSGN1} fell in cluster~6 (Figure~\ref{fig:overview}B). Both TFs belong to the same DNA-binding domain (DBD) family \citep{lambert}. Yet separate assays linked \tf{FERD3L} to peripheral neuron-like cells and \tf{MSGN1} to markers consistent with paraxial mesoderm \citep{joung}.
 
-Joung et al.\ studied differentiation by ordering cells along pseudotime for each isoform \citep{joung}. Others used the atlas to predict gene expression \citep{li}, model cell distributions \citep{perturbode} or rank TFs for specific transitions \citep{comb}. We trained neural networks and kernel models to predict cell fractions from a TF's protein sequence and gene description. We held out all isoforms of each test gene together.
+Previous studies have used the TF Atlas to predict gene expression \citep{li}, model distributions of single-cell expression profiles \citep{perturbode} and identify TFs that promote specific cell state transitions \citep{comb}. We investigated whether protein sequence and gene description embeddings could predict which cell states would result from overexpressing a previously untested TF. For TFs such as \tf{FERD3L} and \tf{MSGN1}, we also modeled subcluster fractions within cluster~6.
 
-\reportfig{overview}{(A) The model maps two embeddings to nine cell fractions. (B) Cluster 6 contained 25 of 73 primary cells for \tf{FERD3L} and 40 of 115 for \tf{MSGN1}. Shading marks clusters 6--8. (C) Holding out one gene can leave other members of its family in training. A and B denote families.}{overview}
+\reportfig{overview}{(A) The network predicts nine cell fractions from protein and text embeddings. (B) Cluster~6 contained 25 of 73 cells from batch~0 for \tf{FERD3L} and 40 of 115 for \tf{MSGN1}. Clusters~6--8 are shaded. (C) Letters denote TF families. Both splits hold out two genes in this example. Only the gene split leaves A1's relative A2 in training.}{overview}
 
-Simple baselines often predict expression well \citep{ahlmann,kernfeld}, and model comparisons depend on the metric \citep{miller}. A model can miss the strongest responses and still have low average error, so we evaluated both prediction error and the ranking of TFs by predicted fraction. Related TFs often induce similar expression programs \citep{joung}. Following work on unseen families \citep{cole,huang} and distance to training responses \citep{zhang}, we held out individual genes or whole families in the same cohort. For cluster 6, we also predicted the fraction of cells in each finer state.
+We compared neural networks and kernel ridge regression (KRR) with simple baselines \citep{ahlmann,kernfeld} at both levels of resolution. Because most cells fell into clusters~0--5, a model could achieve low average error simply by predicting that most cells would occupy these clusters regardless of the TF \citep{miller}. We therefore also evaluated how well the models prioritized TFs for each differentiation-associated state. TFs in the same DBD family often affect gene expression in similar ways \citep{joung}. Randomly splitting genes can therefore make prediction easier when related TFs appear in both the training and test sets. To assess how well the models generalized to unfamiliar families, we compared performance when we held out individual genes and when we held out entire families \citep{cole,huang,zhang}.
+\par\endgroup
+
 \clearpage
 \section{Methods}
-\subsection{Measuring the response to each TF}
-Joung et al.\ grouped H1 human embryonic stem cells into nine clusters by single-cell RNA expression seven days after TF overexpression \citep{joung}. We used their filtered sample from \href{https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE217460}{GSE217460}, the TF Atlas RNA sequencing subseries of GSE216481. It includes 671,453 cells from 3,264 constructs and two fluorescent controls. For each gene $g$, we pooled cells across isoforms. Of its $N_g$ retained cells, $n_{gc}$ fell in cluster $c$. The fraction $p_{gc}=n_{gc}/N_g$ gives more weight to isoforms with more retained cells.
 
-We first combined the \emph{primary} (batch 0) and \emph{rescue} (batch 1) screens. Cluster 6 was more common in rescue, and the share of cells from rescue varied with protein length. A model could thus predict part of the pooled response from length alone. We repeated the analysis using only primary cells. All 2,000 retained control cells came from rescue, so only that screen allowed comparisons with controls.
+\subsection{TF Atlas data and cell state quantification}
 
-\reportfig{markers}{Marker expression in 506,944 primary cells from 821 development genes. Clusters 6, 7 and 8 accounted for 1.59\%, 1.89\% and 0.31\% of cells (19,196 cells in all, 3.79\%). Values are counts per million pooled transcripts. Color indicates expression relative to each marker's maximum. We combined clusters 0--5.}{markers}
+We analyzed single-cell RNA sequencing data from the human TF Atlas \citep{joung}, available through the Gene Expression Omnibus under accession \href{https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE217460}{GSE217460}. The filtered dataset contained 671,453 cells derived from H1 human embryonic stem cells across 3,264 TF constructs and two fluorescent controls. We retained the nine expression clusters identified by Joung et al.\ from transcriptional profiles measured seven days after TF overexpression.
 
-Cells in clusters 0--5 largely resembled undifferentiated stem cells \citep{joung}. In Figure~\ref{fig:markers}, \tf{FBN2} and \tf{TAGLN} peaked in cluster 6, the epithelial keratins \tf{KRT8} and \tf{KRT18} in cluster 7 and the neural-associated genes \tf{ZIC1} and \tf{SLC1A3} in cluster 8. Joung et al.\ divided clusters 6--8 into 25 finer groups and compared them with fetal reference profiles to propose cell identities.
-
-\subsection{Training and evaluation sets}
-We kept each gene's cells and isoforms in one fold. Since we had seen the test results, we excluded all $161+59+415=635$ test genes from new fits (Table~\ref{tab:cohorts}). Of 910 training and validation genes with both embeddings, 89 had fewer than 50 primary cells. Among the remaining 821, 149 lacked a DBD family assignment and 18 had several (20.3\% combined). We used the 654 genes with one family each to compare gene and family splits.
-
-\begin{tbl}{Of 161 test genes, 19 fell below 50 primary cells, leaving 142. The 31 rescue test genes also came from the 161. Each subset had three hits. The 59 low-coverage and 415 external genes were outside the original 1,071. Rescue panels shared controls and a correction across 258 genes before matching 253 to embeddings (Appendix~\ref{app:transfer}).}{cohorts}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrr@{}}\toprule
-Outcome & Eligibility & Development & Earlier test\\\midrule
-Pooled fractions & $\geq 50$ cells total & 749 train + 161 validation & 161\\
-Primary fractions & $\geq 50$ primary cells & 821 & 142\\
-Matched gene and family splits & One DBD family per primary gene & 654 & ---\\
-Rescue enrichment & $\geq 20$ rescue, $\geq 50$ total & 163 & 31\\
-Rescue at low coverage & $\geq 20$ rescue, 20--49 total & --- & 59\\
-Pluripotency marker loss & Separate assay \citep{ng} & 544 of 821 primary & 415 separate\\
-\bottomrule\end{tabular*}
-\end{tbl}
-\clearpage
-\subsection{Predicting cell state fractions}
-We used fixed embeddings of protein sequences from Evolutionary Scale Modeling 2 (ESM-2) \citep{esm2,uce,uce_data} and of gene descriptions from GenePT \citep{genept,genept_data,genepert}. The protein averages included different sets of products for each encoder (Appendix~\ref{app:sources}). GenePT's 2024 release could reflect findings from the 2023 atlas, so these predictions are retrospective. On training genes, we fit and whitened 64 principal components per embedding. Joint models used all 128 components.
-
-We fit a linear model and a multilayer perceptron (MLP) with 32 hidden units and 25\% dropout. A softmax gives nine predicted fractions $\hat p_{gc}$ that sum to one. We minimized mean cross-entropy, weighting the $G$ training genes equally regardless of cell count.
+We quantified the response to each TF by the distribution of cells across these nine clusters. For each gene $g$, we pooled cells across its assayed isoforms and defined the fraction of cells in cluster $c$ as
 \[
-\mathcal{L}=-\frac{1}{G}\sum_{g=1}^G\sum_{c=0}^8 p_{gc}\log\hat p_{gc}.
+p_{gc} = \frac{n_{gc}}{N_g}, \qquad N_g = \sum_{j=0}^{8} n_{gj},
 \]
-We stopped training based on validation cross-entropy. We chose weight decay by validation rank correlation in the original analysis and by cross-entropy in the matched comparisons (Appendices~\ref{app:original} and~\ref{app:matched}). Our baselines were the mean fractions across training genes and a linear softmax model using DBD family indicators \citep{lambert}.
+where $n_{gc}$ denotes the number of retained cells associated with gene $g$ in cluster $c$ and $N_g$ is the total number of retained cells for that gene.
+
+We initially pooled cells from both batches of the TF Atlas. However, cluster~6 was more common in batch~1, which also contributed a larger share of cells for TFs with longer protein sequences. Models could therefore use protein length to predict differences between batches. To assess whether this affected our results, we repeated the analysis using batch~0 alone. We used batch~1 to evaluate enrichment because it contained all 2,000 retained control cells.
+
+\renewcommand{\reportwidth}{.76}
+\reportfig{markers}{Clusters~6--8 accounted for 3.79\% of 506,944 batch~0 cells from 821 development genes. Numbers show marker counts per million pooled transcripts. We combined clusters~0--5. Color indicates expression relative to each marker's maximum. Clusters~6, 7 and 8 accounted for 1.59\%, 1.89\% and 0.31\% of cells, respectively.}{markers}
+
+\renewcommand{\reportwidth}{.88}
+\subsection{Training and evaluation sets}
+
+We retained 1,071 genes with at least 50 cells across both batches and available protein sequence and gene description embeddings. We randomly divided these genes into training (\(n=749\)), validation (\(n=161\)) and test (\(n=161\)) sets, keeping all isoforms of each gene together. For all comparisons across batches, we excluded test genes from training in both batches.
+
+Together, the 749 training genes and 161 validation genes formed our development set (Table~\ref{tab:cohorts}). Of these 910 genes, 821 had at least 50 cells in batch~0. We could assign 654 of these genes to exactly one DBD family, spanning 43 families \citep{lambert}. To test whether having related TFs in training helped the models, we divided the 654 genes into five folds, keeping each family together. We then randomly reassigned individual genes to the folds three times, preserving the size of each fold.
+
+We tested for enrichment in the 258 genes with at least 20 cells in batch~1. Of these, 253 matched both embedding datasets by gene symbol. These included 163 development genes, 31 test genes and 59 genes with fewer cells (Table~\ref{tab:cohorts}).
+
+\begingroup\renewcommand{\arraystretch}{.91}
+\begin{tbl}{Genes included in each experiment. Of the 161 test genes, 142 qualified for batch~0, 31 for batch~1 and 12 for both. The 59 genes with fewer cells and the 415 genes from a separate study formed two additional test sets.}{cohorts}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrr@{}}
+\toprule
+Experiment & Eligibility & Development genes & Test genes\\
+\midrule
+Predict cell fractions across both batches & $\geq 50$ cells total & 749 train + 161 validation & 161\\
+Predict cell fractions in batch~0 & $\geq 50$ cells from batch~0 & 821 & 142\\
+Compare gene and family holdouts & One DBD family per gene & 654 of 821 & ---\\
+Predict enrichment relative to controls & $\geq 20$ cells in batch~1, $\geq 50$ total & 163 & 31\\
+Test enrichment predictions with fewer cells & $\geq 20$ cells in batch~1, 20--49 total & --- & 59\\
+Predict loss of the pluripotency marker & Separate TRA-1-60 assay \citep{ng} & 821 from batch~0 & 415\\
+\bottomrule
+\end{tabular*}
+\end{tbl}
+\endgroup
+
+\clearpage
+\subsection{Protein sequence and gene description embeddings}
+
+To assess the relative contributions of protein sequence and functional annotation to predicting TF responses, we considered two complementary representations of each gene. We obtained 5,120-dimensional protein sequence embeddings from Evolutionary Scale Modeling 2 (ESM-2) \citep{esm2,uce,uce_data} and 3,072-dimensional embeddings of gene descriptions from GenePT \citep{genept,genept_data,genepert}.
+
+The number of features in each embedding exceeded the number of training genes. For the linear and neural network models, we standardized each representation and performed principal component analysis (PCA) separately for each embedding type. We estimated both transformations using only the training genes within each split. We retained the first 64 principal components of each representation and scaled them to unit variance. We trained models on each representation independently and on their concatenation, yielding 128 input features for the joint models.
+
+\subsection{Predicting cell state distributions}
+
+We compared a linear model with a multilayer perceptron (MLP) to assess whether modeling nonlinear relationships between TF representations and cell state fractions improved predictive performance. The MLP had one hidden layer with 32 rectified linear units and 25\% dropout. Both models used a softmax output layer to ensure that the predicted cell state fractions were nonnegative and summed to one.
+
+We trained both models by minimizing the cross-entropy between observed and predicted cell state distributions,
+\[
+\mathcal{L} = -\frac{1}{G}\sum_{g=1}^{G}\sum_{c=0}^{8}
+p_{gc}\log\hat{p}_{gc},
+\]
+where $G$ denotes the number of training genes and $\hat{p}_{gc}$ is the predicted fraction of cells associated with gene $g$ in cluster $c$. Averaging the loss across genes ensures that TFs with greater cell coverage do not disproportionately influence model fitting.
+
+We optimized model parameters using AdamW and used validation cross-entropy for early stopping. We selected the weight decay parameter by maximizing the mean validation Spearman correlation across clusters~6--8 in the original analysis and by minimizing validation cross-entropy in the matched gene and family comparisons (Appendices~\ref{app:original} and~\ref{app:matched}).
+
+\subsection{Ranking transcription factors by predicted response}
+
+To prioritize TFs for each cell state, we ranked them separately for clusters~6 and~7, the two clusters with hits in batch~0. For each cluster, we used KRR to estimate the fraction of cells in that cluster from pairwise similarities between TFs. This allowed us to use the full embeddings without fitting a separate coefficient for each feature.
+
+For each pair of genes $g$ and $h$, we defined $S(g,h)$ as the mean cosine similarity across the embeddings used by the model. The two-input model used the full standardized ESM-2 and GenePT embeddings. To test whether additional protein sequence information improved prediction, we added a third input from ESM Cambrian (ESM-C, 600 million parameters) \citep{esmc}. We considered a linear kernel $S(g,h)$ and a quadratic kernel
+\[
+K(g,h) = \left(\frac{1+S(g,h)}{2}\right)^2.
+\]
+
+We first compared the neural network and KRR on the same training genes, using a fixed quadratic kernel for KRR. In a separate analysis, we split each training set into three groups and used each group in turn for validation. We chose the kernel and regularization strength with the highest mean average precision. We then retrained KRR on all three groups and evaluated it on the test genes for that round (Appendix~\ref{app:kernel}).
+
+To determine how much TF relatedness alone could explain our results, we included two additional baselines. The first used ridge regression on DBD family indicators. The second assigned each gene the mean response of training genes sharing the first three characters of its gene symbol. Genes without a matching prefix received the overall training mean.
+
+\subsection{Model evaluation}
+
+We quantified the accuracy of predicted cell state distributions using mean absolute error (MAE), expressed in percentage points, and Kullback--Leibler (KL) divergence. We calculated MAE across all nine clusters and separately across the three differentiation-associated clusters. We compared these predictions with the mean distribution across training genes and a linear softmax model using DBD family indicators.
+
+\clearpage
+For each of clusters~6--8, we defined a TF as a hit if at least 10\% of its batch~0 cells occupied that cluster.  We then evaluated how highly the models ranked these hits. We pooled held-out predictions across the five cross-validation folds and calculated average precision (AP), which rewards models that rank hits near the top of the list. We averaged AP across clusters~6 and~7, the only two clusters containing hits, and then across the different splits. To assess how useful the rankings would be for prioritizing experiments, we counted how many of the 20 highest-ranked TFs for each cluster were hits.
+
+In batch~1, we used fluorescent controls to estimate the baseline odds of a cell belonging to each cluster. A hit required at least twice those odds. We added 0.5 to each count to avoid division by zero. We used Fisher's exact test (one-sided) on the raw counts to assess whether chance could explain the increase. To limit false discoveries across 258 genes and three clusters, we required a Benjamini--Hochberg-adjusted $p<0.05$ \citep{bh} (Appendix~\ref{app:transfer}).
+
+\subsection{Prediction of subcluster fractions}
+
+Joung et al.\ further grouped cells from clusters~6--8 into 25 subclusters based on similarities in gene expression \citep{joung}. All 25 subclusters were represented within cluster~6 in batch~0. For each TF, we calculated the fraction of its cluster~6 cells in each subcluster, yielding a 25-dimensional distribution.
+
+We trained KRR to predict the square roots of the subcluster fractions in batch~0. This transformation gave greater weight to differences in less common cell states. We set negative predictions to zero, squared the values and rescaled them to sum to one. If all predictions were zero, we assigned equal fractions to all subclusters. We then compared the predicted fractions with the observed fractions in batch~1 using the Bhattacharyya coefficient,
+\[
+\mathrm{BC}(p,q) = \sum_{j=1}^{25}\sqrt{p_jq_j},
+\]
+where $p_j$ and $q_j$ denote the observed and predicted fractions of cells in subcluster $j$. The coefficient ranges from zero for distributions with no overlap to one for identical distributions. We chose this measure because it remains well defined even when some subclusters contain no cells for a given TF. We compared the embedding-based predictions with a common profile estimated from the training genes and with predictions from ridge regression on DBD family indicators (Appendix~\ref{app:fine}).
 
 \section{Results}
-\subsection{Absolute error fell mainly in cluster 6}
-On the original 161 test genes, mean absolute error (MAE) across all nine states was 1.83 percentage points for the joint MLP and 1.82 for the training mean. The MLP had a small advantage in clusters 6--8 (1.13 versus 1.16 points, Table~\ref{tab:original}).
+\subsection{TF embeddings yielded little improvement in cell fraction estimates}
 
-To test the effect of training on relatives, we grouped the 654 development genes into five folds by DBD family. We compared this split with three random gene splits of the same fold sizes. Almost every gene held out individually had a relative in training (Appendix~\ref{app:matched}).
+The joint MLP and the training mean had nearly identical MAE across the 161 test genes (Table~\ref{tab:original}). Restricting the comparison to differentiation-associated clusters revealed a small advantage for the MLP.
 
-\reportfig{errors}{MAE of the joint MLP minus that of the training mean, in percentage points. Negative values favor the MLP. We weighted genes equally and averaged three gene partitions. Intervals span the central 95\% of 2,000 paired bootstrap samples of 43 families, holding preprocessing, tuning and predictions fixed.}{errors}
+The small gain depended on which TFs were available for training. On gene holdouts among the 654 development genes, most of the reduction in error in batch~0 came from cluster~6 (Appendix~\ref{app:matched}). This advantage disappeared when we held out entire families (Figure~\ref{fig:errors}B).
 
-On primary gene splits, the MLP lowered mean Kullback--Leibler (KL) divergence from 0.0472 to 0.0425 but raised overall MAE from 1.776 to 1.822 points. Cluster 6 accounted for nearly all the drop in rare-state MAE. When we held out families, the training mean had lower MAE even for the rare states (Figure~\ref{fig:errors}). With both screens pooled, the MLP reduced rare-state MAE by 0.043 points on gene splits and 0.003 on family splits. Giving each family equal weight narrowed the gap from 0.040 to 0.017 (Appendix~\ref{app:matched}).
+\reportfig{errors}{MAE relative to the training mean. Negative values favor the MLP. We weighted genes equally and averaged the three gene partitions. Intervals show the central 95\% of 2,000 paired bootstrap samples of 43 families with fixed predictions.}{errors}
+
+\subsection{Rankings depended on the presence of related TFs in training}
+
+Among the 654 genes, 25 met the hit threshold for cluster~6, eight for cluster~7 and none for cluster~8.
+
 \clearpage
-\subsection{Ranking strong responses in the primary screen}
-Without primary controls, we called a gene a hit if at least 10\% of its cells fell in a given cluster. The threshold was 6.3, 5.3 and 32.6 times the frequencies of clusters 6, 7 and 8 (Figure~\ref{fig:markers}). Of 654 genes, 25 met it in cluster 6, eight in cluster 7 and none in cluster 8.
+Because average error gives these few genes little weight, we evaluated how highly the models ranked hits for clusters~6 and~7. When we held out individual genes, the gene symbol prefix rule performed nearly as well as tuned three-input KRR. However, when we held out entire TF families, KRR performed near chance across several family partitions (Appendix~\ref{app:kernel}).
 
-We pooled raw scores from five held-out folds and ranked genes by cluster. At each hit we measured the proportion of hits among genes scoring at least as high, including ties. Average precision (AP) is the mean of these proportions. We averaged AP over clusters 6 and 7, then over partitions. Random ranks give 0.034 in expectation. Tying all genes gives 0.025.
+\reportfig{matched}{Tuned KRR ranked hits near chance when we held out entire families. We averaged AP across clusters~6 and~7 for 654 genes in batch~0. Dashed lines mark chance. (A) All models used the same training subsets. Two-input models use ESM-2 and GenePT. Three-input KRR adds ESM-C (600M). (B) We refit tuned KRR on all training genes in each split. Gene holdouts show mean AP and the range of hit counts across three partitions. Family holdouts use one partition.}{matched}
 
-Kernel ridge regression (KRR) used cosine similarities of standardized embeddings. Three-input KRR added ESM Cambrian (ESM-C, 600 million parameters) \citep{esmc}. Baselines were ridge regression on family indicators and the mean training response for genes sharing a three-character symbol prefix.
+With individual genes held out, the top 20 candidates included 8--11 of the 25 hits for cluster~6 and most hits for cluster~7. When we held out entire families, KRR ranked just one cluster~6 hit and no cluster~7 hits among its top 20 candidates (Figure~\ref{fig:matched}B).
 
-\reportfig{matched}{Primary rankings of 654 genes. (A) Mean AP on matched training sets (336--475 genes per fold). The joint MLP and two-input KRR both use ESM-2 and GenePT. The MLP uses 64 components per input and nine-state cross-entropy. Fixed quadratic KRR uses full embeddings and squared error per cluster. (B) Hits in the top 20 after tuning three-input KRR by gene and refitting on 449--542 genes. Blue points show three gene partitions (overlaps shown once), squares one family partition.}{matched}
+When we held out individual genes, the MLP and two-input KRR achieved nearly identical mean AP. Adding ESM-C improved KRR's rankings in this setting (Figure~\ref{fig:matched}A).
 
-On matched gene splits the prefix rule scored 0.299, ahead of the joint MLP and two-input KRR at 0.267 each (Figure~\ref{fig:matched}A). Using all available training genes raised AP for fixed three-input KRR from 0.324 to 0.405.
+\subsection{Training on related TFs improved rankings within families}
 
-\subsection{Few hits ranked in the top 20 for unseen families}
-We tuned three-input KRR by gene in three inner folds. Mean AP fell from 0.390 on gene splits to 0.038 on family splits (drop 0.351, 95\% interval 0.126--0.464). The gain over the prefix rule (0.375) on gene splits was uncertain (0.015, interval $-0.147$ to 0.201). Both intervals omit 90 of 2,000 family draws (4.5\%) with no hit in at least one cluster (Appendix~\ref{app:kernel}).
+A model could rank TFs well overall by favoring families with many hits. We therefore paired hits with nonhits from the same family and test fold. We refit KRR after replacing related TFs in the training set with genes from other families, preserving training size and hit counts and matching cell counts and fractions as closely as possible.
 
-On gene splits the top 20 included 8--11 of 25 hits in cluster 6 and 5--6 of eight in cluster 7 (Figure~\ref{fig:matched}B). Holding out families left one hit in cluster 6 and none in cluster 7. A random list of 20 would average 0.76 hits in cluster 6. Grouping families in both tuning and testing gave one hit per cluster at 0.038 mean AP.
+For both clusters, KRR was more likely to rank the hit above the nonhit when relatives were in training (Figure~\ref{fig:relatives}). Measuring one TF may therefore help prioritize others in its family. Because few families contributed to this analysis, the benefit may not extend to other TF families.
+
+\reportfig{relatives}{Within-family rankings of 23 hits in cluster~6 and eight in cluster~7. We averaged accuracy over repeats, nonhits, hits and families in turn, giving ties half credit. The vertical line marks chance (Appendix~\ref{app:related}).}{relatives}
+
 \clearpage
-\subsection{Training on relatives improved rankings within families}
-One fold contained 12 of the 25 cluster 6 hits. Its training mean was the lowest of the five family folds, so pooling raw scores could push those genes down the list \citep{calibration}. Centering and scaling by training fractions preserved the gap for tuned KRR (0.430 AP on gene splits and 0.045 on family splits). On family splits, KRR ranked ahead of the prefix rule on raw scores (0.038 versus 0.019) but behind it on within-fold midranks (0.043 versus 0.052, Table~\ref{tab:calibration}).
+We also examined whether the results depended on how we defined TF relatedness. Across all 821 development genes in batch~0, KRR ranked hits more accurately when we grouped genes by protein sequence similarity than by DBD family (Table~\ref{tab:components}).
 
-A model can rank genes well overall by favoring families with many hits. To test its ability to distinguish members of the same family, we paired hits with nonhits from that family and fold. We fit three-input KRR with training relatives and again after replacing them with genes from other families. We kept training size and hit counts fixed and matched cell counts and fractions as closely as possible. In six of 15 folds we excluded the C2H2 zinc finger family from the exchange for lack of matches.
+Sampling variation could also limit how accurately a model can rank TFs. We randomly divided the cells from batch~0 for each of the 821 genes into two groups. TFs that met the hit threshold in one half tended to rank near the top in the other, even when the overall ranking was unstable (Appendix~\ref{app:depth}).
 
-\reportfig{relatives}{Within-family rankings of 23 hits in seven families for cluster 6 and eight hits in three families for cluster 7. Points give the fraction of pairs where the hit ranked higher after minimum-cost matching. Ties count half. We averaged repeats within pairs, then over nonhits, hits and families in turn. The line marks chance.}{relatives}
+\subsection{Predicting enrichment relative to experimental controls}
 
-In cluster 6, mean within-family accuracy was 90.7\% with relatives and 75.7\% with replacements (Figure~\ref{fig:relatives}). Varying the matching costs gave 89.8\% and 75.7\%. Eight of 128 sign assignments to the seven family differences (6.25\%) gave a mean at least as large in absolute value. This check is descriptive because the fits shared training genes and we did not randomize exchanges (Appendix~\ref{app:related}). In cluster 7, replacing relatives lowered accuracy from 59.2\% to 23.4\% for KRR and from 79.3\% to 47.2\% for the prefix rule.
+We focused on cluster~6 because it was the only cluster with more than one hit relative to fluorescent controls in batch~1. Of the 163 development genes, 16 met the enrichment criteria. Hits had a higher median cell count than nonhits, suggesting that enrichment may have been harder to detect for TFs with fewer cells (Appendix~\ref{app:depth}).
 
-\subsection{Whole-protein similarity and family membership}
-Restoring all 821 primary development genes added two hits with multiple family assignments. Grouping sequences at full-length similarity of at least 0.80 linked 27 genes and no hits. AP barely changed. At 0.30, AP was 0.211 versus 0.039 for genes grouped by any shared DBD family (Table~\ref{tab:components}). Proteins that differ along most of their length can share similar DNA-binding regions.
+To determine whether responses in batch~0 predicted enrichment in batch~1, we compared four models trained on cell fractions from batch~0 with KRR trained directly on batch~1 hit labels. Of the 163 development genes, 141 had a single DBD family assignment. These included all 16 hits and allowed us to compare gene and family holdouts using the same set of TFs. Multiple-kernel learning (MKL) learns how much weight to give each source of similarity between TFs. Of the five models, MKL achieved the highest AP on gene holdouts (Figure~\ref{fig:transfer}). KRR trained on fractions from batch~0 using ESM-C (6B) alone ranked highest on family holdouts.
 
-\subsection{Strong responses were more reproducible than full rankings}
-We ranked the 821 genes using half of each gene's primary cells and called hits in the other half. Median AP was 0.905 in cluster 6 and 0.878 in cluster 7, but Spearman correlations across all genes were only 0.194 and 0.081. This measures repeatability within one screen. In rescue, subsampling alone changed which genes exceeded twice the control odds (Table~\ref{tab:depth}).
+\reportfig{transfer}{Average precision for cluster~6 enrichment in 141 batch~1 genes from 25 families. Three-input KRR uses ESM-2, ESM-C (600M) and GenePT. Single-input KRR uses ESM-C (6B). MKL combines six inputs. Both columns use the same evaluation genes. Training sets differ between splits (Appendix~\ref{app:transfer}).}{transfer}
 
-We quadrupled the target fractions for clusters 6--8 and renormalized. On the pooled test, mean $\rho$ fell from 0.145 to 0.099. Averaged over five seeds, the MLP underestimated their combined fraction by 0.552 points. Applying the same transformation to a constant reproduced 97.3\% of the rare-state MAE gain (Appendix~\ref{app:depth}).
-\clearpage
-\subsection{Predicting enrichment over rescue controls}
-In rescue, 141 of 2,000 control cells (7.05\%) fell in cluster 6. We required at least twice the control odds (adding 0.5 per count) and one-sided Fisher $p<0.05$ on raw counts after Benjamini--Hochberg (BH) correction across 258 genes and three clusters \citep{bh}. We matched 253 genes to embeddings, including 20 of 21 cluster 6 hits. Only cluster 6 had enough hits to rank.
+For the separate test on 31 genes, we selected MKL from 27 models evaluated on all 163 development genes (Appendix~\ref{app:choice}). Three test genes met the enrichment criteria. Family ridge, KRR and MKL all ranked the same two hits, \tf{BHLHA9} and \tf{MESP1}, among their top three candidates (Table~\ref{tab:shortlist}).
 
-On 163 development genes, cell count alone gave 88.6\% concordance for same-fold hit--nonhit pairs, weighting hits equally. For counts within a factor of two (85 pairs, 15 hits), concordance was 52.0\% for count, 71.5\% for family ridge, 87.0\% for KRR and 93.0\% for multiple-kernel learning (MKL) on primary fractions (Appendix~\ref{app:depth}).
-
-On gene splits, primary MKL had higher AP than rescue-trained KRR (0.765 versus 0.729) but fewer hits in the top 20 (11 versus 14). Primary KRR with ESM-C (6B) alone scored 0.726. On 141 genes held out by family it scored 0.356 versus 0.278 for MKL (Figure~\ref{fig:transfer}). Within-fold midranks reversed the order of MKL and rescue KRR (0.253 versus 0.242, Appendix~\ref{app:transfer}).
-
-\reportfig{transfer}{Rescue AP on 141 genes in 25 families (16 hits). Gene splits use a subset of the 163 scores. Primary fits drew from 821 genes on gene splits and 654 on family splits. Both KRR rows use ESM-2, ESM-C (600M) and GenePT. MKL changed weights and inputs, including ESM-C (6B) for products with retained cells (Appendix~\ref{app:choice}).}{transfer}
-
-\subsection{Three hits determined the rescue test comparison}
-We chose six-input MKL from 27 rankers on 163 genes. Its AP gain over primary KRR was uncertain after selection (simultaneous gene bootstrap, $-0.066$ to 0.274) and on family splits ($-0.019$ to 0.335). Family resampling also left the gain over family ridge uncertain (Table~\ref{tab:uncertainty}). Omitting two families with 12 of 16 hits at scoring gave 0.184 for MKL and 0.181 for family ridge. With seven inputs, equal and learned weights gave 0.728 and 0.722 on gene splits.
-
-\begin{tbl}{Ranks among 31 rescue test genes. Counts give cluster 6 cells over all rescue cells. Ranges denote ties. Family ridge AP was 0.587 scoring ties together and 0.727 averaged over 12 hit placements.}{shortlist}
+\begin{tbl}{Ranks of the three hits and one nonhit among 31 test genes in batch~1. Counts show the number of cluster~6 cells out of all batch~1 cells for each TF. KRR uses three inputs. Ranges denote ties.}{shortlist}
+\renewcommand{\arraystretch}{1.0}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrlrrr@{}}\toprule
-TF & Cells & Odds ratio & Hit & Family rank & KRR rank & MKL rank\\\midrule
+TF & Cells & Odds ratio & Hit & Family ridge rank & KRR rank & MKL rank\\\midrule
 \tf{BHLHA9} & 41/173 & 4.12 & Yes & 1--3 & 3 & 1\\
 \tf{MESP1} & 45/248 & 2.94 & Yes & 1--3 & 1 & 2\\
 \tf{FIGLA} & 16/138 & 1.77 & No & 1--3 & 2 & 4\\
@@ -708,30 +840,33 @@ TF & Cells & Odds ratio & Hit & Family rank & KRR rank & MKL rank\\\midrule
 \bottomrule\end{tabular*}
 \end{tbl}
 
-All three models found the same two hits by rank three (Table~\ref{tab:shortlist}). The links of \tf{BHLHA9} to smooth muscle-like cells \citep{joung} and mouse \tf{Mesp1} to cardiovascular progenitors \citep{bondue} leave cell fate here unresolved. \tf{FIGLA} exceeded 10\% but missed the odds cutoff. In separate tests, \tf{HOXC13} passed only against green fluorescent protein.
+\tf{BHLHA9} and \tf{MESP1} both have links to mesoderm development. In a separate experiment, Joung et al.\ detected the smooth muscle marker \tf{TAGLN} in cells overexpressing \tf{BHLHA9} \citep{joung}. In batch~0, \tf{TAGLN} expression was highest in cluster~6 (Figure~\ref{fig:markers}). In mouse embryonic stem cells, \tf{Mesp1} promoted the formation of cardiovascular progenitors \citep{bondue}. These findings suggest that both TFs may promote differentiation toward mesodermal cell types, although the cluster~6 fractions alone cannot establish which cell types they produced.
 
-MKL scored 0.792 and KRR 0.698. Both intervals for MKL's AP gains included zero. In the 59-gene panel, only \tf{TP53BP2} passed pooled BH (0.0144). Within-panel BH gave 0.0628 and no cluster 6 hits (Appendix~\ref{app:transfer}).
+We also tested whether data from batch~0 could help identify TFs associated with loss of the pluripotency marker TRA-1-60 in induced pluripotent stem cells \citep{ng}. Models trained on the combined fraction of cells from batch~0 in clusters~6--8 performed near chance on 415 additional genes. This assay differed from the atlas in both cell line and outcome (Appendix~\ref{app:transfer}).
+
 \clearpage
-\subsection{Distinct responses within cluster 6 persisted across screens}
-Joung et al.\ defined 25 finer expression groups \citep{joung}. In both screens, group 15 was the largest for \tf{FERD3L}, group 7-1 for \tf{MSGN1} and group 10 for both \tf{CDX1} and \tf{CDX2} (Figure~\ref{fig:fine}).
+\subsection{TFs with similar cluster~6 fractions produced different mixtures of subclusters}
 
-\reportfig{fine}{Composition of the $n$ cluster 6 cells per gene in primary (A) and rescue (B). The largest group accounted for 78--89\% of primary cells and 46--63\% of rescue cells in these examples. Pale bars combine 22 other groups. Each label denotes an expression group. We could not verify a cell type for every group.}{fine}
+In batch~0, about a third of the cells overexpressing either \tf{FERD3L} or \tf{MSGN1} occupied cluster~6, but the composition of this cluster differed markedly between the two TFs. Most cluster~6 cells belonged to subcluster~15 for \tf{FERD3L} and to subcluster~7-1 for \tf{MSGN1}. The same subclusters predominated in batch~1 (Figure~\ref{fig:fine}). 
 
-We matched each TF's primary profile to the most similar rescue profile. For fractions $p_j$ and $q_j$ in the 25 groups within cluster 6, Bhattacharyya similarity $\sum_{j=1}^{25}\sqrt{p_jq_j}$ ranges from zero for disjoint profiles to one for identical profiles. Among 12 primary hits, ten matched their own rescue profile most closely. Expanding the search to all 157 rescue profiles reduced that number to five.
+\reportfig{fine}{Each bar shows the distribution of $n$ cluster~6 cells across subclusters in batch~0 (A) or batch~1 (B). KRR predicted that subcluster~1 would be the largest for both \tf{FERD3L} and \tf{MSGN1}. Among the 12 hits with profiles in both batches, the closest batch~1 match to \tf{CDX2} was \tf{CDX1}. Subcluster membership alone does not establish cell identity.}{fine}
 
-\subsection{Predicting the mix of finer states}
-We fit models to square roots of primary group fractions, excluding each query gene from both screens. Genes had equal weight despite a median of six cluster 6 cells. Across 157 rescue profiles, mean similarity was 0.609 for a common profile, 0.590 for KRR and 0.611 for KRR with stronger regularization (Appendix~\ref{app:fine}).
+Of the 157 batch~1 development genes with cluster~6 cells, 64 also had at least 50 cells in batch~0, including at least one in cluster~6. Twelve of those 64 met the batch~0 hit threshold. We compared each hit's batch~0 profile with the batch~1 profiles of the same 12 TFs. For ten hits, the closest match was the same TF. When we included all 157 batch~1 profiles, the same TF remained the closest match for five of the 12 hits (Appendix~\ref{app:fine}).
 
-For continuous expression, a shared reference gave the smallest mean distances on 161 validation genes. Predictions used observed cell counts by screen. Only one of 147 eligible genes was a primary hit. Models used different inputs, and projecting State's output by ridge regression can alter its covariance (Appendix~\ref{app:clouds}).
+KRR struggled to predict these differences between TFs. For the 12 hits, KRR performed about as well as assigning every TF the same profile estimated from the training genes. Across all 157 TFs, KRR initially performed worse than this baseline and surpassed it only slightly with stronger regularization (Appendix~\ref{app:fine}).
 
 \section{Discussion}
-With relatives in training, the kernel model and a rule based on gene symbols both ranked strong responses well. On unseen families both scored close to chance. Even among related TFs, similar fractions in cluster 6 could conceal different mixtures of cells. Those differences persisted across screens but proved hard to predict from protein sequences and gene descriptions.
+Protein sequence and gene description embeddings provided little guidance for identifying TFs from unfamiliar families that promote differentiation. When measurements from related TFs were available, the models were better able to identify promising candidates. The neural network offered little improvement over the training mean in predicting cell state fractions.
 
-The day-seven fractions describe retained H1 cells. We cannot separate differentiation from differential survival, and pooling masks isoform differences in pseudotime \citep{joung}. The primary screen lacked controls, and rescue enrichment depended on cell recovery. GenePT, ESM-C, ESM3, JASPAR 2024 and GSE267154 postdate the atlas. For MKL we averaged ESM-C (6B) and ESM3 only over products with retained cells.
+The similarity in performance between KRR and a rule based on gene symbol prefixes suggests that TF relatedness accounts for much of the predictive signal. We also found that including related TFs in the training set helped KRR distinguish hits from nonhits within the same family. Researchers choosing candidates from uncharacterized families would therefore benefit from evaluating models on entire held-out families \citep{cole,huang}. Even when most TFs belonged to families represented in training, KRR performed near chance in the separate assay measuring loss of TRA-1-60 \citep{ng}. This suggests that relationships learned from the TF Atlas may not transfer to different experimental settings.
 
-In a separate assay of TRA-1-60 loss \citep{ng}, three-input KRR and family ridge scored 0.215 and 0.217 AP on 415 genes, near the random expectation of 0.218 (Appendix~\ref{app:transfer}). A prospective test would fix the inputs before screening and evaluate new genes and new families separately.
+The distinction between \tf{FERD3L} and \tf{MSGN1} illustrates why a shortlist based on the abundance of a broad state may be insufficient for cell fate engineering. The two TFs would appear equally promising by their cluster~6 fractions, yet the predominant subclusters differed in both batches. The embeddings missed this distinction. For a screen aimed at a particular lineage, the fraction of cells expressing a prespecified set of lineage markers may be a more informative target.
+
+Our measurements describe cells retained seven days after overexpression. Differential survival could also change these fractions, and pooling isoforms can obscure differences in differentiation trajectories \citep{joung}. Our evaluation was retrospective. Several representations postdated the atlas, and some protein averages depended on which constructs yielded cells (Appendix~\ref{app:sources}). In a future experiment, we would select TFs using only information available before screening. We would test equal numbers of TFs from previously studied and unfamiliar families and compare how often TFs in each group produced cells expressing markers of the desired cell type.
 
 \textbf{Code and data.} The \href{https://github.com/calvinchou711/coms4762-tf-atlas}{code and notebooks} reproduce the analysis from the \href{https://drive.google.com/drive/folders/1UnawwANZa6mWLC0h3Hg3xG5p1V_rO9dE}{processed data and source manifest}.
+\end{reportbody}
+\restoregeometry
 
 \clearpage
 
@@ -758,14 +893,14 @@ In a separate assay of TRA-1-60 loss \citep{ng}, three-input KRR and family ridg
 \clearpage
 {\large\bfseries References, continued\par}\smallskip
 \bibitem{esmc} EvolutionaryScale. \href{https://www.evolutionaryscale.ai/blog/esm-cambrian}{ESM Cambrian: Revealing the mysteries of proteins with unsupervised learning}. \emph{EvolutionaryScale research blog} (2024).
-\bibitem{calibration} Parker, B. J. et al. \href{https://doi.org/10.1186/1471-2105-8-326}{Stratification bias in low signal microarray studies}. \emph{BMC Bioinformatics} \textbf{8}, 326 (2007).
 \bibitem{bh} Benjamini, Y. \& Hochberg, Y. \href{https://doi.org/10.1111/j.2517-6161.1995.tb02031.x}{Controlling the False Discovery Rate: A Practical and Powerful Approach to Multiple Testing}. \emph{J. R. Stat. Soc. B} \textbf{57}, 289--300 (1995).
-\bibitem{bondue} Bondue, A. et al. \href{https://doi.org/10.1016/j.stem.2008.06.009}{Mesp1 Acts as a Master Regulator of Multipotent Cardiovascular Progenitor Specification}. \emph{Cell Stem Cell} \textbf{3}, 69--84 (2008).
 \bibitem{geurts} Geurts, P. et al. \href{https://doi.org/10.1007/s10994-006-6226-1}{Extremely randomized trees}. \emph{Machine Learning} \textbf{63}, 3--42 (2006).
+\bibitem{calibration} Parker, B. J. et al. \href{https://doi.org/10.1186/1471-2105-8-326}{Stratification bias in low signal microarray studies}. \emph{BMC Bioinformatics} \textbf{8}, 326 (2007).
 \bibitem{graphpart} Teufel, F. et al. \href{https://doi.org/10.1093/nargab/lqad088}{GraphPart: homology partitioning for biological sequence analysis}. \emph{NAR Genom. Bioinform.} \textbf{5}, lqad088 (2023).
 \bibitem{simplemkl} Rakotomamonjy, A. et al. \href{https://www.jmlr.org/papers/v9/rakotomamonjy08a.html}{SimpleMKL}. \emph{J. Mach. Learn. Res.} \textbf{9}, 2491--2521 (2008).
 \bibitem{esm3} Hayes, T. et al. \href{https://doi.org/10.1126/science.ads0018}{Simulating 500 million years of evolution with a language model}. \emph{Science} \textbf{387}, 850--858 (2025).
 \bibitem{lin} Lin, Z. et al. \href{https://doi.org/10.1016/j.ajhg.2012.08.029}{Loss-of-Function Mutations in HOXC13 Cause Pure Hair and Nail Ectodermal Dysplasia}. \emph{Am. J. Hum. Genet.} \textbf{91}, 906--911 (2012).
+\bibitem{bondue} Bondue, A. et al. \href{https://doi.org/10.1016/j.stem.2008.06.009}{Mesp1 Acts as a Master Regulator of Multipotent Cardiovascular Progenitor Specification}. \emph{Cell Stem Cell} \textbf{3}, 69--84 (2008).
 \bibitem{go} The Gene Ontology Consortium. \href{https://doi.org/10.1093/genetics/iyad031}{The Gene Ontology knowledgebase in 2023}. \emph{Genetics} \textbf{224}, iyad031 (2023).
 \bibitem{hallmark} Liberzon, A. et al. \href{https://doi.org/10.1016/j.cels.2015.12.004}{The Molecular Signatures Database Hallmark Gene Set Collection}. \emph{Cell Syst.} \textbf{1}, 417--425 (2015).
 \bibitem{haviv} Haviv, D. et al. \href{https://proceedings.mlr.press/v235/haviv24a.html}{Wasserstein Wormhole: Scalable Optimal Transport Distance with Transformer}. \emph{Proc. Mach. Learn. Res.} \textbf{235}, 17697--17718 (2024).
@@ -790,9 +925,9 @@ We split 30\% of the 1,071 genes equally between validation and testing (seed 42
 
 The joint MLP had 128 inputs, 32 rectified linear units and nine outputs. We initialized it at the training mean by setting output weights to zero and biases to the log mean fractions. We trained with full-batch AdamW for at most 500 epochs, stopping after 60 without improvement. Learning rates were 0.01 for linear models and 0.003 for MLPs. For each weight decay (0.01 or 0.1), we kept the epoch with lowest validation cross-entropy and chose the decay with higher mean validation Spearman correlation across clusters 6--8. The joint MLP used decay 0.01 and epoch eight.
 
-\begin{tbl}{Original tests. The left panel gives MAE in percentage points, mean KL divergence $G^{-1}\sum_g\sum_c p_{gc}\log(p_{gc}/\hat p_{gc})$ and mean Spearman $\rho$ for clusters 6--8. The right panel gives Spearman $\rho$ with rescue log$_2$ odds ratios and AP with ties scored together. Constant predictions have undefined $\rho$. Only cluster 6 had hits. The family softmax model here and family ridge in Table~\ref{tab:shortlist} both scored 0.587. The tie average of 0.727 applies to ridge.}{original}
+\begin{tbl}{Original tests. The left panel gives MAE in percentage points, mean KL divergence $G_{\mathrm{test}}^{-1}\sum_g\sum_c p_{gc}\log(p_{gc}/\hat p_{gc})$ with $G_{\mathrm{test}}=161$ and mean Spearman $\rho$ for clusters 6--8. The right panel gives Spearman $\rho$ with batch~1 log$_2$ odds ratios and AP with ties scored together. Constant predictions have undefined $\rho$. Only cluster 6 had hits. With ties scored together, family softmax and family ridge both achieved an AP of 0.587. Appendix~\ref{app:transfer} explains how ties affected family ridge.}{original}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}\toprule
- &\multicolumn{4}{c}{Pooled fractions, 161 genes}&\multicolumn{4}{c}{Rescue enrichment, 31 genes}\\
+ &\multicolumn{4}{c}{Pooled fractions, 161 genes}&\multicolumn{4}{c}{Batch~1 enrichment, 31 genes}\\
 \cmidrule(lr){2-5}\cmidrule(l){6-9}
 Predictor & All & 6--8 & KL & Mean $\rho$ & $\rho_6$ & $\rho_7$ & $\rho_8$ & AP$_6$\\\midrule
 Training mean & 1.82 & 1.16 & 0.0446 & --- & --- & --- & --- & 0.097\\
@@ -823,14 +958,14 @@ Cluster & MAE & $R^2$ & MAE & $R^2$ & MAE & $R^2$\\\midrule
 \bottomrule\end{tabular*}
 \end{tbl}
 
-The joint MLP explained at most 3.8\% of the variation in any cluster (Table~\ref{tab:cluster}). Mean $\rho$ for clusters 6--8 was 0.163 for the joint MLP and 0.052 for the family model. GenePT alone ranked pooled fractions poorly. Its high rescue AP depended on only three hits. Wider networks offered little advantage over simpler models or extremely randomized trees \citep{geurts}. We reused the original test genes in these exploratory comparisons.
+The joint MLP explained at most 3.8\% of the variation in any cluster (Table~\ref{tab:cluster}). Mean $\rho$ for clusters 6--8 was 0.163 for the joint MLP and 0.052 for the family model. GenePT alone ranked pooled fractions poorly. Its high batch~1 AP depended on only three hits. Wider networks offered little advantage over simpler models or extremely randomized trees \citep{geurts}. We reused the original test genes in these exploratory comparisons.
 \clearpage
 \section{Matched comparisons for the nine fractions}\label{app:matched}
 The 205 C2H2 zinc finger genes (31.3\%) filled one family fold. The other folds contained 113, 112, 112 and 112 genes. Within each outer training set we randomly ordered genes or families, assigned each to the smallest of four groups and reserved the first group for validation. This left 336--475 genes for fitting. When we held out other families, the validation sets (67--138 genes) were too small for C2H2. All 205 stayed in training (404--475 genes). In the three gene partitions (seeds 742, 1742 and 2742), 638, 631 and 638 held-out genes had a relative in training.
 
 We chose weight decay by validation cross-entropy and averaged predictions over seeds 42--44 without refitting. The 1,680 fits covered two outcomes, seven models, two decays, three seeds and 20 splits. For a family with $r$ training genes, the shrunken mean weights its own mean by $r/(r+10)$ and the overall mean by the remainder.
 
-\begin{tbl}{Pooled fractions on 654 genes assigned to a single DBD family each. MAE is in percentage points.}{pooled}
+\begin{tbl}{Pooled fractions for 654 genes, each assigned to one DBD family. MAE is in percentage points.}{pooled}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}\toprule
 &\multicolumn{3}{c}{Genes held out}&\multicolumn{3}{c}{Families held out}\\
 \cmidrule(lr){2-4}\cmidrule(l){5-7}
@@ -846,7 +981,7 @@ Joint, MLP & 1.789 & 1.027 & 0.0398 & 1.755 & 1.079 & 0.0439\\
 Shrunken family mean & 1.760 & 1.090 & 0.0418 & 1.743 & 1.082 & 0.0440\\
 \bottomrule\end{tabular*}
 \end{tbl}
-\begin{tbl}{Primary-only fractions on the same splits. Sampling depth still varies.}{only}
+\begin{tbl}{Fractions from batch~0 alone on the same splits. Sampling depth still varies.}{only}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}\toprule
 &\multicolumn{3}{c}{Genes held out}&\multicolumn{3}{c}{Families held out}\\
 \cmidrule(lr){2-4}\cmidrule(l){5-7}
@@ -863,19 +998,19 @@ Shrunken family mean & 1.798 & 1.142 & 0.0453 & 1.781 & 1.138 & 0.0486\\
 \bottomrule\end{tabular*}
 \end{tbl}
 
-For clusters 6, 7 and 8, pooled MAE differences in points (MLP minus training mean) were $(-0.156,0.027,\approx 0)$ on gene splits and $(-0.011,\approx 0,0.001)$ on family splits (Table~\ref{tab:pooled}). For primary fractions they were $(-0.151,0.020,\approx 0)$ and $(0.044,0.002,\approx 0)$ (Table~\ref{tab:only}). Equal family weights reduced the pooled rare-state gap between splits from 0.040 to 0.017. Omitting one family at scoring gave gaps of 0.033--0.046, including 0.039 without C2H2.
+For clusters 6, 7 and 8, pooled MAE differences in points (MLP minus training mean) were $(-0.156,0.027,\approx 0)$ on gene splits and $(-0.011,\approx 0,0.001)$ on family splits (Table~\ref{tab:pooled}). For fractions from batch~0 they were $(-0.151,0.020,\approx 0)$ and $(0.044,0.002,\approx 0)$ (Table~\ref{tab:only}). Equal family weights reduced the pooled rare-state gap between splits from 0.040 to 0.017. Omitting one family at scoring gave gaps of 0.033--0.046, including 0.039 without C2H2.
 
 Across 12 more size-matched partitions of the same genes, the MLP always reduced pooled MAE for clusters 6--8 more on gene splits than on family splits (mean gains of 0.043 and 0.005 points). Across all nine states it raised MAE in both settings every time.
 \clearpage
 \section{Ranking scores and fold effects}\label{app:kernel}
 \subsection*{Kernels and training sets}
-We standardized each embedding on training genes and normalized vectors to unit length. Let $S(g,h)$ be the mean dot product across inputs. Centering on training genes gives a kernel matrix $K$ and a vector $k_g$ between gene $g$ and training genes. The score for each cluster is
+We standardized each embedding on training genes and normalized vectors to unit length. Let $S(g,h)$ be the mean dot product across inputs. We centered the kernel matrix $K$ on the training genes. The vector $k_g$ contains the centered kernel similarities between test gene $g$ and the training genes. The score for each cluster is
 \[
  f(g)=\bar y+k_g^\top(K+\lambda I)^{-1}(y-\bar y\mathbf 1).
 \]
 Here $y$ contains training fractions with mean $\bar y$, $\lambda$ is the penalty, $I$ the identity and $\mathbf 1$ a vector of ones. Family ridge used one indicator per family, an unpenalized intercept and penalty 10.
 
-For the joint MLP and KRR we estimated AP intervals from the same family resamples (seed 709). We kept 1,910 of 2,000 draws with hits in both clusters, holding preprocessing, tuning and scores fixed.
+For the joint MLP and KRR we estimated AP intervals from the same family resamples (seed 709). We kept 1,910 of 2,000 draws with hits in both clusters, holding preprocessing, tuning and scores fixed. For tuned KRR, mean AP fell by 0.351 from gene to family holdouts (95\% interval 0.126 to 0.464, calculated before rounding).
 
 Figure~\ref{fig:matched}A uses $[(1+S)/2]^2$ and $\lambda=0.2$. Only softmax fits used validation for stopping and weight decay. The joint MLP gained 0.201 AP over family ridge on gene splits (95\% interval 0.027 to 0.307) and 0.0045 on family splits ($-0.006$ to 0.058). Its AP fell by 0.243 (0.029 to 0.350) across splits.
 
@@ -886,7 +1021,7 @@ For Figure~\ref{fig:matched}B, we chose $S$ or $[(1+S)/2]^2$ and $\lambda\in\{0.
 We also grouped families in three inner folds, keeping the outer folds fixed. Adding penalties 1, 2, 5, 10, 50 and 100 left the choices unchanged. Holding out one family at a time during tuning (\texttt{family\_inner}) gave 0.037 AP with one hit in cluster 6 and none in cluster 7.
 
 \subsection*{Pooling scores across folds}
-The five family folds contained 1, 8, 12, 2 and 2 hits in cluster 6 and 4, 0, 0, 0 and 4 in cluster 7. Even a constant score within each fold can rank genes across folds if intercepts differ. Centering or scaling kept the top-20 counts in Figure~\ref{fig:matched}B at one and zero. Midranks reversed them.
+The five family folds contained 1, 8, 12, 2 and 2 hits in cluster 6 and 4, 0, 0, 0 and 4 in cluster 7. Even a constant score within each fold can rank genes across folds if intercepts differ \citep{calibration}. Centering or scaling kept the top-20 counts in Figure~\ref{fig:matched}B at one and zero. Midranks reversed them.
 
 We calculated differences before rounding the scores in Table~\ref{tab:calibration}. For ties at rank 20 we averaged recovery over random orders.
 
@@ -901,17 +1036,17 @@ Prefix & 0.375 & 0.376 & 0.374 & 0.396 & 0.019 & 0.025 & 0.025 & 0.052\\
 Tuned three-input KRR & 0.390 & 0.391 & 0.430 & 0.427 & 0.038 & 0.042 & 0.045 & 0.043\\
 \bottomrule\end{tabular*}
 \end{tbl}
-With $m>0$ hits among $n>1$ genes, the expected AP under a random ordering is $n^{-1}\sum_{r=1}^n[1+(r-1)(m-1)/(n-1)]/r$. A single tie gives $m/n$. These average to 0.034 and 0.025 over clusters 6 and 7.
+With $m>0$ hits among $n>1$ genes, the expected AP under a random ordering is $n^{-1}\sum_{r=1}^n[1+(r-1)(m-1)/(n-1)]/r$. If all genes receive the same predicted score, AP equals $m/n$. These average to 0.034 and 0.025 over clusters 6 and 7.
 \clearpage
 \section{Family coverage and information in the inputs}\label{app:related}
 \subsection*{Sequence similarity and exclusions}
-None of the 149 primary genes without a family assignment was a hit. The 18 with several families accounted for two of 35 cluster-specific hits. For \tf{POU5F2}, 14.7\% of primary cells fell in cluster 6. For \tf{PAX2}, 15.9\% fell in cluster 7 versus 10.3\% for the retained \tf{PAX5}. Of the 654 genes with one family, 150 had a nearest neighbor in another family by cosine similarity of standardized ESM-C vectors, versus 227 with raw vectors. We standardized across all 654 genes only for this comparison. Predictions used training statistics.
+None of the 149 genes in batch~0 without a family assignment was a hit. The 18 with several families accounted for two of 35 cluster-specific hits. For \tf{POU5F2}, 14.7\% of cells from batch~0 fell in cluster 6. For \tf{PAX2}, 15.9\% fell in cluster 7 versus 10.3\% for the retained \tf{PAX5}. Of the 654 genes with one family, 150 had a nearest neighbor in another family by cosine similarity of standardized ESM-C vectors, versus 227 with raw vectors. We standardized across all 654 genes only for this comparison. Predictions used training statistics.
 
 We linked genes by DBD family, sequence or both \citep{graphpart}. We defined global similarity as one minus edit distance divided by the longer sequence length and kept the highest similarity across each gene pair's assayed products. Only sequence could link genes without family labels. No split used DBD sequence similarity (Appendix~\ref{app:sources}). We assigned connected components to the smallest of five folds, starting with the largest component. Three shuffles matched each row's fold sizes.
 
 \begin{tbl}{Fixed three-input KRR on 821 genes with 35 cluster-specific hits. Grouped genes and hits belong to components of size two or more. We compare mean AP across three shuffles with AP on one component partition of matched fold sizes. These are point estimates.}{components}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}\toprule
-Genes kept together & Components & Largest & Grouped genes & Grouped hits & Random AP & Held-out AP\\\midrule
+Genes kept together & Components & Largest & Grouped genes & Grouped hits & Random splits & Grouped splits\\\midrule
 Shared DBD family & 187 & 242 & 665 & 35 & 0.430 & 0.039\\
 Global similarity $\geq 0.80$ & 806 & 5 & 27 & 0 & 0.436 & 0.447\\
 Global similarity $\geq 0.50$ & 683 & 24 & 221 & 11 & 0.442 & 0.282\\
@@ -929,25 +1064,25 @@ A whole-word search of 653 summaries matched by symbol found developmental terms
 
 Each fold used only training summaries to estimate vocabulary and inverse document frequencies. We required two training documents per word and used sublinear term frequencies and ridge penalty one. Masking the header and literal symbol, then family and developmental terms, changed AP from 0.140 to 0.148 on gene splits and 0.061 to 0.059 on family splits. The \texttt{FAMILY} and \texttt{DEVELOPMENT} patterns in \texttt{text\_control.py} cover terms such as zinc finger, homeobox and lineage but can miss synonyms. This check leaves GenePT unchanged and cannot date its sources.
 
-\subsection*{Replacing training relatives}
-For the exchange in Figure~\ref{fig:relatives} we used quadratic three-input KRR ($\lambda=0.2$) in three gene partitions. We matched on joint hit status and minimized squared distances in standardized log counts and square-root fractions. Two cluster 6 hits never shared a fold with a relative, leaving 23. Adding independent uniform noise on $[0,0.25]$ (seeds 4762 and 4763) gave 89.8\% accuracy with relatives in both runs versus 90.7\% at minimum cost. The sign check compares the two training conditions. We did not test 75.7\% against chance.
+\subsection*{Replacing related TFs in the training set}
+For the exchange in Figure~\ref{fig:relatives} we used quadratic three-input KRR ($\lambda=0.2$) in three gene partitions. We matched on joint hit status and minimized squared distances in standardized log counts and square-root fractions. Two cluster 6 hits never shared a fold with a relative, leaving 23. Adding independent uniform noise on $[0,0.25]$ (seeds 4762 and 4763) gave 89.8\% accuracy with relatives in both runs versus 90.7\% at minimum cost. Eight of 128 sign assignments to the seven family differences yielded a mean at least as large in absolute value. This comparison is descriptive because fits shared training genes and exchanges were nonrandom.
 \clearpage
-\section{Model selection for rescue enrichment}\label{app:choice}
+\section{Model selection for enrichment in batch~1}\label{app:choice}
 \subsection*{Selection criteria}
-We compared 27 rankers on six panels. We held out genes in the primary and rescue screens and in the shared Ng et al.\ cohort. We held out families in rescue and used two family splits in primary (five folds or one family at a time). Two distribution models brought the total to $27\times6+2=164$ comparisons. Five earlier rankers used effector, Hallmark or mechanistic features. Of the other 22, 15 were kernel variants using all seven inputs, each alone or each omitted. The remaining methods were equal weights, attention, binomial regression, RankNet, SmoothAP, Plackett--Luce and LambdaMART.
+We compared 27 rankers on six panels. We held out genes in both batches and in the shared Ng et al.\ cohort. We held out families in batch~1 and used two family splits in batch~0 (five folds or one family at a time). Two distribution models brought the total to $27\times6+2=164$ comparisons. Five earlier rankers used effector, Hallmark or mechanistic features. Of the other 22, 15 were kernel variants using all seven inputs, each alone or each omitted. The remaining methods were equal weights, attention, binomial regression, RankNet, SmoothAP, Plackett--Luce and LambdaMART.
 
-We allowed one new ranker. Both paired 95\% intervals for AP gains over family ridge and KRR on gene splits had to lie above zero under gene resampling. No ranker qualified on 821 primary genes. Our priority rule favored MKL on 163 rescue genes over Plackett--Luce on 544 shared genes. No distribution model qualified. We reproduced all 164 comparisons and the selection. The development scores reflect that choice.
+We allowed one new ranker. Both paired 95\% intervals for AP gains over family ridge and KRR on gene splits had to lie above zero under gene resampling. No ranker qualified on 821 genes in batch~0. Our priority rule favored MKL on 163 genes in batch~1 over Plackett--Luce on 544 shared genes. No distribution model qualified. The development scores reflect that choice.
 
-Plackett--Luce ranked primary fractions in clusters 6 and 7 separately by depth-weighted likelihood using cross-fitted neighbor summaries, effector and interaction features. We summed scores per gene in three five-fold partitions. On shared genes, mean AP was 0.313 versus 0.256 for family ridge and 0.265 for KRR (lower bounds on gains 0.00949 and 0.00131).
+Plackett--Luce ranked fractions from batch~0 in clusters 6 and 7 separately by depth-weighted likelihood using cross-fitted neighbor summaries, effector and interaction features. We summed scores per gene in three five-fold partitions. On shared genes, mean AP was 0.313 versus 0.256 for family ridge and 0.265 for KRR (lower bounds on gains 0.00949 and 0.00131).
 
 \subsection*{Learning the kernel weights}
 Within each outer fit we estimated nonnegative weights summing to one from predictions on held-out training families \citep{simplemkl}. The objective combined mean logistic loss on hit--nonhit differences divided by 0.05 in clusters 6 and 7 with 0.02 times squared distance from equal weights. Applying the quadratic kernel ($\lambda=0.2$) to weighted similarities introduces cross-products absent during weight fitting.
 
-Figure~\ref{fig:transfer} and Table~\ref{tab:shortlist} omit the effector features (Appendix~\ref{app:sources}). We refit six weights per fold. Attention weights stayed below $3\times10^{-16}$ in all ten rescue folds. A separate final fit gave 60.0\% to ESM-C (6B), 37.4\% to GenePT and 2.58\% to ESM3 structure and function \citep{esm3}. Motif, physical interaction and attention each received less than $10^{-16}$.
+Figure~\ref{fig:transfer} and Table~\ref{tab:shortlist} omit the effector features (Appendix~\ref{app:sources}). We refit six weights per fold. Attention weights stayed below $3\times10^{-16}$ in all ten folds for batch~1. A separate final fit gave 60.0\% to ESM-C (6B), 37.4\% to GenePT and 2.58\% to ESM3 structure and function \citep{esm3}. Motif, physical interaction and attention each received less than $10^{-16}$.
 
 With seven inputs, equal and learned weights gave 0.182 and 0.196 AP on family splits (141 genes). On these same genes six-input MKL scored 0.776 on gene splits and 0.278 on family splits. We did not compare equal and learned weights for the six inputs.
 
-\begin{tbl}{AP differences on gene splits of 163 rescue genes. Primary MKL (0.765) and primary KRR (0.661) differ in inputs and weights. We resampled fixed scores by gene or in 47 blocks (25 families, including 67 C2H2 genes, and 22 singletons with unresolved or multiple labels). Central 95\% intervals use all 2,000 gene draws and 1,996 block draws with both classes. Family holdouts use different fits (Appendix~\ref{app:transfer}).}{uncertainty}
+\begin{tbl}{AP differences on gene splits of 163 genes in batch~1. Batch~0 MKL (0.765) and batch~0 KRR (0.661) differ in inputs and weights. We resampled fixed scores by gene or in 47 blocks (25 families, including 67 C2H2 genes, and 22 singletons with unresolved or multiple labels). Central 95\% intervals use all 2,000 gene draws and 1,996 block draws with both classes. Family holdouts use different fits (Appendix~\ref{app:transfer}).}{uncertainty}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}\toprule
 Resampling unit & MKL minus family ridge & MKL minus KRR\\\midrule
 Genes & $0.379\ [0.151,0.520]$ & $0.104\ [0.013,0.218]$\\
@@ -962,15 +1097,15 @@ Basic helix--loop--helix and homeodomain genes accounted for 12 of 16 hits. Acro
 \clearpage
 \section{Sampling depth, repeatability and weighting}\label{app:depth}
 \subsection*{Cell counts and uncertainty in hit calls}
-Cell counts ranged from 50 to 7,185 across 821 primary development genes. With independent cells and a common underlying probability, the variance of an estimated fraction would vary 144-fold. At a probability of 0.06, the chance of reaching the 10\% hit threshold with 50 cells (at least five in the cluster) is 0.179.
+Cell counts ranged from 50 to 7,185 across 821 development genes in batch~0. With independent cells and a common underlying probability, the variance of an estimated fraction would vary 144-fold. At a probability of 0.06, the chance of reaching the 10\% hit threshold with 50 cells (at least five in the cluster) is 0.179.
 
-We split each TF's cells randomly in half 500 times. For each split we ranked genes using one half, identified hits using the other, then swapped halves. We report medians over splits after averaging AP across both directions.
+We randomly split each TF's cells in half. For each split we ranked genes using one half, identified hits using the other, then swapped halves. We averaged AP across both directions. Across 500 random splits, median AP was 0.905 for cluster~6 and 0.878 for cluster~7, while the corresponding median Spearman correlations were 0.194 and 0.081.
 
-For $k$ of $n$ rescue cells in cluster 6, the corrected odds ratio was $(k+0.5)(1859+0.5)/[(n-k+0.5)(141+0.5)]$. We held the controls fixed and set the raw $p$-value cutoff to $0.05(22/774)$, the step for 22 discoveries. For independent cells with twice the control odds, the probability of cluster 6 is $2(141)/(1859+2(141))$. The chance of meeting both hit criteria was 1.1\% at $n=20$, 9.1\% at $n=79$ and 51.0\% at $n=492$.
+For each TF, $n$ is the number of cells in batch~1 and $k$ is the number of those cells in cluster~6. Of the 2,000 control cells, 141 (7.05\%) occupied cluster~6. The corrected odds ratio was $(k+0.5)(1859+0.5)/[(n-k+0.5)(141+0.5)]$. We held the controls fixed and set the raw $p$-value cutoff to $0.05(22/774)$, the step for 22 discoveries. For independent cells with twice the control odds, the probability of cluster 6 is $2(141)/(1859+2(141))$. The chance of meeting both hit criteria was 1.1\% at $n=20$, 9.1\% at $n=79$ and 51.0\% at $n=492$.
 
-At twice the control odds, the expected cluster 6 count first meets both criteria at 236 cells if rounded down and 224 if rounded to the nearest integer. At an odds ratio of 2.5, those counts are 120 and 104. In practice cells may be dependent, and the cutoff varies with the other tests. The 16 rescue development hits had a median of 492 cells versus 79 for the 147 nonhits.
+At twice the control odds, the expected cluster 6 count first meets both criteria at 236 cells if rounded down and 224 if rounded to the nearest integer. At an odds ratio of 2.5, those counts are 120 and 104. In practice cells may be dependent, and the cutoff varies with the other tests. The 16 development hits in batch~1 had a median of 492 cells versus 79 for the 147 nonhits.
 
-\begin{tbl}{Rescue AP for the twofold odds rule alone. We omitted the adjusted Fisher test throughout. We fixed predictions for 72 genes with at least 100 rescue cells and sampled cells without replacement. Rows below the first give medians over 2,000 draws and central 95\% ranges for paired differences. Sampling noise pushed more genes above the threshold in smaller samples.}{depth}
+\begin{tbl}{AP in batch~1 for the twofold odds rule alone. We omitted the adjusted Fisher test throughout. We fixed predictions for 72 genes with at least 100 cells in batch~1 and sampled cells without replacement. Rows below the first give medians over 2,000 draws and central 95\% ranges for paired differences. Sampling noise pushed more genes above the threshold in smaller samples.}{depth}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}\toprule
 Cells per gene & Above cutoff & Family AP & KRR AP & MKL AP & MKL minus family\\\midrule
 All observed & 15 & 0.515 & 0.779 & 0.847 & 0.332\\
@@ -980,65 +1115,65 @@ All observed & 15 & 0.515 & 0.779 & 0.847 & 0.332\\
 \bottomrule\end{tabular*}
 \end{tbl}
 
-Using both hit criteria, we compared 470 hit--nonhit pairs from the same fold among the 163 genes. We gave ties half credit and averaged within each hit first. Cell count is known only after screening. Restricting counts to within a factor of two left 85 pairs and 15 hits. Tightening the ratio to 1.25 left 25 pairs from 13 hits. MKL ordered all 25 correctly.
+Using both hit criteria, we compared 470 hit--nonhit pairs from the same fold among the 163 genes. We gave ties half credit and averaged within each hit first. Cell count is known only after screening. Restricting counts to within a factor of two left 85 pairs and 15 hits. In those 85 pairs, concordance was 52.0\% for cell count, 71.5\% for family ridge, 87.0\% for KRR and 93.0\% for MKL. Tightening the ratio to 1.25 left 25 pairs from 13 hits. MKL ordered all 25 correctly.
 
 \subsection*{Weighting by cell count or cluster frequency}
-We weighted primary squared errors by $N_g/(N_g+100)$ to limit the influence of small samples. On gene splits using all training genes, fixed three-input KRR scored 0.405 AP with equal weights, 0.392 with depth weights and 0.402 after rescaling to preserve total weight. All three gave about 0.039 on family splits.
+We weighted squared errors in batch~0 by $N_g/(N_g+100)$ to limit the influence of small samples. On gene splits using all training genes, fixed three-input KRR scored 0.405 AP with equal weights, 0.392 with depth weights and 0.402 after rescaling to preserve total weight. All three gave about 0.039 on family splits.
 
 Multiplying pooled fractions for clusters 6--8 by $w=2$ or 4 and renormalizing changes even a constant prediction. We kept equal gene weights and reversed the transformation on predictions. If $D$ is a gene's total fraction in these clusters, the normalizer is $Z=1+(w-1)D$. The constant over training genes gives $E[D/Z]/E[1/Z]$, at most $E[D]$ since $1/Z$ falls with $D$.
 
-For the weighting experiment we averaged MLP predictions over seeds 42, 123, 271, 314 and 512 at weight decay 0.1. The joint MLP in Table~\ref{tab:original} used one fit at 0.01 ($\rho=0.163$). On the same test genes, five-seed baseline MAE was 1.819 points overall and 1.148 for clusters 6--8. A transformed constant reproduced 91.5\% of the rare-state MAE gain at $w=2$ and 97.3\% at $w=4$, the validation choice.
+Upweighting rare states fourfold reduced mean $\rho$ from 0.145 to 0.099. We averaged MLP predictions over seeds 42, 123, 271, 314 and 512 at weight decay 0.1. The joint MLP in Table~\ref{tab:original} used one fit at 0.01 ($\rho=0.163$). On the same test genes, five-seed baseline MAE was 1.819 points overall and 1.148 for clusters 6--8. A transformed constant reproduced 91.5\% of the rare-state MAE gain at $w=2$ and 97.3\% at $w=4$, the validation choice.
 \clearpage
-\section{Transfer across screens and assays}\label{app:transfer}
-\subsection*{Primary fractions and rescue hits}
-The 774 tests on 258 rescue genes and the odds criterion identified 21 hits in cluster 6, one in cluster 7 and none in cluster 8. Of the 253 genes with matching symbols, 20 were cluster 6 hits. The missing hit, \tf{T}, lacked an exact match (Appendix~\ref{app:sources}). The sole cluster 7 hit, \tf{HNF4G}, remained in development.
+\section{Transfer across batches and assays}\label{app:transfer}
+\subsection*{Fractions in batch~0 and hits in batch~1}
+The 774 tests on 258 genes in batch~1 and the odds criterion identified 21 hits in cluster 6, one in cluster 7 and none in cluster 8. Of the 253 genes with matching symbols, 20 were cluster 6 hits. The missing hit, \tf{T}, lacked an exact match (Appendix~\ref{app:sources}). The sole cluster 7 hit, \tf{HNF4G}, remained in development.
 
-Primary KRR predicted fractions. For binary rescue labels we compared the prefix rule, family ridge and KRR by pooled inner AP. All ten folds favored three-input KRR, tuned on three gene folds or one family at a time. Excluding each test gene from both screens left 802--809 of 821 primary and 130--131 of 163 rescue genes. On the 163 held-out genes, AP was 0.386 for primary family ridge, 0.661 for primary KRR, 0.765 for primary MKL and 0.729 for rescue KRR.
+Batch~0 KRR predicted fractions. The ESM-C (6B) single-input model used a quadratic kernel with $\lambda=0.2$. For binary batch~1 labels we compared the prefix rule, family ridge and KRR by pooled inner AP. All ten folds favored three-input KRR, tuned on three gene folds or one family at a time. For gene splits, training sets included 802--809 of 821 genes from batch~0 and 130--131 of 163 genes from batch~1. On the 163 held-out genes, AP was 0.386 for batch~0 family ridge, 0.661 for three-input batch~0 KRR, 0.726 for batch~0 KRR with ESM-C (6B) alone, 0.765 for batch~0 MKL and 0.729 for batch~1 KRR.
 
-Figure~\ref{fig:transfer} restricts those scores to 141 genes in 25 families. Family splits began with 654 primary and 141 rescue genes assigned to one family each. Excluding the test families left 449--605 primary and 74--123 rescue genes. Thus the splits differed in both training sets and exclusions. Primary KRR, MKL and rescue KRR recovered two, six and three hits in the top 20. MKL gained 0.109 AP over primary KRR (95\% interval $-0.019$ to 0.335 from 2,000 paired family draws with fixed scores).
+Figure~\ref{fig:transfer} restricts those scores to 141 genes in 25 families. Family splits began with 654 genes from batch~0 and 141 from batch~1 assigned to one family each. Excluding the test families left 449--605 genes from batch~0 and 74--123 from batch~1. Thus the splits differed in both training sets and exclusions. Three-input batch~0 KRR, MKL and batch~1 KRR recovered two, six and three hits in the top 20. MKL gained 0.109 AP over batch~0 KRR (95\% interval $-0.019$ to 0.335 from 2,000 paired family draws with fixed scores).
 
-The five family folds had 1, 7, 7, 0 and 1 hits. Using midranks left every within-fold comparison unchanged but reversed the overall order of MKL and rescue KRR. Their AP scores went from 0.278 and 0.296 to 0.253 and 0.242. Family ridge scored 0.113 and primary KRR 0.184 on midranks.
+The five family folds had 1, 7, 7, 0 and 1 hits. Using midranks left every within-fold comparison unchanged but reversed the overall order of MKL and batch~1 KRR. Their AP scores went from 0.278 and 0.296 to 0.253 and 0.242. Family ridge scored 0.113 and batch~0 KRR 0.184 on midranks.
 
-We trained rescue models on labels adjusted jointly across genes. Repeating BH across three clusters in each of ten outer and 115 inner training sets changed no cluster 6 training label. Correcting within either development panel preserved all 16 hits.
+We applied the Benjamini--Hochberg (BH) correction across genes in batch~1. Repeating BH for three clusters in each training set (10 outer, 115 inner) changed no cluster~6 labels. BH within each panel retained all 16 hits.
 
 \subsection*{Ties and multiple testing}
 We examined list lengths after seeing the rankings. Family ridge tied two hits with one nonhit at the top of the 31-gene test set. Two random choices among the three recover $4/3$ hits on average and both with probability $1/3$. Across 12 possible hit placements within ties, family ridge averaged 0.727 AP, above KRR, and matched or beat MKL five times. Scoring ties together, MKL gained 0.093 over KRR ($-0.100$ to 0.500) and 0.204 over family ridge ($-0.133$ to 0.667) using unrounded AP. Fixed-score intervals omit 88 of 2,000 gene draws without hits. \tf{BHLHA9} and \tf{MESP1} met both criteria against each control separately. \tf{HOXC13} qualified only against green fluorescent protein.
 
-Among 59 low-coverage genes, \tf{TP53BP2} alone met the pooled criteria (eight of 26 cells, Fisher $p=3.5\times10^{-4}$, BH 0.0144). BH over these 177 tests gave 0.0628, the same as Bonferroni, and no cluster 6 hits. Under pooled labels, KRR ranked it 40th (AP 0.025) and MKL 55th (0.018). Paired AP differences used the 1,230 of 2,000 gene draws containing that hit, omitting 38.5\%.
+Among 59 low-coverage genes, \tf{TP53BP2} alone met the pooled criteria (eight of 26 cells, Fisher $p=3.5\times10^{-4}$, BH 0.014). BH over these 177 tests gave 0.063, the same as Bonferroni, and no cluster 6 hits. Under pooled labels, KRR ranked it 40th (AP 0.025) and MKL 55th (0.018). Paired AP differences used the 1,230 of 2,000 gene draws containing that hit, omitting 38.5\%.
 
-An earlier model of rescue fractions scored 0.867 AP on 31 genes. We excluded it from selection because we had examined that test result. Before the redesign, KRR scored 0.633 versus 0.156 mean AP for family ridge on 142 primary test genes (two cluster 6 hits). Ranking the only cluster 7 hit first contributed 0.5.
+An earlier model of fractions in batch~1 scored 0.867 AP on 31 genes. We excluded it from selection because we had examined that test result. Before the redesign, KRR scored 0.633 versus 0.156 mean AP for family ridge on 142 test genes in batch~0 (two cluster 6 hits). Ranking the only cluster 7 hit first contributed 0.5.
 
 \subsection*{Loss of pluripotency in a separate assay}
-Ng et al.\ measured TRA-1-60 loss in three induced pluripotent stem cell lines \citep{ng}. We fit the summed primary fraction in clusters 6--8 on 821 genes and saved predictions before obtaining outcomes. Excluding genes from the distribution and enrichment analyses left 431 external matches, including 16 ambiguous ones. Of the 415 retained genes, 403 shared a DBD family with training genes and 86 had an isoform meeting the criterion in at least two lines. We compared quadratic KRR ($\lambda=0.05$) with family ridge. Separately, 544 of 821 development genes matched unambiguously (136 hits, Appendix~\ref{app:choice}).
+{\spaceskip=.225em plus .12em minus .10em Ng et al.\ measured TRA-1-60 loss in three induced pluripotent stem cell lines \citep{ng}. We fit the summed batch~0 fraction in clusters 6--8 on 821 genes and saved predictions before obtaining outcomes. Excluding genes from the distribution and enrichment analyses left 431 external matches, including 16 ambiguous ones. Of the 415 retained genes, 403 shared a DBD family with training genes. For 86 genes, Ng et al.\ classified at least one isoform as a hit in two or more of the three cell lines. We compared quadratic KRR ($\lambda=0.05$) with family ridge. Across the 415 genes, KRR achieved an AP of 0.215, compared with 0.217 for family ridge and an expected AP of 0.218 for a random ranking. Separately, 544 of 821 development genes matched unambiguously (136 hits, Appendix~\ref{app:choice}).\par}
 \clearpage
 \section{Cell identity within cluster 6}\label{app:fine}
-\subsection*{Interpreting the expression groups}
-All 25 fine groups occurred among primary cluster 6 cells. Each profile describes the mix within that cluster. Human \tf{HOXC13} loss affects hair and nails \citep{lin}. Neither this observation nor the separate studies of \tf{BHLHA9} and \tf{MESP1} establish the identities of the cells in our rescue profiles.
+\subsection*{Interpreting the subclusters}
+All 25 subclusters occurred among cluster 6 cells in batch~0. Each profile describes the mix within that cluster. Human \tf{HOXC13} loss affects hair and nails \citep{lin}. Neither this observation nor separate studies of \tf{BHLHA9} \citep{joung} and mouse \tf{Mesp1} \citep{bondue} establish cell identities in our batch~1 profiles.
 
 \subsection*{Matching measured profiles}
-Of 75 shared development genes, 64 had cluster 6 cells in both screens. For 12 primary hits, mean similarity was 0.789 within gene versus 0.361 across 10,000 rescue shuffles. Eight hits came from two families. Only two of 1,440 within-family assignments reached 0.818 (mean 0.580). The two mismatches among the 12 were \tf{ASCL4} with \tf{ASCL3} and \tf{CDX2} with \tf{CDX1}. Sampling eight cells per gene per screen gave nine unique first matches on average in 1,000 draws. The other 52 profiles averaged 0.451 versus 0.433 shuffled.
+Of 75 shared development genes, 64 had cluster 6 cells in both batches. Randomly pairing TFs across batches reduced similarity more for the 12 hits than for the other 52 TFs. For the 12 hits in batch~0, mean similarity was 0.789 within gene versus 0.361 across 10,000 shuffles of batch~1 profiles. For eight hits from two families, mean similarity was 0.818. Only two of 1,440 within-family pairings matched or exceeded it. The two mismatches among the 12 were \tf{ASCL4} with \tf{ASCL3} and \tf{CDX2} with \tf{CDX1}. Sampling eight cells per gene per batch gave nine unique first matches on average in 1,000 draws. The other 52 profiles averaged 0.451 versus 0.433 shuffled.
 
 \subsection*{Predicting an unmeasured response}
-Of 821 primary genes, 740 had cluster 6 cells (median six). We weighted genes equally even if a profile came from a single cell. Gene and family holdouts left 721--732 and 406--545 eligible training genes. Six of 163 rescue genes lacked profiles. To recover fractions from predictions or the training mean, we clipped square roots at zero, normalized to unit length and squared each entry. Zero vectors gave uniform profiles.
+Of 821 genes in batch~0, 740 had cluster 6 cells (median six). We weighted genes equally even if a profile came from a single cell. Gene and family holdouts left 721--732 and 406--545 eligible training genes. Six of 163 genes in batch~1 lacked profiles. To recover fractions from predictions or the training mean, we clipped square roots at zero, normalized to unit length and squared each entry. Zero vectors gave uniform profiles.
 
-\begin{tbl}{Mean similarity to rescue profiles. KRR penalties ran through 0.5. All five rows give central 95\% intervals for KRR minus common from 2,000 paired resamples of individual genes with fixed scores. The last two rows use the same 137 single-family genes. Neither interval resamples whole families.}{fine}
+\begin{tbl}{Mean similarity to batch~1 profiles. KRR penalties ran through 0.5. All five rows give central 95\% intervals for KRR minus common from 2,000 paired resamples of individual genes with fixed scores. The last two rows use the same 137 single-family genes. Neither interval resamples whole families.}{fine}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}\toprule
 Subset & Genes & Common & Family ridge & KRR & KRR $-$ common\\\midrule
 Defined profiles & 157 & 0.609 & 0.611 & 0.590 & $[-0.032,-0.006]$\\
-At least 20 rescue cells in cluster 6 & 39 & 0.693 & 0.691 & 0.675 & $[-0.042,0.009]$\\
-Strong primary responders & 12 & 0.636 & 0.634 & 0.633 & $[-0.064,0.067]$\\
+At least 20 batch~1 cells in cluster 6 & 39 & 0.693 & 0.691 & 0.675 & $[-0.042,0.009]$\\
+Batch~0 hits with both profiles & 12 & 0.636 & 0.634 & 0.633 & $[-0.064,0.067]$\\
 Matched, genes held out & 137 & 0.623 & 0.625 & 0.604 & $[-0.032,-0.004]$\\
 Matched, families held out & 137 & 0.621 & 0.619 & 0.598 & $[-0.034,-0.012]$\\
 \bottomrule\end{tabular*}
 \end{tbl}
 
 \subsection*{Regularization and additional features}
-All five gene folds selected 0.5, the largest original penalty (Table~\ref{tab:fine}). Extending the grid to 1,000 led to penalties of 50 or 100. Mean similarity was 0.611 overall, 0.691 on 39 higher-coverage profiles, 0.629 on 12 strong responders and 0.625 on the 137 matched genes. The overall gain over family ridge was 0.00001 (paired interval $-0.00163$ to 0.00161). A mixture with larger protein features scored 0.608.
+All five gene folds selected 0.5, the largest original penalty (Table~\ref{tab:fine}). Extending the grid to 1,000 led to penalties of 50 or 100. Mean similarity was 0.611 overall, 0.691 on 39 higher-coverage profiles, 0.629 on the 12 hits and 0.625 on the 137 matched genes. The overall gain over family ridge was 0.00001 (paired interval $-0.00163$ to 0.00161). A mixture with larger protein features scored 0.608.
 
-An MLP predicted deviations from the mean square-root profile using 32 components per input, 64 Gaussian error linear units and 50\% dropout. We averaged three seeds with AdamW, learning rate 0.002 and decay 0.1. Every fold favored the initial model over 5, 15, 40 or 100 epochs. At five epochs mean similarity was 0.607 on both CPU and GPU. Kernel means agreed within $10^{-12}$ across devices.
+An MLP predicted deviations from the mean square-root profile using 32 components per input, 64 Gaussian error linear units and 50\% dropout. We averaged predictions from three models trained with different random seeds. We used AdamW with a learning rate of 0.002 and weight decay of 0.1. Every fold favored the initial model over 5, 15, 40 or 100 epochs.
 
 \subsection*{Expression programs}
-We averaged log expression for seven Gene Ontology programs \citep{go} (neural plate, mesendoderm, skeletal muscle, endothelial, trophectoderm, mesenchymal and endoderm). Ridge regression (penalty 10) mapped 32 cross-fitted Hallmark predictions \citep{hallmark} to these shifts. We used five gene or family folds per screen and also held out one primary family at a time. Of 35 unadjusted comparisons, only rescue mesendoderm on gene splits had positive lower bounds against both baselines. MAE fell by 0.00048 versus family ridge and 0.00086 versus three-input KRR (95\% intervals 0.00002--0.00096 and 0.00015--0.00160 from 2,000 paired gene draws).
+We averaged log expression for seven Gene Ontology programs \citep{go} (neural plate, mesendoderm, skeletal muscle, endothelial, trophectoderm, mesenchymal and endoderm). Ridge regression (penalty 10) mapped 32 cross-fitted Hallmark predictions \citep{hallmark} to these shifts. We used five gene or family folds per batch and also held out one family in batch~0 at a time. Of 35 unadjusted comparisons, only mesendoderm in batch~1 on gene splits had positive lower bounds against both baselines. MAE fell by 0.00048 versus family ridge and 0.00086 versus three-input KRR (95\% intervals 0.00002--0.00096 and 0.00015--0.00160 from 2,000 paired gene draws).
 \clearpage
 \section{Predicting distributions of single-cell expression}\label{app:clouds}
 \subsection*{Matching individual cells}
@@ -1048,14 +1183,14 @@ W_2^2(X,Y)=\min_{\pi}\frac{1}{n}\sum_{i=1}^{n}\|X_i-Y_{\pi(i)}\|_2^2 ,
 \]
 where $\pi$ ranges over permutations. We solved the assignment exactly. Sliced distance averaged costs along 128 random unit directions. We also used energy distance and squared maximum mean discrepancy (MMD) with a Gaussian kernel. Squared bandwidth was the median squared distance among 2,048 training cells.
 
-In the original analysis we reused the 161 test genes and sampled 48 cells per gene. On training cells we selected 512 genes by variance in log-normalized counts and fit eight principal components. Following Wasserstein Wormhole \citep{haviv}, we fit a transformer by exact matching (one layer, four heads, width 32, 48 Gaussian tokens around a common template). Mean $W_2^2$ was 3.30 with ESM-2 and 3.27 without TF input. Shifting the mean by ridge regression on 64 ESM-2 coordinates (penalty 1,000) gave 3.21 versus 3.28 for the template. Leading components tracked the share of rescue cells. Centering by screen reduced the gain for sliced distance. We lack exact costs after centering. Table~\ref{tab:distances} uses a different scale.
+In the original analysis we reused the 161 test genes and sampled 48 cells per gene. On training cells we selected 512 genes by variance in log-normalized counts and fit eight principal components. Following Wasserstein Wormhole \citep{haviv}, we fit a transformer by exact matching (one layer, four heads, width 32, 48 Gaussian tokens around a common template). Mean $W_2^2$ was 3.30 with ESM-2 and 3.27 without TF input. Shifting the mean by ridge regression on 64 ESM-2 coordinates (penalty 1,000) gave 3.21 versus 3.28 for the template. Leading components tracked the share of cells from batch~1. Centering by batch reduced the gain for sliced distance. We lack exact costs after centering. Table~\ref{tab:distances} uses a different scale.
 
-\subsection*{Accounting for differences between screens}
-We fit on 749 training genes and rescue controls, excluding 161 validation and 635 historical test genes. Single-cell variational inference (scVI) \citep{scvi} used a screen covariate, negative binomial counts, 4,000 training-selected genes, 32 dimensions and ten epochs. We sampled up to 500 cells per validation gene and pooled screens for matching. Predictions used the observed counts by screen, available only after the experiment.
+\subsection*{Accounting for differences between batches}
+We fit on 749 training genes and batch~1 controls, excluding 161 validation and 635 historical test genes. The latter comprised the original 161 test genes, 59 genes with fewer cells and 415 genes from the separate assay. Single-cell variational inference (scVI) \citep{scvi} used a batch covariate, negative binomial counts, 4,000 training-selected genes, 32 dimensions and ten epochs. We sampled up to 500 cells per validation gene and pooled batches for matching. Predictions used the observed counts by batch, available only after the experiment.
 
-CellFlow \citep{cellflow} and State \citep{state} used protein, motif and effector features (Appendix~\ref{app:sources}). We used the 2,000 rescue controls as reference cells. For the primary reference we kept the half of eligible training constructs ($\geq25$ cells) nearest the median log counts-per-million profile and took 2,000 treated cells by hash order. We trained CellFlow for 10,000 updates and adapted State's K562 checkpoint for 4,000. Ridge regression (penalty one, up to 64 cells per training gene) mapped State to scVI space.
+CellFlow \citep{cellflow} and State \citep{state} used protein, motif and effector features (Appendix~\ref{app:sources}). We used the 2,000 controls from batch~1 as reference cells. For the batch~0 reference we kept the half of eligible training constructs ($\geq25$ cells) nearest the median log counts-per-million profile and took 2,000 treated cells by hash order. We trained CellFlow for 10,000 updates and adapted State's K562 checkpoint for 4,000. Ridge regression (penalty one, up to 64 cells per training gene) mapped State to scVI space.
 
-\begin{tbl}{Mean distances on 161 validation genes at observed screen proportions. Smaller is better. State's projection can change covariance. Only one of 147 genes with at least 50 primary cells reached 10\% in clusters 6, 7 or 8. We checked all 805 model--gene pairs on four distances and added MMD$^2_U$. Within samples, $V$ includes self-pairs and $U$ excludes them.}{distances}
+\begin{tbl}{Mean distances on 161 validation genes at observed batch proportions. Smaller is better. State's projection can change covariance. Only one of 147 genes with at least 50 cells from batch~0 reached 10\% in clusters 6, 7 or 8. We checked all 805 model--gene pairs on four distances and added MMD$^2_U$. Within samples, $V$ includes self-pairs and $U$ excludes them.}{distances}
 % Keep the generated rows. Show the third significant digit of 0.0419703257.
 \newcommand{\distanceRows}{Shared reference & 31.00 & 0.0382 & 0.0977 & 0.00514 & 0.00076\\
 Family ridge & 31.02 & 0.0387 & 0.0993 & 0.00527 & 0.000884\\
@@ -1073,27 +1208,27 @@ Predictor & $W_2^2$ & Sliced $W_2^2$ & Energy & MMD$^2_V$ & MMD$^2_U$\\\midrule
 
 The shared reference had the lowest means across all five distances. These are point estimates, and $U$ can be negative for individual genes. Models differed in their inputs and generation methods.
 
-The three controls estimated means and log covariances by screen. The shared reference averaged training genes. All three shifted and recolored the same whitened training residuals. For $n$ centered cells $X$, covariance was $(X^\top X+32I)/(n+32)$. Scaling upper off-diagonal log entries by $\sqrt{2}$ gives the Frobenius metric. After scaling and inverting at reconstruction, KRR on ESM-2, ESM-C (600M) and GenePT retained the quadratic kernel and penalty 0.5 in both screens. Coordinates changed by less than $4\times10^{-14}$.
+The three controls estimated means and log covariances by batch. The shared reference averaged training genes. All three shifted and recolored the same whitened training residuals. For $n$ centered cells $X$, covariance was $(X^\top X+32I)/(n+32)$. Scaling upper off-diagonal log entries by $\sqrt{2}$ gives the Frobenius metric. After scaling and inverting at reconstruction, KRR on ESM-2, ESM-C (600M) and GenePT retained the quadratic kernel and penalty 0.5 in both batches. Coordinates changed by less than $4\times10^{-14}$.
 \clearpage
 \section{Data sources and reproducibility}\label{app:sources}
 \subsection*{Cell counts and TF representations}
-Joung et al.\ supplied measurements and both levels of clustering \citep{joung}. We matched the \href{https://huggingface.co/datasets/pvd232/HopTF/tree/32850ce0426d4331ce5ce97df9a01503c2777aa2/raw_sources/joung_tfatlas/published_h5ad}{HopTF mirror of published annotations} to the deposited \href{https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE217460}{GSE217460} files. Each of the 671,453 cells had a unique ID, TF or control label, screen and cluster assignments, 700--5,915 detected genes and less than 5\% mitochondrial counts. We re-extracted 538,214 cells, including 506,944 primary cells (821 genes), 29,270 rescue cells (163 genes) and 2,000 controls. Metadata, sparse counts, clusters and marker totals agreed. A study with external controls on GSE216481 \citep{jain} used a different subset and readout.
+Joung et al.\ supplied measurements and both levels of clustering \citep{joung}. We matched the \href{https://huggingface.co/datasets/pvd232/HopTF/tree/32850ce0426d4331ce5ce97df9a01503c2777aa2/raw_sources/joung_tfatlas/published_h5ad}{HopTF mirror of published annotations} to the deposited \href{https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE217460}{GSE217460} files. Each of the 671,453 cells had a unique ID, TF or control label, batch and cluster assignments and 700--5,915 detected genes. Mitochondrial counts accounted for less than 5\% of each cell's total. We re-extracted 538,214 cells, including 506,944 cells from batch~0 (821 genes), 29,270 cells from batch~1 (163 genes) and 2,000 controls. Metadata, sparse counts, clusters and marker totals agreed. A study with external controls on GSE216481 \citep{jain} used a different subset and readout.
 
 \method{Protein.}Rosen et al.\ averaged 5,120-dimensional ESM-2 vectors by gene for Universal Cell Embedding (UCE) \citep{uce}. We used Yusuf Roohani's GRCh38 \href{https://doi.org/10.6084/m9.figshare.24320806.v5}{Figshare release} \citep{uce_data} through the \href{https://huggingface.co/datasets/weililab/perturbation-embeddings/tree/379bd319f295aafdfb98bbeda534fba92baa9085}{Weili Lab mirror}. The source digest and all 19,516 mirrored and 1,709 processed vectors matched.
 
 For ESM-C (600M), we averaged \href{https://huggingface.co/datasets/pvd232/HopTF/tree/32850ce0426d4331ce5ce97df9a01503c2777aa2/processed/protein_embeddings/tf_atlas_morf_isoforms_esmc_600m}{HopTF vectors} equally over all library products per gene. The mirror stores \tf{JUN-1} as a date, but matching product IDs to \href{https://ars.els-cdn.com/content/image/1-s2.0-S0092867422014702-mmc2.xlsx}{Joung et al.'s Table S1A} recovered the same 3,548 product-to-gene assignments and all 1,071 gene averages exactly.
 
-Of 3,548 products, 284 had no retained cells (35 of 2,448 for the original 1,071 genes). Among the 654 genes, 33 products from 23 genes lacked primary cells and 23 from 15 had no cells in either screen. ESM-C (6B) and ESM3 averages used the 3,264 products with retained cells, a set known only after screening.
+Of 3,548 products, 284 had no retained cells (35 of 2,448 for the original 1,071 genes). Among the 654 genes, 33 products from 23 genes lacked cells from batch~0 and 23 from 15 had no cells in either batch. ESM-C (6B) and ESM3 averages used the 3,264 products with retained cells, a set known only after screening.
 
-To compare regions within proteins, we required one or more UniProt 2026\_04 \citep{uniprot} products with residues both inside and outside DBDs. This left 623 of 821 primary and 138 of 163 rescue genes in the original folds. We tuned KRR by gene as in Figure~\ref{fig:matched}B, keeping ESM-2 and GenePT fixed and dividing the one-third weight of ESM-C (600M) equally between regions. Compared with whole proteins on the same products, mean primary AP fell from 0.484 to 0.469 and rescue AP from 0.676 to 0.644.
+To compare regions within proteins, we required one or more UniProt 2026\_04 \citep{uniprot} products with residues both inside and outside DBDs. This left 623 of 821 genes in batch~0 and 138 of 163 genes in batch~1 in the original folds. We tuned KRR by gene as in Figure~\ref{fig:matched}B, keeping ESM-2 and GenePT fixed and dividing the one-third weight of ESM-C (600M) equally between regions. Compared with whole proteins on the same products, mean batch~0 AP fell from 0.484 to 0.469 and batch~1 AP from 0.676 to 0.644.
 
-\method{Text.}We matched 1,702 processed 3,072-dimensional GenePT vectors to Yiqun Chen's \href{https://doi.org/10.5281/zenodo.10833191}{Zenodo release} \citep{genept_data}. This 2024 release used \texttt{text-embedding-3-large}. Both the UCE and GenePT source records carry the \href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 license}. Matching exact symbols excluded \tf{ARNTL}, \tf{CTCFL}, \tf{T}, \tf{TAZ} and \tf{ZNF286B} from rescue. Only \tf{T} had both inputs under its verified current symbol, \tf{TBXT}. The \tf{TAZ} accession maps to \tf{TAFAZZIN}, but its GenePT archive vector equals that of \tf{WWTR1}. None of the five original symbols appeared among the 1,071 genes or their primary subsets. Checking selected accessions did not change the cohorts.
+\method{Text.}We matched 1,702 processed 3,072-dimensional GenePT vectors to Yiqun Chen's \href{https://doi.org/10.5281/zenodo.10833191}{Zenodo release} \citep{genept_data}. This 2024 release used \texttt{text-embedding-3-large}. Both the UCE and GenePT source records carry the \href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 license}. Matching exact symbols excluded \tf{ARNTL}, \tf{CTCFL}, \tf{T}, \tf{TAZ} and \tf{ZNF286B} from batch~1. Only \tf{T} had both inputs under its verified current symbol, \tf{TBXT}. The \tf{TAZ} accession maps to \tf{TAFAZZIN}, but its GenePT archive vector equals that of \tf{WWTR1}. None of the five original symbols appeared among the 1,071 genes or their batch~0 subsets. Checking selected accessions did not change the cohorts.
 
-\method{Other inputs.}We kept the \href{https://humantfs.ccbr.utoronto.ca/download.php}{human TF catalog}'s family labels \citep{lambert}. ESM3 supplied structure, function, confidence and solvent exposure. For MKL, we scored motifs from JASPAR 2024, HOCOMOCO v12 and CIS-BP 2.0 in H1 chromatin regions, imputing missing profiles from training genes. We used accessibility peaks from \href{https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE267154}{GSE267154} \citep{chrombpnet}, histone marks and baseline expression from ENCODE \citep{encode} and physical interactions from STRING v12 \citep{string}. Amino acid attention used primary fractions in clusters 6 and 7 per construct and 32 Hallmark scores \citep{hallmark}. The original nine-state fits used none of these additions.
+\method{Other inputs.}We kept the \href{https://humantfs.ccbr.utoronto.ca/download.php}{human TF catalog}'s family labels \citep{lambert}. ESM3 supplied structure, function, confidence and solvent exposure. For MKL, we scored motifs from JASPAR 2024, HOCOMOCO v12 and CIS-BP 2.0 in H1 chromatin regions, imputing missing profiles from training genes. We used accessibility peaks from \href{https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE267154}{GSE267154} \citep{chrombpnet}, histone marks and baseline expression from ENCODE \citep{encode} and physical interactions from STRING v12 \citep{string}. Amino acid attention used batch~0 fractions in clusters 6 and 7 per construct and 32 Hallmark scores \citep{hallmark}. The original nine-state fits used none of these additions.
 
 For seven-input MKL, CellFlow and State, we computed 51 effector features per protein and averaged the 3,264 complete vectors by gene with equal product weights. They describe length, charge, composition, motifs, Pfam domains, disorder (metapredict V3) and predicted activation (PADDLE, ADpred). These features use no atlas labels. Their availability in 2023 is uncertain.
 
 \subsection*{Reproducing the comparisons}
-The notebook and scripts reconstruct the cell fractions, figures and model choice from saved results. To check the grouped kernel and rescue results, run \texttt{python -m final\_project.validation.ranking -{}-review-sensitivity}. Resampling holds published labels and fitted scores fixed. The intervals omit variation from preprocessing, tuning, refitting and new screens.
+The notebook and scripts reconstruct the cell fractions, figures and model choice from saved results. To check the grouped kernel and batch~1 results, run \texttt{python -m final\_project.validation.ranking -{}-review-sensitivity}. Resampling holds published labels and fitted scores fixed. The intervals omit variation from preprocessing, tuning, refitting and new screens.
 
 \end{document}

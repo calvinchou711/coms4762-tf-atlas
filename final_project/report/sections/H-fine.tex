@@ -1,28 +1,28 @@
 \section{Cell identity within cluster 6}\label{app:fine}
-\subsection*{Interpreting the expression groups}
-All 25 fine groups occurred among primary cluster 6 cells. Each profile describes the mix within that cluster. Human \tf{HOXC13} loss affects hair and nails \citep{lin}. Neither this observation nor the separate studies of \tf{BHLHA9} and \tf{MESP1} establish the identities of the cells in our rescue profiles.
+\subsection*{Interpreting the subclusters}
+All 25 subclusters occurred among cluster 6 cells in batch~0. Each profile describes the mix within that cluster. Human \tf{HOXC13} loss affects hair and nails \citep{lin}. Neither this observation nor separate studies of \tf{BHLHA9} \citep{joung} and mouse \tf{Mesp1} \citep{bondue} establish cell identities in our batch~1 profiles.
 
 \subsection*{Matching measured profiles}
-Of 75 shared development genes, 64 had cluster 6 cells in both screens. For 12 primary hits, mean similarity was 0.789 within gene versus 0.361 across 10,000 rescue shuffles. Eight hits came from two families. Only two of 1,440 within-family assignments reached 0.818 (mean 0.580). The two mismatches among the 12 were \tf{ASCL4} with \tf{ASCL3} and \tf{CDX2} with \tf{CDX1}. Sampling eight cells per gene per screen gave nine unique first matches on average in 1,000 draws. The other 52 profiles averaged 0.451 versus 0.433 shuffled.
+Of 75 shared development genes, 64 had cluster 6 cells in both batches. Randomly pairing TFs across batches reduced similarity more for the 12 hits than for the other 52 TFs. For the 12 hits in batch~0, mean similarity was 0.789 within gene versus 0.361 across 10,000 shuffles of batch~1 profiles. For eight hits from two families, mean similarity was 0.818. Only two of 1,440 within-family pairings matched or exceeded it. The two mismatches among the 12 were \tf{ASCL4} with \tf{ASCL3} and \tf{CDX2} with \tf{CDX1}. Sampling eight cells per gene per batch gave nine unique first matches on average in 1,000 draws. The other 52 profiles averaged 0.451 versus 0.433 shuffled.
 
 \subsection*{Predicting an unmeasured response}
-Of 821 primary genes, 740 had cluster 6 cells (median six). We weighted genes equally even if a profile came from a single cell. Gene and family holdouts left 721--732 and 406--545 eligible training genes. Six of 163 rescue genes lacked profiles. To recover fractions from predictions or the training mean, we clipped square roots at zero, normalized to unit length and squared each entry. Zero vectors gave uniform profiles.
+Of 821 genes in batch~0, 740 had cluster 6 cells (median six). We weighted genes equally even if a profile came from a single cell. Gene and family holdouts left 721--732 and 406--545 eligible training genes. Six of 163 genes in batch~1 lacked profiles. To recover fractions from predictions or the training mean, we clipped square roots at zero, normalized to unit length and squared each entry. Zero vectors gave uniform profiles.
 
-\begin{tbl}{Mean similarity to rescue profiles. KRR penalties ran through 0.5. All five rows give central 95\% intervals for KRR minus common from 2,000 paired resamples of individual genes with fixed scores. The last two rows use the same 137 single-family genes. Neither interval resamples whole families.}{fine}
+\begin{tbl}{Mean similarity to batch~1 profiles. KRR penalties ran through 0.5. All five rows give central 95\% intervals for KRR minus common from 2,000 paired resamples of individual genes with fixed scores. The last two rows use the same 137 single-family genes. Neither interval resamples whole families.}{fine}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}\toprule
 Subset & Genes & Common & Family ridge & KRR & KRR $-$ common\\\midrule
 Defined profiles & 157 & 0.609 & 0.611 & 0.590 & $[-0.032,-0.006]$\\
-At least 20 rescue cells in cluster 6 & 39 & 0.693 & 0.691 & 0.675 & $[-0.042,0.009]$\\
-Strong primary responders & 12 & 0.636 & 0.634 & 0.633 & $[-0.064,0.067]$\\
+At least 20 batch~1 cells in cluster 6 & 39 & 0.693 & 0.691 & 0.675 & $[-0.042,0.009]$\\
+Batch~0 hits with both profiles & 12 & 0.636 & 0.634 & 0.633 & $[-0.064,0.067]$\\
 Matched, genes held out & 137 & 0.623 & 0.625 & 0.604 & $[-0.032,-0.004]$\\
 Matched, families held out & 137 & 0.621 & 0.619 & 0.598 & $[-0.034,-0.012]$\\
 \bottomrule\end{tabular*}
 \end{tbl}
 
 \subsection*{Regularization and additional features}
-All five gene folds selected 0.5, the largest original penalty (Table~\ref{tab:fine}). Extending the grid to 1,000 led to penalties of 50 or 100. Mean similarity was 0.611 overall, 0.691 on 39 higher-coverage profiles, 0.629 on 12 strong responders and 0.625 on the 137 matched genes. The overall gain over family ridge was 0.00001 (paired interval $-0.00163$ to 0.00161). A mixture with larger protein features scored 0.608.
+All five gene folds selected 0.5, the largest original penalty (Table~\ref{tab:fine}). Extending the grid to 1,000 led to penalties of 50 or 100. Mean similarity was 0.611 overall, 0.691 on 39 higher-coverage profiles, 0.629 on the 12 hits and 0.625 on the 137 matched genes. The overall gain over family ridge was 0.00001 (paired interval $-0.00163$ to 0.00161). A mixture with larger protein features scored 0.608.
 
-An MLP predicted deviations from the mean square-root profile using 32 components per input, 64 Gaussian error linear units and 50\% dropout. We averaged three seeds with AdamW, learning rate 0.002 and decay 0.1. Every fold favored the initial model over 5, 15, 40 or 100 epochs. At five epochs mean similarity was 0.607 on both CPU and GPU. Kernel means agreed within $10^{-12}$ across devices.
+An MLP predicted deviations from the mean square-root profile using 32 components per input, 64 Gaussian error linear units and 50\% dropout. We averaged predictions from three models trained with different random seeds. We used AdamW with a learning rate of 0.002 and weight decay of 0.1. Every fold favored the initial model over 5, 15, 40 or 100 epochs.
 
 \subsection*{Expression programs}
-We averaged log expression for seven Gene Ontology programs \citep{go} (neural plate, mesendoderm, skeletal muscle, endothelial, trophectoderm, mesenchymal and endoderm). Ridge regression (penalty 10) mapped 32 cross-fitted Hallmark predictions \citep{hallmark} to these shifts. We used five gene or family folds per screen and also held out one primary family at a time. Of 35 unadjusted comparisons, only rescue mesendoderm on gene splits had positive lower bounds against both baselines. MAE fell by 0.00048 versus family ridge and 0.00086 versus three-input KRR (95\% intervals 0.00002--0.00096 and 0.00015--0.00160 from 2,000 paired gene draws).
+We averaged log expression for seven Gene Ontology programs \citep{go} (neural plate, mesendoderm, skeletal muscle, endothelial, trophectoderm, mesenchymal and endoderm). Ridge regression (penalty 10) mapped 32 cross-fitted Hallmark predictions \citep{hallmark} to these shifts. We used five gene or family folds per batch and also held out one family in batch~0 at a time. Of 35 unadjusted comparisons, only mesendoderm in batch~1 on gene splits had positive lower bounds against both baselines. MAE fell by 0.00048 versus family ridge and 0.00086 versus three-input KRR (95\% intervals 0.00002--0.00096 and 0.00015--0.00160 from 2,000 paired gene draws).

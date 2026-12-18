@@ -1,15 +1,26 @@
-\subsection{Ranking strong responses in the primary screen}
-Without primary controls, we called a gene a hit if at least 10\% of its cells fell in a given cluster. The threshold was 6.3, 5.3 and 32.6 times the frequencies of clusters 6, 7 and 8 (Figure~\ref{fig:markers}). Of 654 genes, 25 met it in cluster 6, eight in cluster 7 and none in cluster 8.
+For each of clusters~6--8, we defined a TF as a hit if at least 10\% of its batch~0 cells occupied that cluster.  We then evaluated how highly the models ranked these hits. We pooled held-out predictions across the five cross-validation folds and calculated average precision (AP), which rewards models that rank hits near the top of the list. We averaged AP across clusters~6 and~7, the only two clusters containing hits, and then across the different splits. To assess how useful the rankings would be for prioritizing experiments, we counted how many of the 20 highest-ranked TFs for each cluster were hits.
 
-We pooled raw scores from five held-out folds and ranked genes by cluster. At each hit we measured the proportion of hits among genes scoring at least as high, including ties. Average precision (AP) is the mean of these proportions. We averaged AP over clusters 6 and 7, then over partitions. Random ranks give 0.034 in expectation. Tying all genes gives 0.025.
+In batch~1, we used fluorescent controls to estimate the baseline odds of a cell belonging to each cluster. A hit required at least twice those odds. We added 0.5 to each count to avoid division by zero. We used Fisher's exact test (one-sided) on the raw counts to assess whether chance could explain the increase. To limit false discoveries across 258 genes and three clusters, we required a Benjamini--Hochberg-adjusted $p<0.05$ \citep{bh} (Appendix~\ref{app:transfer}).
 
-Kernel ridge regression (KRR) used cosine similarities of standardized embeddings. Three-input KRR added ESM Cambrian (ESM-C, 600 million parameters) \citep{esmc}. Baselines were ridge regression on family indicators and the mean training response for genes sharing a three-character symbol prefix.
+\subsection{Prediction of subcluster fractions}
 
-\reportfig{matched}{Primary rankings of 654 genes. (A) Mean AP on matched training sets (336--475 genes per fold). The joint MLP and two-input KRR both use ESM-2 and GenePT. The MLP uses 64 components per input and nine-state cross-entropy. Fixed quadratic KRR uses full embeddings and squared error per cluster. (B) Hits in the top 20 after tuning three-input KRR by gene and refitting on 449--542 genes. Blue points show three gene partitions (overlaps shown once), squares one family partition.}{matched}
+Joung et al.\ further grouped cells from clusters~6--8 into 25 subclusters based on similarities in gene expression \citep{joung}. All 25 subclusters were represented within cluster~6 in batch~0. For each TF, we calculated the fraction of its cluster~6 cells in each subcluster, yielding a 25-dimensional distribution.
 
-On matched gene splits the prefix rule scored 0.299, ahead of the joint MLP and two-input KRR at 0.267 each (Figure~\ref{fig:matched}A). Using all available training genes raised AP for fixed three-input KRR from 0.324 to 0.405.
+We trained KRR to predict the square roots of the subcluster fractions in batch~0. This transformation gave greater weight to differences in less common cell states. We set negative predictions to zero, squared the values and rescaled them to sum to one. If all predictions were zero, we assigned equal fractions to all subclusters. We then compared the predicted fractions with the observed fractions in batch~1 using the Bhattacharyya coefficient,
+\[
+\mathrm{BC}(p,q) = \sum_{j=1}^{25}\sqrt{p_jq_j},
+\]
+where $p_j$ and $q_j$ denote the observed and predicted fractions of cells in subcluster $j$. The coefficient ranges from zero for distributions with no overlap to one for identical distributions. We chose this measure because it remains well defined even when some subclusters contain no cells for a given TF. We compared the embedding-based predictions with a common profile estimated from the training genes and with predictions from ridge regression on DBD family indicators (Appendix~\ref{app:fine}).
 
-\subsection{Few hits ranked in the top 20 for unseen families}
-We tuned three-input KRR by gene in three inner folds. Mean AP fell from 0.390 on gene splits to 0.038 on family splits (drop 0.351, 95\% interval 0.126--0.464). The gain over the prefix rule (0.375) on gene splits was uncertain (0.015, interval $-0.147$ to 0.201). Both intervals omit 90 of 2,000 family draws (4.5\%) with no hit in at least one cluster (Appendix~\ref{app:kernel}).
+\section{Results}
+\subsection{TF embeddings yielded little improvement in cell fraction estimates}
 
-On gene splits the top 20 included 8--11 of 25 hits in cluster 6 and 5--6 of eight in cluster 7 (Figure~\ref{fig:matched}B). Holding out families left one hit in cluster 6 and none in cluster 7. A random list of 20 would average 0.76 hits in cluster 6. Grouping families in both tuning and testing gave one hit per cluster at 0.038 mean AP.
+The joint MLP and the training mean had nearly identical MAE across the 161 test genes (Table~\ref{tab:original}). Restricting the comparison to differentiation-associated clusters revealed a small advantage for the MLP.
+
+The small gain depended on which TFs were available for training. On gene holdouts among the 654 development genes, most of the reduction in error in batch~0 came from cluster~6 (Appendix~\ref{app:matched}). This advantage disappeared when we held out entire families (Figure~\ref{fig:errors}B).
+
+\reportfig{errors}{MAE relative to the training mean. Negative values favor the MLP. We weighted genes equally and averaged the three gene partitions. Intervals show the central 95\% of 2,000 paired bootstrap samples of 43 families with fixed predictions.}{errors}
+
+\subsection{Rankings depended on the presence of related TFs in training}
+
+Among the 654 genes, 25 met the hit threshold for cluster~6, eight for cluster~7 and none for cluster~8.

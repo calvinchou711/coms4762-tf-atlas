@@ -1,18 +1,21 @@
-\subsection{Predicting enrichment over rescue controls}
-In rescue, 141 of 2,000 control cells (7.05\%) fell in cluster 6. We required at least twice the control odds (adding 0.5 per count) and one-sided Fisher $p<0.05$ on raw counts after Benjamini--Hochberg (BH) correction across 258 genes and three clusters \citep{bh}. We matched 253 genes to embeddings, including 20 of 21 cluster 6 hits. Only cluster 6 had enough hits to rank.
+We also examined whether the results depended on how we defined TF relatedness. Across all 821 development genes in batch~0, KRR ranked hits more accurately when we grouped genes by protein sequence similarity than by DBD family (Table~\ref{tab:components}).
 
-On 163 development genes, cell count alone gave 88.6\% concordance for same-fold hit--nonhit pairs, weighting hits equally. For counts within a factor of two (85 pairs, 15 hits), concordance was 52.0\% for count, 71.5\% for family ridge, 87.0\% for KRR and 93.0\% for multiple-kernel learning (MKL) on primary fractions (Appendix~\ref{app:depth}).
+Sampling variation could also limit how accurately a model can rank TFs. We randomly divided the cells from batch~0 for each of the 821 genes into two groups. TFs that met the hit threshold in one half tended to rank near the top in the other, even when the overall ranking was unstable (Appendix~\ref{app:depth}).
 
-On gene splits, primary MKL had higher AP than rescue-trained KRR (0.765 versus 0.729) but fewer hits in the top 20 (11 versus 14). Primary KRR with ESM-C (6B) alone scored 0.726. On 141 genes held out by family it scored 0.356 versus 0.278 for MKL (Figure~\ref{fig:transfer}). Within-fold midranks reversed the order of MKL and rescue KRR (0.253 versus 0.242, Appendix~\ref{app:transfer}).
+\subsection{Predicting enrichment relative to experimental controls}
 
-\reportfig{transfer}{Rescue AP on 141 genes in 25 families (16 hits). Gene splits use a subset of the 163 scores. Primary fits drew from 821 genes on gene splits and 654 on family splits. Both KRR rows use ESM-2, ESM-C (600M) and GenePT. MKL changed weights and inputs, including ESM-C (6B) for products with retained cells (Appendix~\ref{app:choice}).}{transfer}
+We focused on cluster~6 because it was the only cluster with more than one hit relative to fluorescent controls in batch~1. Of the 163 development genes, 16 met the enrichment criteria. Hits had a higher median cell count than nonhits, suggesting that enrichment may have been harder to detect for TFs with fewer cells (Appendix~\ref{app:depth}).
 
-\subsection{Three hits determined the rescue test comparison}
-We chose six-input MKL from 27 rankers on 163 genes. Its AP gain over primary KRR was uncertain after selection (simultaneous gene bootstrap, $-0.066$ to 0.274) and on family splits ($-0.019$ to 0.335). Family resampling also left the gain over family ridge uncertain (Table~\ref{tab:uncertainty}). Omitting two families with 12 of 16 hits at scoring gave 0.184 for MKL and 0.181 for family ridge. With seven inputs, equal and learned weights gave 0.728 and 0.722 on gene splits.
+To determine whether responses in batch~0 predicted enrichment in batch~1, we compared four models trained on cell fractions from batch~0 with KRR trained directly on batch~1 hit labels. Of the 163 development genes, 141 had a single DBD family assignment. These included all 16 hits and allowed us to compare gene and family holdouts using the same set of TFs. Multiple-kernel learning (MKL) learns how much weight to give each source of similarity between TFs. Of the five models, MKL achieved the highest AP on gene holdouts (Figure~\ref{fig:transfer}). KRR trained on fractions from batch~0 using ESM-C (6B) alone ranked highest on family holdouts.
 
-\begin{tbl}{Ranks among 31 rescue test genes. Counts give cluster 6 cells over all rescue cells. Ranges denote ties. Family ridge AP was 0.587 scoring ties together and 0.727 averaged over 12 hit placements.}{shortlist}
+\reportfig{transfer}{Average precision for cluster~6 enrichment in 141 batch~1 genes from 25 families. Three-input KRR uses ESM-2, ESM-C (600M) and GenePT. Single-input KRR uses ESM-C (6B). MKL combines six inputs. Both columns use the same evaluation genes. Training sets differ between splits (Appendix~\ref{app:transfer}).}{transfer}
+
+For the separate test on 31 genes, we selected MKL from 27 models evaluated on all 163 development genes (Appendix~\ref{app:choice}). Three test genes met the enrichment criteria. Family ridge, KRR and MKL all ranked the same two hits, \tf{BHLHA9} and \tf{MESP1}, among their top three candidates (Table~\ref{tab:shortlist}).
+
+\begin{tbl}{Ranks of the three hits and one nonhit among 31 test genes in batch~1. Counts show the number of cluster~6 cells out of all batch~1 cells for each TF. KRR uses three inputs. Ranges denote ties.}{shortlist}
+\renewcommand{\arraystretch}{1.0}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrlrrr@{}}\toprule
-TF & Cells & Odds ratio & Hit & Family rank & KRR rank & MKL rank\\\midrule
+TF & Cells & Odds ratio & Hit & Family ridge rank & KRR rank & MKL rank\\\midrule
 \tf{BHLHA9} & 41/173 & 4.12 & Yes & 1--3 & 3 & 1\\
 \tf{MESP1} & 45/248 & 2.94 & Yes & 1--3 & 1 & 2\\
 \tf{FIGLA} & 16/138 & 1.77 & No & 1--3 & 2 & 4\\
@@ -20,6 +23,6 @@ TF & Cells & Odds ratio & Hit & Family rank & KRR rank & MKL rank\\\midrule
 \bottomrule\end{tabular*}
 \end{tbl}
 
-All three models found the same two hits by rank three (Table~\ref{tab:shortlist}). The links of \tf{BHLHA9} to smooth muscle-like cells \citep{joung} and mouse \tf{Mesp1} to cardiovascular progenitors \citep{bondue} leave cell fate here unresolved. \tf{FIGLA} exceeded 10\% but missed the odds cutoff. In separate tests, \tf{HOXC13} passed only against green fluorescent protein.
+\tf{BHLHA9} and \tf{MESP1} both have links to mesoderm development. In a separate experiment, Joung et al.\ detected the smooth muscle marker \tf{TAGLN} in cells overexpressing \tf{BHLHA9} \citep{joung}. In batch~0, \tf{TAGLN} expression was highest in cluster~6 (Figure~\ref{fig:markers}). In mouse embryonic stem cells, \tf{Mesp1} promoted the formation of cardiovascular progenitors \citep{bondue}. These findings suggest that both TFs may promote differentiation toward mesodermal cell types, although the cluster~6 fractions alone cannot establish which cell types they produced.
 
-MKL scored 0.792 and KRR 0.698. Both intervals for MKL's AP gains included zero. In the 59-gene panel, only \tf{TP53BP2} passed pooled BH (0.0144). Within-panel BH gave 0.0628 and no cluster 6 hits (Appendix~\ref{app:transfer}).
+We also tested whether data from batch~0 could help identify TFs associated with loss of the pluripotency marker TRA-1-60 in induced pluripotent stem cells \citep{ng}. Models trained on the combined fraction of cells from batch~0 in clusters~6--8 performed near chance on 415 additional genes. This assay differed from the atlas in both cell line and outcome (Appendix~\ref{app:transfer}).

@@ -1,24 +1,42 @@
 \section{Methods}
-\subsection{Measuring the response to each TF}
-Joung et al.\ grouped H1 human embryonic stem cells into nine clusters by single-cell RNA expression seven days after TF overexpression \citep{joung}. We used their filtered sample from \href{https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE217460}{GSE217460}, the TF Atlas RNA sequencing subseries of GSE216481. It includes 671,453 cells from 3,264 constructs and two fluorescent controls. For each gene $g$, we pooled cells across isoforms. Of its $N_g$ retained cells, $n_{gc}$ fell in cluster $c$. The fraction $p_{gc}=n_{gc}/N_g$ gives more weight to isoforms with more retained cells.
 
-We first combined the \emph{primary} (batch 0) and \emph{rescue} (batch 1) screens. Cluster 6 was more common in rescue, and the share of cells from rescue varied with protein length. A model could thus predict part of the pooled response from length alone. We repeated the analysis using only primary cells. All 2,000 retained control cells came from rescue, so only that screen allowed comparisons with controls.
+\subsection{TF Atlas data and cell state quantification}
 
-\reportfig{markers}{Marker expression in 506,944 primary cells from 821 development genes. Clusters 6, 7 and 8 accounted for 1.59\%, 1.89\% and 0.31\% of cells (19,196 cells in all, 3.79\%). Values are counts per million pooled transcripts. Color indicates expression relative to each marker's maximum. We combined clusters 0--5.}{markers}
+We analyzed single-cell RNA sequencing data from the human TF Atlas \citep{joung}, available through the Gene Expression Omnibus under accession \href{https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE217460}{GSE217460}. The filtered dataset contained 671,453 cells derived from H1 human embryonic stem cells across 3,264 TF constructs and two fluorescent controls. We retained the nine expression clusters identified by Joung et al.\ from transcriptional profiles measured seven days after TF overexpression.
 
-Cells in clusters 0--5 largely resembled undifferentiated stem cells \citep{joung}. In Figure~\ref{fig:markers}, \tf{FBN2} and \tf{TAGLN} peaked in cluster 6, the epithelial keratins \tf{KRT8} and \tf{KRT18} in cluster 7 and the neural-associated genes \tf{ZIC1} and \tf{SLC1A3} in cluster 8. Joung et al.\ divided clusters 6--8 into 25 finer groups and compared them with fetal reference profiles to propose cell identities.
+We quantified the response to each TF by the distribution of cells across these nine clusters. For each gene $g$, we pooled cells across its assayed isoforms and defined the fraction of cells in cluster $c$ as
+\[
+p_{gc} = \frac{n_{gc}}{N_g}, \qquad N_g = \sum_{j=0}^{8} n_{gj},
+\]
+where $n_{gc}$ denotes the number of retained cells associated with gene $g$ in cluster $c$ and $N_g$ is the total number of retained cells for that gene.
 
+We initially pooled cells from both batches of the TF Atlas. However, cluster~6 was more common in batch~1, which also contributed a larger share of cells for TFs with longer protein sequences. Models could therefore use protein length to predict differences between batches. To assess whether this affected our results, we repeated the analysis using batch~0 alone. We used batch~1 to evaluate enrichment because it contained all 2,000 retained control cells.
+
+\renewcommand{\reportwidth}{.76}
+\reportfig{markers}{Clusters~6--8 accounted for 3.79\% of 506,944 batch~0 cells from 821 development genes. Numbers show marker counts per million pooled transcripts. We combined clusters~0--5. Color indicates expression relative to each marker's maximum. Clusters~6, 7 and 8 accounted for 1.59\%, 1.89\% and 0.31\% of cells, respectively.}{markers}
+
+\renewcommand{\reportwidth}{.88}
 \subsection{Training and evaluation sets}
-We kept each gene's cells and isoforms in one fold. Since we had seen the test results, we excluded all $161+59+415=635$ test genes from new fits (Table~\ref{tab:cohorts}). Of 910 training and validation genes with both embeddings, 89 had fewer than 50 primary cells. Among the remaining 821, 149 lacked a DBD family assignment and 18 had several (20.3\% combined). We used the 654 genes with one family each to compare gene and family splits.
 
-\begin{tbl}{Of 161 test genes, 19 fell below 50 primary cells, leaving 142. The 31 rescue test genes also came from the 161. Each subset had three hits. The 59 low-coverage and 415 external genes were outside the original 1,071. Rescue panels shared controls and a correction across 258 genes before matching 253 to embeddings (Appendix~\ref{app:transfer}).}{cohorts}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrr@{}}\toprule
-Outcome & Eligibility & Development & Earlier test\\\midrule
-Pooled fractions & $\geq 50$ cells total & 749 train + 161 validation & 161\\
-Primary fractions & $\geq 50$ primary cells & 821 & 142\\
-Matched gene and family splits & One DBD family per primary gene & 654 & ---\\
-Rescue enrichment & $\geq 20$ rescue, $\geq 50$ total & 163 & 31\\
-Rescue at low coverage & $\geq 20$ rescue, 20--49 total & --- & 59\\
-Pluripotency marker loss & Separate assay \citep{ng} & 544 of 821 primary & 415 separate\\
-\bottomrule\end{tabular*}
+We retained 1,071 genes with at least 50 cells across both batches and available protein sequence and gene description embeddings. We randomly divided these genes into training (\(n=749\)), validation (\(n=161\)) and test (\(n=161\)) sets, keeping all isoforms of each gene together. For all comparisons across batches, we excluded test genes from training in both batches.
+
+Together, the 749 training genes and 161 validation genes formed our development set (Table~\ref{tab:cohorts}). Of these 910 genes, 821 had at least 50 cells in batch~0. We could assign 654 of these genes to exactly one DBD family, spanning 43 families \citep{lambert}. To test whether having related TFs in training helped the models, we divided the 654 genes into five folds, keeping each family together. We then randomly reassigned individual genes to the folds three times, preserving the size of each fold.
+
+We tested for enrichment in the 258 genes with at least 20 cells in batch~1. Of these, 253 matched both embedding datasets by gene symbol. These included 163 development genes, 31 test genes and 59 genes with fewer cells (Table~\ref{tab:cohorts}).
+
+\begingroup\renewcommand{\arraystretch}{.91}
+\begin{tbl}{Genes included in each experiment. Of the 161 test genes, 142 qualified for batch~0, 31 for batch~1 and 12 for both. The 59 genes with fewer cells and the 415 genes from a separate study formed two additional test sets.}{cohorts}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrr@{}}
+\toprule
+Experiment & Eligibility & Development genes & Test genes\\
+\midrule
+Predict cell fractions across both batches & $\geq 50$ cells total & 749 train + 161 validation & 161\\
+Predict cell fractions in batch~0 & $\geq 50$ cells from batch~0 & 821 & 142\\
+Compare gene and family holdouts & One DBD family per gene & 654 of 821 & ---\\
+Predict enrichment relative to controls & $\geq 20$ cells in batch~1, $\geq 50$ total & 163 & 31\\
+Test enrichment predictions with fewer cells & $\geq 20$ cells in batch~1, 20--49 total & --- & 59\\
+Predict loss of the pluripotency marker & Separate TRA-1-60 assay \citep{ng} & 821 from batch~0 & 415\\
+\bottomrule
+\end{tabular*}
 \end{tbl}
+\endgroup

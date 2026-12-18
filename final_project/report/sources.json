@@ -1,37 +1,4 @@
 {
-  "cole": {
-    "authors": [
-      "Elijah Cole",
-      "Geert-Jan Huizing",
-      "Sohan Addagudi",
-      "Nicholas Ho",
-      "Euxhen Hasanaj",
-      "Merel Kuijs",
-      "Toby Johnstone",
-      "Maria Carilli",
-      "Alec Davi",
-      "Caleb Ellington",
-      "Christoph Feinauer",
-      "Pan Li",
-      "Romain Menegaux",
-      "Shahin Mohammadi",
-      "Yanjun Shao",
-      "Josiah Zhang",
-      "Emma Lundberg",
-      "Le Song",
-      "Ziv Bar-Joseph",
-      "Eric P. Xing"
-    ],
-    "short_authors": "Cole, E. et al.",
-    "title": "Foundation Models Improve Perturbation Response Prediction",
-    "venue": "bioRxiv preprint",
-    "year": 2026,
-    "volume": "",
-    "pages": "",
-    "url": "https://doi.org/10.64898/2026.02.18.706454",
-    "doi": "10.64898/2026.02.18.706454",
-    "record_source": "Crossref"
-  },
   "joung": {
     "authors": [
       "Julia Joung",
@@ -86,26 +53,6 @@
     "doi": "10.1016/j.cell.2018.01.029",
     "record_source": "Crossref"
   },
-  "perturbode": {
-    "authors": [
-      "Zaikang Lin",
-      "Sei Chang",
-      "Aaron Zweig",
-      "Minseo Kang",
-      "Fabian J. Theis",
-      "Elham Azizi",
-      "David A. Knowles"
-    ],
-    "short_authors": "Lin, Z. et al.",
-    "title": "Interpretable Neural ODEs for Gene Regulatory Network Discovery under Perturbations",
-    "venue": "Proc. ICML, PMLR",
-    "year": 2026,
-    "volume": "306",
-    "pages": "74192-74227",
-    "url": "https://proceedings.mlr.press/v306/lin26e.html",
-    "doi": "",
-    "record_source": "Author or venue record"
-  },
   "li": {
     "authors": [
       "Lanxiang Li",
@@ -133,6 +80,26 @@
     "doi": "10.1126/sciadv.aed3414",
     "record_source": "Crossref"
   },
+  "perturbode": {
+    "authors": [
+      "Zaikang Lin",
+      "Sei Chang",
+      "Aaron Zweig",
+      "Minseo Kang",
+      "Fabian J. Theis",
+      "Elham Azizi",
+      "David A. Knowles"
+    ],
+    "short_authors": "Lin, Z. et al.",
+    "title": "Interpretable Neural ODEs for Gene Regulatory Network Discovery under Perturbations",
+    "venue": "Proc. ICML, PMLR",
+    "year": 2026,
+    "volume": "306",
+    "pages": "74192-74227",
+    "url": "https://proceedings.mlr.press/v306/lin26e.html",
+    "doi": "",
+    "record_source": "Author or venue record"
+  },
   "comb": {
     "authors": [
       "Chen Li",
@@ -153,37 +120,21 @@
     "doi": "10.1101/gr.279955.124",
     "record_source": "Crossref"
   },
-  "genepert": {
+  "ahlmann": {
     "authors": [
-      "Yiqun Chen",
-      "James Zou"
+      "Constantin Ahlmann-Eltze",
+      "Wolfgang Huber",
+      "Simon Anders"
     ],
-    "short_authors": "Chen, Y. & Zou, J.",
-    "title": "GenePert: Leveraging GenePT Embeddings for Gene Perturbation Prediction",
-    "venue": "bioRxiv preprint",
-    "year": 2024,
-    "volume": "",
-    "pages": "",
-    "url": "https://doi.org/10.1101/2024.10.27.620513",
-    "doi": "10.1101/2024.10.27.620513",
+    "short_authors": "Ahlmann-Eltze, C. et al.",
+    "title": "Deep-learning-based gene perturbation effect prediction does not yet outperform simple linear baselines",
+    "venue": "Nat. Methods",
+    "year": 2025,
+    "volume": "22",
+    "pages": "1657-1661",
+    "url": "https://doi.org/10.1038/s41592-025-02772-6",
+    "doi": "10.1038/s41592-025-02772-6",
     "record_source": "Crossref"
-  },
-  "zhang": {
-    "authors": [
-      "Zheyu Zhang",
-      "Yuanhao Huang",
-      "Fan Feng",
-      "Jie Liu"
-    ],
-    "short_authors": "Zhang, Z. et al.",
-    "title": "A low-rank decoder bottleneck bounds reliability in foundation-model perturbation prediction",
-    "venue": "arXiv 2611.05849, accepted at NeurIPS",
-    "year": 2026,
-    "volume": "",
-    "pages": "",
-    "url": "https://arxiv.org/abs/2611.05849",
-    "doi": "",
-    "record_source": "Author or venue record"
   },
   "kernfeld": {
     "authors": [
@@ -203,22 +154,6 @@
     "doi": "10.1186/s13059-025-03840-y",
     "record_source": "Crossref"
   },
-  "ahlmann": {
-    "authors": [
-      "Constantin Ahlmann-Eltze",
-      "Wolfgang Huber",
-      "Simon Anders"
-    ],
-    "short_authors": "Ahlmann-Eltze, C. et al.",
-    "title": "Deep-learning-based gene perturbation effect prediction does not yet outperform simple linear baselines",
-    "venue": "Nat. Methods",
-    "year": 2025,
-    "volume": "22",
-    "pages": "1657-1661",
-    "url": "https://doi.org/10.1038/s41592-025-02772-6",
-    "doi": "10.1038/s41592-025-02772-6",
-    "record_source": "Crossref"
-  },
   "miller": {
     "authors": [
       "Henry E. Miller",
@@ -236,6 +171,109 @@
     "pages": "",
     "url": "https://doi.org/10.1038/s41587-026-03307-w",
     "doi": "10.1038/s41587-026-03307-w",
+    "record_source": "Crossref"
+  },
+  "cole": {
+    "authors": [
+      "Elijah Cole",
+      "Geert-Jan Huizing",
+      "Sohan Addagudi",
+      "Nicholas Ho",
+      "Euxhen Hasanaj",
+      "Merel Kuijs",
+      "Toby Johnstone",
+      "Maria Carilli",
+      "Alec Davi",
+      "Caleb Ellington",
+      "Christoph Feinauer",
+      "Pan Li",
+      "Romain Menegaux",
+      "Shahin Mohammadi",
+      "Yanjun Shao",
+      "Josiah Zhang",
+      "Emma Lundberg",
+      "Le Song",
+      "Ziv Bar-Joseph",
+      "Eric P. Xing"
+    ],
+    "short_authors": "Cole, E. et al.",
+    "title": "Foundation Models Improve Perturbation Response Prediction",
+    "venue": "bioRxiv preprint",
+    "year": 2026,
+    "volume": "",
+    "pages": "",
+    "url": "https://doi.org/10.64898/2026.02.18.706454",
+    "doi": "10.64898/2026.02.18.706454",
+    "record_source": "Crossref"
+  },
+  "huang": {
+    "authors": [
+      "Sikai Huang",
+      "Zhiwen Yang",
+      "Kai Yu",
+      "Jiayuan Chen",
+      "Stan Z. Li"
+    ],
+    "short_authors": "Huang, S. et al.",
+    "title": "AmbiModBench: Benchmarking Gene Perturbation Prediction Beyond Shared Responses",
+    "venue": "arXiv 2609.32527",
+    "year": 2026,
+    "volume": "",
+    "pages": "",
+    "url": "https://arxiv.org/abs/2609.32527",
+    "doi": "",
+    "record_source": "Author or venue record"
+  },
+  "zhang": {
+    "authors": [
+      "Zheyu Zhang",
+      "Yuanhao Huang",
+      "Fan Feng",
+      "Jie Liu"
+    ],
+    "short_authors": "Zhang, Z. et al.",
+    "title": "A low-rank decoder bottleneck bounds reliability in foundation-model perturbation prediction",
+    "venue": "arXiv 2611.05849, accepted at NeurIPS",
+    "year": 2026,
+    "volume": "",
+    "pages": "",
+    "url": "https://arxiv.org/abs/2611.05849",
+    "doi": "",
+    "record_source": "Author or venue record"
+  },
+  "ng": {
+    "authors": [
+      "Alex H. M. Ng",
+      "Parastoo Khoshakhlagh",
+      "Jesus Eduardo Rojo Arias",
+      "Giovanni Pasquini",
+      "Kai Wang",
+      "Anka Swiersy",
+      "Seth L. Shipman",
+      "Evan Appleton",
+      "Kiavash Kiaee",
+      "Richie E. Kohman",
+      "Andyna Vernet",
+      "Matthew Dysart",
+      "Kathleen Leeper",
+      "Wren Saylor",
+      "Jeremy Y. Huang",
+      "Amanda Graveline",
+      "Jussi Taipale",
+      "David E. Hill",
+      "Marc Vidal",
+      "Juan M. Melero-Martin",
+      "Volker Busskamp",
+      "George M. Church"
+    ],
+    "short_authors": "Ng, A. H. M. et al.",
+    "title": "A comprehensive library of human transcription factors for cell fate engineering",
+    "venue": "Nat. Biotechnol.",
+    "year": 2021,
+    "volume": "39",
+    "pages": "510-519",
+    "url": "https://doi.org/10.1038/s41587-020-0742-6",
+    "doi": "10.1038/s41587-020-0742-6",
     "record_source": "Crossref"
   },
   "esm2": {
@@ -266,19 +304,39 @@
     "doi": "10.1126/science.ade2574",
     "record_source": "Crossref"
   },
-  "esmc": {
+  "uce": {
     "authors": [
-      "EvolutionaryScale"
+      "Yanay Rosen",
+      "Yusuf Roohani",
+      "Ayush Agrawal",
+      "Leon Samotorčan",
+      "Tabula Sapiens Consortium",
+      "Stephen R. Quake",
+      "Jure Leskovec"
     ],
-    "short_authors": "EvolutionaryScale",
-    "title": "ESM Cambrian: Revealing the mysteries of proteins with unsupervised learning",
-    "venue": "EvolutionaryScale research blog",
-    "year": 2024,
+    "short_authors": "Rosen, Y. et al.",
+    "title": "Universal cell embedding provides a foundation model for cell biology",
+    "venue": "Nature",
+    "year": 2026,
+    "volume": "656",
+    "pages": "183-191",
+    "url": "https://doi.org/10.1038/s41586-026-10689-z",
+    "doi": "10.1038/s41586-026-10689-z",
+    "record_source": "Crossref"
+  },
+  "uce_data": {
+    "authors": [
+      "Yusuf Roohani"
+    ],
+    "short_authors": "Roohani, Y.",
+    "title": "Universal Cell Embedding Model Files",
+    "venue": "Figshare, version 5",
+    "year": 2023,
     "volume": "",
     "pages": "",
-    "url": "https://www.evolutionaryscale.ai/blog/esm-cambrian",
-    "doi": "",
-    "record_source": "Author or venue record"
+    "url": "https://doi.org/10.6084/m9.figshare.24320806.v5",
+    "doi": "10.6084/m9.figshare.24320806.v5",
+    "record_source": "DataCite"
   },
   "genept": {
     "authors": [
@@ -295,6 +353,49 @@
     "doi": "10.1038/s41551-024-01284-6",
     "record_source": "Crossref"
   },
+  "genept_data": {
+    "authors": [
+      "Yiqun Chen"
+    ],
+    "short_authors": "Chen, Y.",
+    "title": "Gene embeddings used in GenePT: A Simple But Hard-to-Beat Foundation Model for Genes and Cells Built From ChatGPT",
+    "venue": "Zenodo, release 10833191",
+    "year": 2024,
+    "volume": "",
+    "pages": "",
+    "url": "https://doi.org/10.5281/zenodo.10833191",
+    "doi": "10.5281/zenodo.10833191",
+    "record_source": "DataCite"
+  },
+  "genepert": {
+    "authors": [
+      "Yiqun Chen",
+      "James Zou"
+    ],
+    "short_authors": "Chen, Y. & Zou, J.",
+    "title": "GenePert: Leveraging GenePT Embeddings for Gene Perturbation Prediction",
+    "venue": "bioRxiv preprint",
+    "year": 2024,
+    "volume": "",
+    "pages": "",
+    "url": "https://doi.org/10.1101/2024.10.27.620513",
+    "doi": "10.1101/2024.10.27.620513",
+    "record_source": "Crossref"
+  },
+  "esmc": {
+    "authors": [
+      "EvolutionaryScale"
+    ],
+    "short_authors": "EvolutionaryScale",
+    "title": "ESM Cambrian: Revealing the mysteries of proteins with unsupervised learning",
+    "venue": "EvolutionaryScale research blog",
+    "year": 2024,
+    "volume": "",
+    "pages": "",
+    "url": "https://www.evolutionaryscale.ai/blog/esm-cambrian",
+    "doi": "",
+    "record_source": "Author or venue record"
+  },
   "bh": {
     "authors": [
       "Yoav Benjamini",
@@ -309,6 +410,74 @@
     "url": "https://doi.org/10.1111/j.2517-6161.1995.tb02031.x",
     "doi": "10.1111/j.2517-6161.1995.tb02031.x",
     "record_source": "Crossref"
+  },
+  "geurts": {
+    "authors": [
+      "Pierre Geurts",
+      "Damien Ernst",
+      "Louis Wehenkel"
+    ],
+    "short_authors": "Geurts, P. et al.",
+    "title": "Extremely randomized trees",
+    "venue": "Machine Learning",
+    "year": 2006,
+    "volume": "63",
+    "pages": "3-42",
+    "url": "https://doi.org/10.1007/s10994-006-6226-1",
+    "doi": "10.1007/s10994-006-6226-1",
+    "record_source": "Crossref"
+  },
+  "calibration": {
+    "authors": [
+      "Brian J Parker",
+      "Simon Günter",
+      "Justin Bedo"
+    ],
+    "short_authors": "Parker, B. J. et al.",
+    "title": "Stratification bias in low signal microarray studies",
+    "venue": "BMC Bioinformatics",
+    "year": 2007,
+    "volume": "8",
+    "pages": "326",
+    "url": "https://doi.org/10.1186/1471-2105-8-326",
+    "doi": "10.1186/1471-2105-8-326",
+    "record_source": "Crossref"
+  },
+  "graphpart": {
+    "authors": [
+      "Felix Teufel",
+      "Magnús Halldór Gíslason",
+      "José Juan Almagro Armenteros",
+      "Alexander Rosenberg Johansen",
+      "Ole Winther",
+      "Henrik Nielsen"
+    ],
+    "short_authors": "Teufel, F. et al.",
+    "title": "GraphPart: homology partitioning for biological sequence analysis",
+    "venue": "NAR Genom. Bioinform.",
+    "year": 2023,
+    "volume": "5",
+    "pages": "lqad088",
+    "url": "https://doi.org/10.1093/nargab/lqad088",
+    "doi": "10.1093/nargab/lqad088",
+    "record_source": "Crossref"
+  },
+  "simplemkl": {
+    "authors": [
+      "Alain Rakotomamonjy",
+      "Francis R. Bach",
+      "Stéphane Canu",
+      "Yves Grandvalet"
+    ],
+    "short_authors": "Rakotomamonjy, A. et al.",
+    "title": "SimpleMKL",
+    "venue": "J. Mach. Learn. Res.",
+    "year": 2008,
+    "volume": "9",
+    "pages": "2491-2521",
+    "url": "https://www.jmlr.org/papers/v9/rakotomamonjy08a.html",
+    "doi": "",
+    "record_source": "Author or venue record"
   },
   "esm3": {
     "authors": [
@@ -348,98 +517,6 @@
     "doi": "10.1126/science.ads0018",
     "record_source": "Crossref"
   },
-  "ng": {
-    "authors": [
-      "Alex H. M. Ng",
-      "Parastoo Khoshakhlagh",
-      "Jesus Eduardo Rojo Arias",
-      "Giovanni Pasquini",
-      "Kai Wang",
-      "Anka Swiersy",
-      "Seth L. Shipman",
-      "Evan Appleton",
-      "Kiavash Kiaee",
-      "Richie E. Kohman",
-      "Andyna Vernet",
-      "Matthew Dysart",
-      "Kathleen Leeper",
-      "Wren Saylor",
-      "Jeremy Y. Huang",
-      "Amanda Graveline",
-      "Jussi Taipale",
-      "David E. Hill",
-      "Marc Vidal",
-      "Juan M. Melero-Martin",
-      "Volker Busskamp",
-      "George M. Church"
-    ],
-    "short_authors": "Ng, A. H. M. et al.",
-    "title": "A comprehensive library of human transcription factors for cell fate engineering",
-    "venue": "Nat. Biotechnol.",
-    "year": 2021,
-    "volume": "39",
-    "pages": "510-519",
-    "url": "https://doi.org/10.1038/s41587-020-0742-6",
-    "doi": "10.1038/s41587-020-0742-6",
-    "record_source": "Crossref"
-  },
-  "huang": {
-    "authors": [
-      "Sikai Huang",
-      "Zhiwen Yang",
-      "Kai Yu",
-      "Jiayuan Chen",
-      "Stan Z. Li"
-    ],
-    "short_authors": "Huang, S. et al.",
-    "title": "AmbiModBench: Benchmarking Gene Perturbation Prediction Beyond Shared Responses",
-    "venue": "arXiv 2609.32527",
-    "year": 2026,
-    "volume": "",
-    "pages": "",
-    "url": "https://arxiv.org/abs/2609.32527",
-    "doi": "",
-    "record_source": "Author or venue record"
-  },
-  "hallmark": {
-    "authors": [
-      "Arthur Liberzon",
-      "Chet Birger",
-      "Helga Thorvaldsdóttir",
-      "Mahmoud Ghandi",
-      "Jill P. Mesirov",
-      "Pablo Tamayo"
-    ],
-    "short_authors": "Liberzon, A. et al.",
-    "title": "The Molecular Signatures Database Hallmark Gene Set Collection",
-    "venue": "Cell Syst.",
-    "year": 2015,
-    "volume": "1",
-    "pages": "417-425",
-    "url": "https://doi.org/10.1016/j.cels.2015.12.004",
-    "doi": "10.1016/j.cels.2015.12.004",
-    "record_source": "Crossref"
-  },
-  "bondue": {
-    "authors": [
-      "Antoine Bondue",
-      "Gaëlle Lapouge",
-      "Catherine Paulissen",
-      "Claudio Semeraro",
-      "Michelina Iacovino",
-      "Michael Kyba",
-      "Cédric Blanpain"
-    ],
-    "short_authors": "Bondue, A. et al.",
-    "title": "Mesp1 Acts as a Master Regulator of Multipotent Cardiovascular Progenitor Specification",
-    "venue": "Cell Stem Cell",
-    "year": 2008,
-    "volume": "3",
-    "pages": "69-84",
-    "url": "https://doi.org/10.1016/j.stem.2008.06.009",
-    "doi": "10.1016/j.stem.2008.06.009",
-    "record_source": "Crossref"
-  },
   "lin": {
     "authors": [
       "Zhimiao Lin",
@@ -471,35 +548,78 @@
     "doi": "10.1016/j.ajhg.2012.08.029",
     "record_source": "Crossref"
   },
-  "geurts": {
+  "bondue": {
     "authors": [
-      "Pierre Geurts",
-      "Damien Ernst",
-      "Louis Wehenkel"
+      "Antoine Bondue",
+      "Gaëlle Lapouge",
+      "Catherine Paulissen",
+      "Claudio Semeraro",
+      "Michelina Iacovino",
+      "Michael Kyba",
+      "Cédric Blanpain"
     ],
-    "short_authors": "Geurts, P. et al.",
-    "title": "Extremely randomized trees",
-    "venue": "Machine Learning",
-    "year": 2006,
-    "volume": "63",
-    "pages": "3-42",
-    "url": "https://doi.org/10.1007/s10994-006-6226-1",
-    "doi": "10.1007/s10994-006-6226-1",
+    "short_authors": "Bondue, A. et al.",
+    "title": "Mesp1 Acts as a Master Regulator of Multipotent Cardiovascular Progenitor Specification",
+    "venue": "Cell Stem Cell",
+    "year": 2008,
+    "volume": "3",
+    "pages": "69-84",
+    "url": "https://doi.org/10.1016/j.stem.2008.06.009",
+    "doi": "10.1016/j.stem.2008.06.009",
     "record_source": "Crossref"
   },
-  "uniprot": {
+  "go": {
     "authors": [
-      "The UniProt Consortium"
+      "The Gene Ontology Consortium"
     ],
-    "short_authors": "The UniProt Consortium",
-    "title": "UniProt: the Universal Protein Knowledgebase in 2025",
-    "venue": "Nucleic Acids Res.",
-    "year": 2025,
-    "volume": "53",
-    "pages": "D609-D617",
-    "url": "https://doi.org/10.1093/nar/gkae1010",
-    "doi": "10.1093/nar/gkae1010",
+    "short_authors": "The Gene Ontology Consortium",
+    "title": "The Gene Ontology knowledgebase in 2023",
+    "venue": "Genetics",
+    "year": 2023,
+    "volume": "224",
+    "pages": "iyad031",
+    "url": "https://doi.org/10.1093/genetics/iyad031",
+    "doi": "10.1093/genetics/iyad031",
     "record_source": "Crossref"
+  },
+  "hallmark": {
+    "authors": [
+      "Arthur Liberzon",
+      "Chet Birger",
+      "Helga Thorvaldsdóttir",
+      "Mahmoud Ghandi",
+      "Jill P. Mesirov",
+      "Pablo Tamayo"
+    ],
+    "short_authors": "Liberzon, A. et al.",
+    "title": "The Molecular Signatures Database Hallmark Gene Set Collection",
+    "venue": "Cell Syst.",
+    "year": 2015,
+    "volume": "1",
+    "pages": "417-425",
+    "url": "https://doi.org/10.1016/j.cels.2015.12.004",
+    "doi": "10.1016/j.cels.2015.12.004",
+    "record_source": "Crossref"
+  },
+  "haviv": {
+    "authors": [
+      "Doron Haviv",
+      "Russell Zhang Kunes",
+      "Thomas Dougherty",
+      "Cassandra Burdziak",
+      "Tal Nawy",
+      "Anna Gilbert",
+      "Dana Pe'Er"
+    ],
+    "short_authors": "Haviv, D. et al.",
+    "title": "Wasserstein Wormhole: Scalable Optimal Transport Distance with Transformer",
+    "venue": "Proc. Mach. Learn. Res.",
+    "year": 2024,
+    "volume": "235",
+    "pages": "17697-17718",
+    "url": "https://proceedings.mlr.press/v235/haviv24a.html",
+    "doi": "",
+    "record_source": "PMLR"
   },
   "scvi": {
     "authors": [
@@ -596,89 +716,6 @@
     "doi": "10.1016/j.cell.2026.07.052",
     "record_source": "Crossref"
   },
-  "uce": {
-    "authors": [
-      "Yanay Rosen",
-      "Yusuf Roohani",
-      "Ayush Agrawal",
-      "Leon Samotorčan",
-      "Tabula Sapiens Consortium",
-      "Stephen R. Quake",
-      "Jure Leskovec"
-    ],
-    "short_authors": "Rosen, Y. et al.",
-    "title": "Universal cell embedding provides a foundation model for cell biology",
-    "venue": "Nature",
-    "year": 2026,
-    "volume": "656",
-    "pages": "183-191",
-    "url": "https://doi.org/10.1038/s41586-026-10689-z",
-    "doi": "10.1038/s41586-026-10689-z",
-    "record_source": "Crossref"
-  },
-  "uce_data": {
-    "authors": [
-      "Yusuf Roohani"
-    ],
-    "short_authors": "Roohani, Y.",
-    "title": "Universal Cell Embedding Model Files",
-    "venue": "Figshare, version 5",
-    "year": 2023,
-    "volume": "",
-    "pages": "",
-    "url": "https://doi.org/10.6084/m9.figshare.24320806.v5",
-    "doi": "10.6084/m9.figshare.24320806.v5",
-    "record_source": "DataCite"
-  },
-  "genept_data": {
-    "authors": [
-      "Yiqun Chen"
-    ],
-    "short_authors": "Chen, Y.",
-    "title": "Gene embeddings used in GenePT: A Simple But Hard-to-Beat Foundation Model for Genes and Cells Built From ChatGPT",
-    "venue": "Zenodo, release 10833191",
-    "year": 2024,
-    "volume": "",
-    "pages": "",
-    "url": "https://doi.org/10.5281/zenodo.10833191",
-    "doi": "10.5281/zenodo.10833191",
-    "record_source": "DataCite"
-  },
-  "graphpart": {
-    "authors": [
-      "Felix Teufel",
-      "Magnús Halldór Gíslason",
-      "José Juan Almagro Armenteros",
-      "Alexander Rosenberg Johansen",
-      "Ole Winther",
-      "Henrik Nielsen"
-    ],
-    "short_authors": "Teufel, F. et al.",
-    "title": "GraphPart: homology partitioning for biological sequence analysis",
-    "venue": "NAR Genom. Bioinform.",
-    "year": 2023,
-    "volume": "5",
-    "pages": "lqad088",
-    "url": "https://doi.org/10.1093/nargab/lqad088",
-    "doi": "10.1093/nargab/lqad088",
-    "record_source": "Crossref"
-  },
-  "calibration": {
-    "authors": [
-      "Brian J Parker",
-      "Simon Günter",
-      "Justin Bedo"
-    ],
-    "short_authors": "Parker, B. J. et al.",
-    "title": "Stratification bias in low signal microarray studies",
-    "venue": "BMC Bioinformatics",
-    "year": 2007,
-    "volume": "8",
-    "pages": "326",
-    "url": "https://doi.org/10.1186/1471-2105-8-326",
-    "doi": "10.1186/1471-2105-8-326",
-    "record_source": "Crossref"
-  },
   "jain": {
     "authors": [
       "Arka Jain",
@@ -694,35 +731,18 @@
     "doi": "",
     "record_source": "Author or venue record"
   },
-  "simplemkl": {
+  "uniprot": {
     "authors": [
-      "Alain Rakotomamonjy",
-      "Francis R. Bach",
-      "Stéphane Canu",
-      "Yves Grandvalet"
+      "The UniProt Consortium"
     ],
-    "short_authors": "Rakotomamonjy, A. et al.",
-    "title": "SimpleMKL",
-    "venue": "J. Mach. Learn. Res.",
-    "year": 2008,
-    "volume": "9",
-    "pages": "2491-2521",
-    "url": "https://www.jmlr.org/papers/v9/rakotomamonjy08a.html",
-    "doi": "",
-    "record_source": "Author or venue record"
-  },
-  "go": {
-    "authors": [
-      "The Gene Ontology Consortium"
-    ],
-    "short_authors": "The Gene Ontology Consortium",
-    "title": "The Gene Ontology knowledgebase in 2023",
-    "venue": "Genetics",
-    "year": 2023,
-    "volume": "224",
-    "pages": "iyad031",
-    "url": "https://doi.org/10.1093/genetics/iyad031",
-    "doi": "10.1093/genetics/iyad031",
+    "short_authors": "The UniProt Consortium",
+    "title": "UniProt: the Universal Protein Knowledgebase in 2025",
+    "venue": "Nucleic Acids Res.",
+    "year": 2025,
+    "volume": "53",
+    "pages": "D609-D617",
+    "url": "https://doi.org/10.1093/nar/gkae1010",
+    "doi": "10.1093/nar/gkae1010",
     "record_source": "Crossref"
   },
   "chrombpnet": {
@@ -764,26 +784,6 @@
     "url": "https://doi.org/10.1038/s41586-020-2493-4",
     "doi": "10.1038/s41586-020-2493-4",
     "record_source": "Crossref"
-  },
-  "haviv": {
-    "authors": [
-      "Doron Haviv",
-      "Russell Zhang Kunes",
-      "Thomas Dougherty",
-      "Cassandra Burdziak",
-      "Tal Nawy",
-      "Anna Gilbert",
-      "Dana Pe'Er"
-    ],
-    "short_authors": "Haviv, D. et al.",
-    "title": "Wasserstein Wormhole: Scalable Optimal Transport Distance with Transformer",
-    "venue": "Proc. Mach. Learn. Res.",
-    "year": 2024,
-    "volume": "235",
-    "pages": "17697-17718",
-    "url": "https://proceedings.mlr.press/v235/haviv24a.html",
-    "doi": "",
-    "record_source": "PMLR"
   },
   "string": {
     "authors": [

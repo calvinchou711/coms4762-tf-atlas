@@ -1,12 +1,12 @@
 \section{Family coverage and information in the inputs}\label{app:related}
 \subsection*{Sequence similarity and exclusions}
-None of the 149 primary genes without a family assignment was a hit. The 18 with several families accounted for two of 35 cluster-specific hits. For \tf{POU5F2}, 14.7\% of primary cells fell in cluster 6. For \tf{PAX2}, 15.9\% fell in cluster 7 versus 10.3\% for the retained \tf{PAX5}. Of the 654 genes with one family, 150 had a nearest neighbor in another family by cosine similarity of standardized ESM-C vectors, versus 227 with raw vectors. We standardized across all 654 genes only for this comparison. Predictions used training statistics.
+None of the 149 genes in batch~0 without a family assignment was a hit. The 18 with several families accounted for two of 35 cluster-specific hits. For \tf{POU5F2}, 14.7\% of cells from batch~0 fell in cluster 6. For \tf{PAX2}, 15.9\% fell in cluster 7 versus 10.3\% for the retained \tf{PAX5}. Of the 654 genes with one family, 150 had a nearest neighbor in another family by cosine similarity of standardized ESM-C vectors, versus 227 with raw vectors. We standardized across all 654 genes only for this comparison. Predictions used training statistics.
 
 We linked genes by DBD family, sequence or both \citep{graphpart}. We defined global similarity as one minus edit distance divided by the longer sequence length and kept the highest similarity across each gene pair's assayed products. Only sequence could link genes without family labels. No split used DBD sequence similarity (Appendix~\ref{app:sources}). We assigned connected components to the smallest of five folds, starting with the largest component. Three shuffles matched each row's fold sizes.
 
 \begin{tbl}{Fixed three-input KRR on 821 genes with 35 cluster-specific hits. Grouped genes and hits belong to components of size two or more. We compare mean AP across three shuffles with AP on one component partition of matched fold sizes. These are point estimates.}{components}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}\toprule
-Genes kept together & Components & Largest & Grouped genes & Grouped hits & Random AP & Held-out AP\\\midrule
+Genes kept together & Components & Largest & Grouped genes & Grouped hits & Random splits & Grouped splits\\\midrule
 Shared DBD family & 187 & 242 & 665 & 35 & 0.430 & 0.039\\
 Global similarity $\geq 0.80$ & 806 & 5 & 27 & 0 & 0.436 & 0.447\\
 Global similarity $\geq 0.50$ & 683 & 24 & 221 & 11 & 0.442 & 0.282\\
@@ -24,5 +24,5 @@ A whole-word search of 653 summaries matched by symbol found developmental terms
 
 Each fold used only training summaries to estimate vocabulary and inverse document frequencies. We required two training documents per word and used sublinear term frequencies and ridge penalty one. Masking the header and literal symbol, then family and developmental terms, changed AP from 0.140 to 0.148 on gene splits and 0.061 to 0.059 on family splits. The \texttt{FAMILY} and \texttt{DEVELOPMENT} patterns in \texttt{text\_control.py} cover terms such as zinc finger, homeobox and lineage but can miss synonyms. This check leaves GenePT unchanged and cannot date its sources.
 
-\subsection*{Replacing training relatives}
-For the exchange in Figure~\ref{fig:relatives} we used quadratic three-input KRR ($\lambda=0.2$) in three gene partitions. We matched on joint hit status and minimized squared distances in standardized log counts and square-root fractions. Two cluster 6 hits never shared a fold with a relative, leaving 23. Adding independent uniform noise on $[0,0.25]$ (seeds 4762 and 4763) gave 89.8\% accuracy with relatives in both runs versus 90.7\% at minimum cost. The sign check compares the two training conditions. We did not test 75.7\% against chance.
+\subsection*{Replacing related TFs in the training set}
+For the exchange in Figure~\ref{fig:relatives} we used quadratic three-input KRR ($\lambda=0.2$) in three gene partitions. We matched on joint hit status and minimized squared distances in standardized log counts and square-root fractions. Two cluster 6 hits never shared a fold with a relative, leaving 23. Adding independent uniform noise on $[0,0.25]$ (seeds 4762 and 4763) gave 89.8\% accuracy with relatives in both runs versus 90.7\% at minimum cost. Eight of 128 sign assignments to the seven family differences yielded a mean at least as large in absolute value. This comparison is descriptive because fits shared training genes and exchanges were nonrandom.

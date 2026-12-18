@@ -66,6 +66,9 @@ def citation_keys(source):
 
 def bibliography(source, pagebreak=0):
     keys = citation_keys(source)
+    if pagebreak:
+        # The course report keeps the reference numbers in sources.json order.
+        keys.sort(key=list(SOURCES).index)
     if len(keys) < 3:
         raise ValueError("Require at least three sources in this report")
     items = [r"\begingroup\small\raggedright", r"\begin{thebibliography}{99}"]
@@ -107,8 +110,8 @@ def bibtex(source):
 def render():
     """Create the sections in order. Inline figures and references for one-file builds."""
     sections = HERE / "sections"
-    header = (sections / "preamble.tex").read_text().strip()
-    body = "\n\\clearpage\n".join(p.read_text().strip() for p in sorted(sections.glob("[1-7]-*.tex")))
+    header = (sections / "preamble.tex").read_text().rstrip()
+    body = "\n\n\\clearpage\n".join(p.read_text().strip() for p in sorted(sections.glob("[1-7]-*.tex")))
     appendix = "\n\\clearpage\n".join(p.read_text().strip() for p in sorted(sections.glob("[A-Z]-*.tex")))
     art = dict(graphics.all_figures())
     values = dict(graphics.tables())

@@ -1,18 +1,35 @@
-\subsection{Predicting cell state fractions}
-We used fixed embeddings of protein sequences from Evolutionary Scale Modeling 2 (ESM-2) \citep{esm2,uce,uce_data} and of gene descriptions from GenePT \citep{genept,genept_data,genepert}. The protein averages included different sets of products for each encoder (Appendix~\ref{app:sources}). GenePT's 2024 release could reflect findings from the 2023 atlas, so these predictions are retrospective. On training genes, we fit and whitened 64 principal components per embedding. Joint models used all 128 components.
+\subsection{Protein sequence and gene description embeddings}
 
-We fit a linear model and a multilayer perceptron (MLP) with 32 hidden units and 25\% dropout. A softmax gives nine predicted fractions $\hat p_{gc}$ that sum to one. We minimized mean cross-entropy, weighting the $G$ training genes equally regardless of cell count.
+To assess the relative contributions of protein sequence and functional annotation to predicting TF responses, we considered two complementary representations of each gene. We obtained 5,120-dimensional protein sequence embeddings from Evolutionary Scale Modeling 2 (ESM-2) \citep{esm2,uce,uce_data} and 3,072-dimensional embeddings of gene descriptions from GenePT \citep{genept,genept_data,genepert}.
+
+The number of features in each embedding exceeded the number of training genes. For the linear and neural network models, we standardized each representation and performed principal component analysis (PCA) separately for each embedding type. We estimated both transformations using only the training genes within each split. We retained the first 64 principal components of each representation and scaled them to unit variance. We trained models on each representation independently and on their concatenation, yielding 128 input features for the joint models.
+
+\subsection{Predicting cell state distributions}
+
+We compared a linear model with a multilayer perceptron (MLP) to assess whether modeling nonlinear relationships between TF representations and cell state fractions improved predictive performance. The MLP had one hidden layer with 32 rectified linear units and 25\% dropout. Both models used a softmax output layer to ensure that the predicted cell state fractions were nonnegative and summed to one.
+
+We trained both models by minimizing the cross-entropy between observed and predicted cell state distributions,
 \[
-\mathcal{L}=-\frac{1}{G}\sum_{g=1}^G\sum_{c=0}^8 p_{gc}\log\hat p_{gc}.
+\mathcal{L} = -\frac{1}{G}\sum_{g=1}^{G}\sum_{c=0}^{8}
+p_{gc}\log\hat{p}_{gc},
 \]
-We stopped training based on validation cross-entropy. We chose weight decay by validation rank correlation in the original analysis and by cross-entropy in the matched comparisons (Appendices~\ref{app:original} and~\ref{app:matched}). Our baselines were the mean fractions across training genes and a linear softmax model using DBD family indicators \citep{lambert}.
+where $G$ denotes the number of training genes and $\hat{p}_{gc}$ is the predicted fraction of cells associated with gene $g$ in cluster $c$. Averaging the loss across genes ensures that TFs with greater cell coverage do not disproportionately influence model fitting.
 
-\section{Results}
-\subsection{Absolute error fell mainly in cluster 6}
-On the original 161 test genes, mean absolute error (MAE) across all nine states was 1.83 percentage points for the joint MLP and 1.82 for the training mean. The MLP had a small advantage in clusters 6--8 (1.13 versus 1.16 points, Table~\ref{tab:original}).
+We optimized model parameters using AdamW and used validation cross-entropy for early stopping. We selected the weight decay parameter by maximizing the mean validation Spearman correlation across clusters~6--8 in the original analysis and by minimizing validation cross-entropy in the matched gene and family comparisons (Appendices~\ref{app:original} and~\ref{app:matched}).
 
-To test the effect of training on relatives, we grouped the 654 development genes into five folds by DBD family. We compared this split with three random gene splits of the same fold sizes. Almost every gene held out individually had a relative in training (Appendix~\ref{app:matched}).
+\subsection{Ranking transcription factors by predicted response}
 
-\reportfig{errors}{MAE of the joint MLP minus that of the training mean, in percentage points. Negative values favor the MLP. We weighted genes equally and averaged three gene partitions. Intervals span the central 95\% of 2,000 paired bootstrap samples of 43 families, holding preprocessing, tuning and predictions fixed.}{errors}
+To prioritize TFs for each cell state, we ranked them separately for clusters~6 and~7, the two clusters with hits in batch~0. For each cluster, we used KRR to estimate the fraction of cells in that cluster from pairwise similarities between TFs. This allowed us to use the full embeddings without fitting a separate coefficient for each feature.
 
-On primary gene splits, the MLP lowered mean Kullback--Leibler (KL) divergence from 0.0472 to 0.0425 but raised overall MAE from 1.776 to 1.822 points. Cluster 6 accounted for nearly all the drop in rare-state MAE. When we held out families, the training mean had lower MAE even for the rare states (Figure~\ref{fig:errors}). With both screens pooled, the MLP reduced rare-state MAE by 0.043 points on gene splits and 0.003 on family splits. Giving each family equal weight narrowed the gap from 0.040 to 0.017 (Appendix~\ref{app:matched}).
+For each pair of genes $g$ and $h$, we defined $S(g,h)$ as the mean cosine similarity across the embeddings used by the model. The two-input model used the full standardized ESM-2 and GenePT embeddings. To test whether additional protein sequence information improved prediction, we added a third input from ESM Cambrian (ESM-C, 600 million parameters) \citep{esmc}. We considered a linear kernel $S(g,h)$ and a quadratic kernel
+\[
+K(g,h) = \left(\frac{1+S(g,h)}{2}\right)^2.
+\]
+
+We first compared the neural network and KRR on the same training genes, using a fixed quadratic kernel for KRR. In a separate analysis, we split each training set into three groups and used each group in turn for validation. We chose the kernel and regularization strength with the highest mean average precision. We then retrained KRR on all three groups and evaluated it on the test genes for that round (Appendix~\ref{app:kernel}).
+
+To determine how much TF relatedness alone could explain our results, we included two additional baselines. The first used ridge regression on DBD family indicators. The second assigned each gene the mean response of training genes sharing the first three characters of its gene symbol. Genes without a matching prefix received the overall training mean.
+
+\subsection{Model evaluation}
+
+We quantified the accuracy of predicted cell state distributions using mean absolute error (MAE), expressed in percentage points, and Kullback--Leibler (KL) divergence. We calculated MAE across all nine clusters and separately across the three differentiation-associated clusters. We compared these predictions with the mean distribution across training genes and a linear softmax model using DBD family indicators.
